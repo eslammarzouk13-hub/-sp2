@@ -364,22 +364,6 @@
       backdrop-filter: blur(4px);
     }
 
-    /* Greeting Pill inside Banner */
-    .banner-greeting-box {
-      position: relative;
-      z-index: 3;
-      background: rgba(7, 38, 66, 0.72);
-      border: 1px solid rgba(186, 230, 253, 0.42);
-      padding: 8px 22px;
-      border-radius: 999px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #ffffff;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-      backdrop-filter: blur(6px);
-      text-align: center;
-    }
-
     .cover-logo-bg {
       position: absolute;
       inset: 0;
@@ -1124,11 +1108,6 @@
         font-size: 0.74rem;
         padding: 4px 9px;
       }
-
-      .banner-greeting-box {
-        font-size: 0.92rem;
-        padding: 6px 15px;
-      }
     }
 
     @media print {
@@ -1293,7 +1272,7 @@
       <!-- Main Content -->
       <main class="main">
 
-        <!-- Expanded Cover Banner with Company Logo & Greeting -->
+        <!-- Expanded Cover Banner with Company Logo -->
         <div class="cover-banner" id="coverBanner">
           <div class="banner-top-right">
             <span>مسئول القسم : مهندس موسي</span>
@@ -1310,9 +1289,6 @@
           </div>
 
           <div class="banner-top-left" id="bannerClock">--:--:-- --</div>
-
-          <!-- Dynamic Time-Based Greeting -->
-          <div class="banner-greeting-box" id="bannerGreeting">صباح الخير 🤚</div>
 
           <!-- Background Company Logo -->
           <div class="cover-logo-bg" aria-hidden="true">
@@ -2585,7 +2561,6 @@
 
     function updateBannerClock() {
       const clockEl = document.getElementById('bannerClock');
-      const greetEl = document.getElementById('bannerGreeting');
       const now = new Date();
       if (clockEl) {
         clockEl.textContent = now.toLocaleTimeString('en-US', {
@@ -2594,13 +2569,6 @@
           second: '2-digit',
           hour12: true
         });
-      }
-      if (greetEl) {
-        const hour = now.getHours();
-        const isMorning = hour >= 5 && hour < 12;
-        greetEl.textContent = isMorning
-          ? 'صباح الخير 🤚 — أهلاً بك في (TECHNICAL-24_SP2قسم )✨️'
-          : 'مساء الخير 🤚 — أهلاً بك في (TECHNICAL-24_SP2قسم )✨️';
       }
     }
 
