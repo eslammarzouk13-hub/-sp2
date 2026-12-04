@@ -1,0 +1,3238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة ومتابعة قسم SP2 – Technical 24</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --primary-soft: #e6f0fa;
+      --accent: #0ea5e9;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --info: #1d4ed8;
+      --info-soft: #dbeafe;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 12px 20px;
+      box-shadow: 0 4px 16px rgba(9, 50, 86, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .brand-title p {
+      font-size: 0.8rem;
+      opacity: 0.88;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .role-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+
+    .role-box select {
+      background: #fff;
+      color: var(--text);
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: calc(100vh - 68px);
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+    }
+
+    .nav-group-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 8px 12px 4px;
+      text-transform: uppercase;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25);
+    }
+
+    .nav-count {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    .nav-btn.active .nav-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 22px;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .section-header p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .filter-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 165px;
+      flex: 1;
+    }
+
+    .filter-item label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border-right: 5px solid var(--primary);
+      transition: transform 0.18s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .kpi-card.success { border-right-color: var(--success); }
+    .kpi-card.warning { border-right-color: var(--warning); }
+    .kpi-card.danger { border-right-color: var(--danger); }
+    .kpi-card.info { border-right-color: var(--accent); }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    input[readonly] {
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #166534; }
+
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--primary-soft); }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .form-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      font-weight: 800;
+      text-align: right;
+      padding: 11px 12px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .empty-row {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px !important;
+      font-weight: 700;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .b-blue { background: var(--info-soft); color: var(--info); }
+    .b-green { background: var(--success-soft); color: var(--success); }
+    .b-amber { background: var(--warning-soft); color: var(--warning); }
+    .b-red { background: var(--danger-soft); color: var(--danger); }
+    .b-gray { background: #e2e8f0; color: #334155; }
+
+    /* Teams Cards */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .team-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .team-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+      background: var(--surface-alt);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+
+    .attach-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .attach-chip {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .attach-chip img {
+      width: 34px;
+      height: 34px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 999;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* Report Box */
+    .report-summary-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        right: -290px;
+        top: 68px;
+        width: 275px;
+        height: calc(100vh - 68px);
+        z-index: 50;
+        transition: right 0.25s ease;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .sidebar.open {
+        right: 0;
+      }
+
+      .main {
+        padding: 14px;
+      }
+    }
+
+    @media print {
+      .topbar, .sidebar, .filter-bar, .form-actions, .no-print {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+      }
+      .page-section {
+        display: block !important;
+      }
+      body {
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">☰ القائمة</button>
+      <div class="brand-badge">SP2</div>
+      <div class="brand-title">
+        <h1>إدارة ومتابعة قسم SP2 – Technical 24</h1>
+        <p id="activeRoleBanner">المستخدم الحالي: مسؤول القسم (صلاحية كاملة)</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="role-box">
+        <label for="roleSelect">الصلاحية:</label>
+        <select id="roleSelect" onchange="changeRole(this.value)">
+          <option value="dept_head">مسؤول القسم</option>
+          <option value="cs">خدمة العملاء</option>
+          <option value="team_lead">قائد فريق</option>
+          <option value="management">الإدارة</option>
+        </select>
+      </div>
+      <button class="btn btn-sm btn-outline" style="background:#fff;" onclick="exportBackupJSON()">نسخة احتياطية JSON</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-group-label">القائمة الرئيسية</div>
+      <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+        <span>📊 لوحة التحكم</span>
+      </button>
+      <button class="nav-btn" data-tab="orders" onclick="switchTab('orders')">
+        <span>📋 بيانات الطلب والعميل</span>
+        <span class="nav-count" id="count-orders">0</span>
+      </button>
+      <button class="nav-btn" data-tab="inquiry" onclick="switchTab('inquiry')">
+        <span>💬 قسم الإنكويري</span>
+        <span class="nav-count" id="count-inquiries">0</span>
+      </button>
+      <button class="nav-btn" data-tab="inspection" onclick="switchTab('inspection')">
+        <span>🔍 قسم المعاينات</span>
+        <span class="nav-count" id="count-inspections">0</span>
+      </button>
+      <button class="nav-btn" data-tab="execution" onclick="switchTab('execution')">
+        <span>🛠️ الخدمات والتنفيذ</span>
+        <span class="nav-count" id="count-executions">0</span>
+      </button>
+      <button class="nav-btn" data-tab="cs" onclick="switchTab('cs')">
+        <span>🎧 خدمة العملاء</span>
+        <span class="nav-count" id="count-cs">0</span>
+      </button>
+      <button class="nav-btn" data-tab="payments" onclick="switchTab('payments')">
+        <span>💳 المدفوعات والتحصيل</span>
+        <span class="nav-count" id="count-payments">0</span>
+      </button>
+
+      <div class="nav-group-label">الفرق والتقارير والإدارة</div>
+      <button class="nav-btn" data-tab="teams" onclick="switchTab('teams')">
+        <span>👷 إدارة الفرق (3 فرق)</span>
+      </button>
+      <button class="nav-btn" data-tab="reports" onclick="switchTab('reports')">
+        <span>📈 التقارير اليومية والشهرية</span>
+      </button>
+      <button class="nav-btn" data-tab="search" onclick="switchTab('search')">
+        <span>🔎 البحث والتصفية والتصدير</span>
+      </button>
+      <button class="nav-btn" data-tab="permissions" onclick="switchTab('permissions')">
+        <span>🔐 الصلاحيات والمستخدمين</span>
+      </button>
+      <button class="nav-btn" data-tab="audit" onclick="switchTab('audit')">
+        <span>🕒 سجل التعديلات والنسخ</span>
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+      <!-- 1. DASHBOARD -->
+      <section id="tab-dashboard" class="page-section active">
+        <div class="section-header">
+          <div>
+            <h2>لوحة التحكم – قسم SP2</h2>
+            <p>إحصائيات القسم اليومية والشهرية والفترية لجميع الطلبات والمبيعات والتحصيل</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-item">
+            <label>نطاق سريع</label>
+            <select id="dashPreset" onchange="applyDashPreset()">
+              <option value="all">كل الفترات</option>
+              <option value="today">اليوم</option>
+              <option value="month">الشهر الحالي</option>
+              <option value="custom">فترة مخصصة</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>من تاريخ</label>
+            <input type="date" id="dashFrom" onchange="renderDashboard()" />
+          </div>
+          <div class="filter-item">
+            <label>إلى تاريخ</label>
+            <input type="date" id="dashTo" onchange="renderDashboard()" />
+          </div>
+          <div class="filter-item" style="flex:0;">
+            <button class="btn btn-outline" onclick="resetDashFilter()">إعادة ضبط</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="dashboardKpis"></div>
+      </section>
+
+      <!-- 2. ORDERS & CLIENT DATA -->
+      <section id="tab-orders" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>بيانات الطلب والعميل</h2>
+            <p>تسجيل ومتابعة الطلبات برقم مستقل غير مكرر وربطها بكافة أقسام القسم</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="orderFormTitle">إضافة طلب جديد</span>
+            <span class="badge b-blue" id="orderEditBadge" style="display:none;">وضع التعديل</span>
+          </div>
+          <form id="orderForm" onsubmit="saveOrder(event)">
+            <input type="hidden" id="orderEditOriginalId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label>1. رقم الطلب *</label>
+                <input type="text" id="ordId" required placeholder="مثال: SP2-1001" />
+              </div>
+              <div class="form-group">
+                <label>2. تاريخ استلام الطلب *</label>
+                <input type="date" id="ordDate" required />
+              </div>
+              <div class="form-group">
+                <label>3. اسم العميل *</label>
+                <input type="text" id="ordClientName" required placeholder="الاسم الكامل للعميل" />
+              </div>
+              <div class="form-group">
+                <label>4. رقم الجوال *</label>
+                <input type="tel" id="ordPhone" required placeholder="05xxxxxxxx" />
+              </div>
+              <div class="form-group">
+                <label>5. موقع العميل / الحي *</label>
+                <input type="text" id="ordLocation" required placeholder="المدينة / الحي" />
+              </div>
+              <div class="form-group">
+                <label>6. مصدر الطلب *</label>
+                <select id="ordSource" required>
+                  <option value="خدمة العملاء">خدمة العملاء</option>
+                  <option value="عميل مباشر">عميل مباشر</option>
+                  <option value="عميل سابق">عميل سابق</option>
+                  <option value="تسويق">تسويق</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>7. نوع الخدمة المطلوبة *</label>
+                <select id="ordService" class="sp2-service-select" required></select>
+              </div>
+              <div class="form-group">
+                <label>9. اسم الموظف المسؤول عن المتابعة *</label>
+                <input type="text" id="ordAssignee" required placeholder="اسم الموظف" />
+              </div>
+              <div class="form-group full">
+                <label>8. تفاصيل طلب العميل *</label>
+                <textarea id="ordDetails" required placeholder="اكتب تفاصيل الطلب والملاحظات الأولية..."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="orderSubmitBtn">حفظ الطلب</button>
+              <button type="button" class="btn btn-outline" onclick="resetOrderForm()">تفريغ الحقول</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>سجل الطلبات المسجلة</span>
+            <button class="btn btn-sm btn-success" onclick="exportTableToExcel('orders')">تصدير Excel</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>تاريخ الاستلام</th>
+                  <th>اسم العميل</th>
+                  <th>رقم الجوال</th>
+                  <th>الموقع / الحي</th>
+                  <th>المصدر</th>
+                  <th>نوع الخدمة</th>
+                  <th>التفاصيل</th>
+                  <th>المسؤول</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. INQUIRY -->
+      <section id="tab-inquiry" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>قسم الإنكويري (Inquiry)</h2>
+            <p>تسجيل ومتابعة استفسارات العملاء وتحويل المهتمين مباشرة إلى طلب أو معاينة</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span id="inqFormTitle">تسجيل استفسار جديد</span></div>
+          <form id="inquiryForm" onsubmit="saveInquiry(event)">
+            <input type="hidden" id="inqEditId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label>تاريخ الاستفسار *</label>
+                <input type="date" id="inqDate" required />
+              </div>
+              <div class="form-group">
+                <label>اسم العميل *</label>
+                <input type="text" id="inqClient" required />
+              </div>
+              <div class="form-group">
+                <label>رقم الجوال *</label>
+                <input type="tel" id="inqPhone" required />
+              </div>
+              <div class="form-group">
+                <label>الخدمة المطلوبة *</label>
+                <select id="inqService" class="sp2-service-select" required></select>
+              </div>
+              <div class="form-group">
+                <label>السعر المبدئي إن وجد (ر.س)</label>
+                <input type="number" step="0.01" min="0" id="inqPrice" placeholder="0.00" />
+              </div>
+              <div class="form-group">
+                <label>حالة الاستفسار *</label>
+                <select id="inqStatus" required>
+                  <option value="جديد">جديد</option>
+                  <option value="تم التواصل">تم التواصل</option>
+                  <option value="بانتظار رد العميل">بانتظار رد العميل</option>
+                  <option value="مهتم بالخدمة">مهتم بالخدمة</option>
+                  <option value="تم تحويله إلى معاينة">تم تحويله إلى معاينة</option>
+                  <option value="تم البيع">تم البيع</option>
+                  <option value="لم يتم الاتفاق">لم يتم الاتفاق</option>
+                  <option value="مغلق">مغلق</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>تفاصيل الاستفسار *</label>
+                <textarea id="inqDetails" required></textarea>
+              </div>
+              <div class="form-group full">
+                <label>نتيجة التواصل *</label>
+                <textarea id="inqResult" required placeholder="ماذا تم الاتفاق عليه أو سبب عدم الاتفاق..."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">حفظ الاستفسار</button>
+              <button type="button" class="btn btn-outline" onclick="resetInquiryForm()">تفريغ الحقول</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>سجل الاستفسارات</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>العميل</th>
+                  <th>الجوال</th>
+                  <th>الخدمة</th>
+                  <th>التفاصيل</th>
+                  <th>السعر المبدئي</th>
+                  <th>الحالة</th>
+                  <th>نتيجة التواصل</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="inquiryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. INSPECTION -->
+      <section id="tab-inspection" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>قسم المعاينات (Inspection)</h2>
+            <p>تسجيل المعاينات الفنية للعملاء، تحديد السعر المقدم، وإرفاق صور المعاينة</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span id="inspFormTitle">إضافة معاينة جديدة</span></div>
+          <form id="inspectionForm" onsubmit="saveInspection(event)">
+            <input type="hidden" id="inspEditId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label>رقم الطلب *</label>
+                <input type="text" id="inspOrderId" list="ordersDatalist" required placeholder="اختر أو أدخل رقم الطلب" />
+              </div>
+              <div class="form-group">
+                <label>تاريخ المعاينة *</label>
+                <input type="date" id="inspDate" required />
+              </div>
+              <div class="form-group">
+                <label>اسم العميل *</label>
+                <input type="text" id="inspClient" required />
+              </div>
+              <div class="form-group">
+                <label>الموقع *</label>
+                <input type="text" id="inspLocation" required />
+              </div>
+              <div class="form-group">
+                <label>اسم مسؤول المعاينة *</label>
+                <input type="text" id="inspInspector" required />
+              </div>
+              <div class="form-group">
+                <label>الفريق المكلف *</label>
+                <select id="inspTeam" class="team-select" required></select>
+              </div>
+              <div class="form-group">
+                <label>نوع الخدمة *</label>
+                <select id="inspService" class="sp2-service-select" required></select>
+              </div>
+              <div class="form-group">
+                <label>السعر المقدم للعميل (ر.س) *</label>
+                <input type="number" step="0.01" min="0" id="inspQuote" required />
+              </div>
+              <div class="form-group">
+                <label>حالة المعاينة *</label>
+                <select id="inspStatus" required>
+                  <option value="لم يتم تحديد موعد">لم يتم تحديد موعد</option>
+                  <option value="تم تحديد موعد">تم تحديد موعد</option>
+                  <option value="تمت المعاينة">تمت المعاينة</option>
+                  <option value="بانتظار عرض السعر">بانتظار عرض السعر</option>
+                  <option value="تم إرسال عرض السعر">تم إرسال عرض السعر</option>
+                  <option value="بانتظار موافقة العميل">بانتظار موافقة العميل</option>
+                  <option value="تمت الموافقة">تمت الموافقة</option>
+                  <option value="لم تتم الموافقة">لم تتم الموافقة</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>إرفاق صور المعاينة</label>
+                <input type="file" id="inspPhotos" accept="image/*" multiple onchange="handleFileInput(this, 'inspTempAttachments')" />
+                <div class="attach-preview" id="inspTempPreview"></div>
+              </div>
+              <div class="form-group full">
+                <label>تفاصيل المعاينة الفنية *</label>
+                <textarea id="inspDetails" required></textarea>
+              </div>
+              <div class="form-group">
+                <label>المشكلة الموجودة *</label>
+                <textarea id="inspProblem" required></textarea>
+              </div>
+              <div class="form-group">
+                <label>الخدمة المقترحة *</label>
+                <textarea id="inspProposed" required></textarea>
+              </div>
+              <div class="form-group full">
+                <label>ملاحظات إضافية</label>
+                <textarea id="inspNotes"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">حفظ المعاينة</button>
+              <button type="button" class="btn btn-outline" onclick="resetInspectionForm()">تفريغ الحقول</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>سجل المعاينات</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>تاريخ المعاينة</th>
+                  <th>العميل / الموقع</th>
+                  <th>مسؤول المعاينة</th>
+                  <th>الفريق</th>
+                  <th>الخدمة</th>
+                  <th>المشكلة والحل</th>
+                  <th>السعر المقدم</th>
+                  <th>الحالة</th>
+                  <th>المرفقات</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="inspectionTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. EXECUTION -->
+      <section id="tab-execution" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>قسم الخدمات والتنفيذ</h2>
+            <p>تسجيل ومتابعة الخدمات المعتمدة من العملاء وجدولتها وتنفيذها ميدانياً</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span id="execFormTitle">تسجيل خدمة للتنفيذ</span></div>
+          <form id="executionForm" onsubmit="saveExecution(event)">
+            <input type="hidden" id="execEditId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label>رقم الطلب *</label>
+                <input type="text" id="execOrderId" list="ordersDatalist" required />
+              </div>
+              <div class="form-group">
+                <label>اسم العميل *</label>
+                <input type="text" id="execClient" required />
+              </div>
+              <div class="form-group">
+                <label>نوع الخدمة *</label>
+                <select id="execService" class="sp2-service-select" required></select>
+              </div>
+              <div class="form-group">
+                <label>قيمة العمل (ر.س) *</label>
+                <input type="number" step="0.01" min="0" id="execValue" required />
+              </div>
+              <div class="form-group">
+                <label>تاريخ التنفيذ *</label>
+                <input type="date" id="execDate" required />
+              </div>
+              <div class="form-group">
+                <label>وقت التنفيذ *</label>
+                <input type="time" id="execTime" required />
+              </div>
+              <div class="form-group">
+                <label>الفريق المسؤول *</label>
+                <select id="execTeam" class="team-select" required></select>
+              </div>
+              <div class="form-group">
+                <label>أسماء الفنيين *</label>
+                <input type="text" id="execTechs" required placeholder="مثال: أحمد، محمود، سالم" />
+              </div>
+              <div class="form-group">
+                <label>حالة العمل *</label>
+                <select id="execStatus" required>
+                  <option value="بانتظار الجدولة">بانتظار الجدولة</option>
+                  <option value="مجدول">مجدول</option>
+                  <option value="جاري التنفيذ">جاري التنفيذ</option>
+                  <option value="مكتمل">مكتمل</option>
+                  <option value="مؤجل">مؤجل</option>
+                  <option value="ملغي">ملغي</option>
+                  <option value="يحتاج إلى زيارة إضافية">يحتاج إلى زيارة إضافية</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>تفاصيل الأعمال المطلوبة *</label>
+                <textarea id="execDetails" required></textarea>
+              </div>
+              <div class="form-group full" id="execReasonGroup">
+                <label>سبب التأجيل أو عدم التحويل / ملاحظات التنفيذ</label>
+                <input type="text" id="execReason" placeholder="يُستخدم في التقارير عند التأجيل أو الإلغاء أو زيارة إضافية" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">حفظ التنفيذ</button>
+              <button type="button" class="btn btn-outline" onclick="resetExecutionForm()">تفريغ الحقول</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>جدول الخدمات والتنفيذ</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>العميل</th>
+                  <th>نوع الخدمة</th>
+                  <th>القيمة</th>
+                  <th>التاريخ والوقت</th>
+                  <th>الفريق والفنيون</th>
+                  <th>تفاصيل العمل</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="executionTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CUSTOMER SERVICE -->
+      <section id="tab-cs" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>قسم خدمة العملاء (Customer Service)</h2>
+            <p>تنسيق المواعيد وتأكيد العملاء ومتابعة طلبات إعادة الاتصال أو تحديد موعد جديد</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span id="csFormTitle">إضافة سجل تنسيق مع العميل</span></div>
+          <form id="csForm" onsubmit="saveCsRecord(event)">
+            <input type="hidden" id="csEditId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label>رقم الطلب *</label>
+                <input type="text" id="csOrderId" list="ordersDatalist" required />
+              </div>
+              <div class="form-group">
+                <label>تاريخ إرسال الطلب *</label>
+                <input type="date" id="csSentDate" required />
+              </div>
+              <div class="form-group">
+                <label>اسم العميل ورقم التواصل *</label>
+                <input type="text" id="csClientContact" required placeholder="مثال: خالد العتيبي - 0501234567" />
+              </div>
+              <div class="form-group">
+                <label>الخدمة المطلوبة *</label>
+                <select id="csService" class="sp2-service-select" required></select>
+              </div>
+              <div class="form-group">
+                <label>المنطقة / الحي *</label>
+                <input type="text" id="csArea" required />
+              </div>
+              <div class="form-group">
+                <label>الموعد المطلوب *</label>
+                <input type="datetime-local" id="csRequestedTime" required />
+              </div>
+              <div class="form-group">
+                <label>تأكيد العميل *</label>
+                <select id="csConfirmed" required>
+                  <option value="مؤكد">مؤكد</option>
+                  <option value="بانتظار التأكيد">بانتظار التأكيد</option>
+                  <option value="يحتاج إعادة اتصال">يحتاج إعادة اتصال</option>
+                  <option value="طلب موعد جديد">طلب موعد جديد</option>
+                  <option value="غير متجاوب">غير متجاوب</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>حالة التنسيق *</label>
+                <select id="csStatus" required>
+                  <option value="منسق ومجدول">منسق ومجدول</option>
+                  <option value="يحتاج إعادة اتصال">يحتاج إعادة اتصال</option>
+                  <option value="بحاجة لتحديد موعد جديد">بحاجة لتحديد موعد جديد</option>
+                  <option value="تم الإرسال للقسم">تم الإرسال للقسم</option>
+                  <option value="مغلق">مغلق</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>ملاحظات خدمة العملاء</label>
+                <textarea id="csNotes"></textarea>
+              </div>
+              <div class="form-group full">
+                <label>ملاحظات مسؤول القسم</label>
+                <textarea id="csDeptNotes"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">حفظ التنسيق</button>
+              <button type="button" class="btn btn-outline" onclick="resetCsForm()">تفريغ الحقول</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>قائمة التنسيق وإعادة الاتصال</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-warning" id="btnFilterRecall" onclick="toggleRecallFilter()">عرض طلبات إعادة الاتصال / موعد جديد فقط</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>تاريخ الإرسال</th>
+                  <th>العميل والتواصل</th>
+                  <th>الخدمة</th>
+                  <th>المنطقة / الحي</th>
+                  <th>الموعد المطلوب</th>
+                  <th>تأكيد العميل</th>
+                  <th>ملاحظات خدمة العملاء</th>
+                  <th>ملاحظات مسؤول القسم</th>
+                  <th>حالة التنسيق</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="csTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PAYMENTS -->
+      <section id="tab-payments" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>قسم المدفوعات والتحصيل (Payments)</h2>
+            <p>قسم مستقل لمتابعة الفواتير، الدفعات، حساب المبلغ المتبقي تلقائياً، وإرفاق الفواتير وإثباتات التحويل</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span id="payFormTitle">تسجيل عملية دفع / تحصيل</span></div>
+          <form id="paymentForm" onsubmit="savePayment(event)">
+            <input type="hidden" id="payEditId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label>رقم الطلب *</label>
+                <input type="text" id="payOrderId" list="ordersDatalist" required />
+              </div>
+              <div class="form-group">
+                <label>اسم العميل *</label>
+                <input type="text" id="payClient" required />
+              </div>
+              <div class="form-group">
+                <label>إجمالي قيمة الخدمة (ر.س) *</label>
+                <input type="number" step="0.01" min="0" id="payTotal" required oninput="calcRemaining()" />
+              </div>
+              <div class="form-group">
+                <label>المبلغ المدفوع (ر.س) *</label>
+                <input type="number" step="0.01" min="0" id="payPaid" required oninput="calcRemaining()" />
+              </div>
+              <div class="form-group">
+                <label>المبلغ المتبقي (تلقائي)</label>
+                <input type="number" step="0.01" id="payRemaining" readonly />
+              </div>
+              <div class="form-group">
+                <label>طريقة الدفع *</label>
+                <select id="payMethod" required>
+                  <option value="تحويل بنكي إلى حساب الشركة">تحويل بنكي إلى حساب الشركة</option>
+                  <option value="شبكة / مدى">شبكة / مدى</option>
+                  <option value="نقداً">نقداً</option>
+                  <option value="دفع جزئي">دفع جزئي</option>
+                  <option value="لم يتم الدفع">لم يتم الدفع</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>تاريخ الدفع *</label>
+                <input type="date" id="payDate" required />
+              </div>
+              <div class="form-group">
+                <label>حالة الدفع *</label>
+                <select id="payStatus" required>
+                  <option value="مدفوع بالكامل">مدفوع بالكامل</option>
+                  <option value="مدفوع جزئياً">مدفوع جزئياً</option>
+                  <option value="غير مدفوع">غير مدفوع</option>
+                  <option value="بانتظار التحويل">بانتظار التحويل</option>
+                  <option value="تم التحصيل">تم التحصيل</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>رقم الفاتورة أو مرجع التحويل</label>
+                <input type="text" id="payRef" placeholder="INV-001 أو رقم المرجع البنكي" />
+              </div>
+              <div class="form-group">
+                <label>إرفاق الفاتورة أو إثبات التحويل</label>
+                <input type="file" id="payProof" accept="image/*,.pdf" multiple onchange="handleFileInput(this, 'payTempAttachments')" />
+                <div class="attach-preview" id="payTempPreview"></div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-success">حفظ سجل الدفع</button>
+              <button type="button" class="btn btn-outline" onclick="resetPaymentForm()">تفريغ الحقول</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>سجل المدفوعات والتحصيل</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>العميل</th>
+                  <th>إجمالي الخدمة</th>
+                  <th>المدفوع</th>
+                  <th>المتبقي</th>
+                  <th>طريقة الدفع</th>
+                  <th>تاريخ الدفع</th>
+                  <th>حالة الدفع</th>
+                  <th>الفاتورة / المرجع</th>
+                  <th>المرفقات</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="paymentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. TEAMS MANAGEMENT -->
+      <section id="tab-teams" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>إدارة الفرق (الفرق الثلاثة لقسم SP2)</h2>
+            <p>متابعة قادة الفرق والفنيين والأعمال المنجزة والمتبقية وقيمة الأعمال المنفذة وتقييم الأداء</p>
+          </div>
+        </div>
+
+        <div class="teams-grid" id="teamsCardsGrid"></div>
+
+        <div class="card">
+          <div class="card-title"><span>تعديل بيانات الفريق وتقييم الأداء</span></div>
+          <form id="teamForm" onsubmit="saveTeam(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>اختر الفريق *</label>
+                <select id="teamSelectEdit" onchange="loadTeamIntoForm()" required></select>
+              </div>
+              <div class="form-group">
+                <label>اسم قائد الفريق *</label>
+                <input type="text" id="teamLeader" required />
+              </div>
+              <div class="form-group">
+                <label>تقييم أداء الفريق (من 100) *</label>
+                <input type="number" min="0" max="100" id="teamRating" required />
+              </div>
+              <div class="form-group full">
+                <label>أسماء الفنيين *</label>
+                <input type="text" id="teamMembers" required />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">تحديث بيانات الفريق</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>أعمال الفريق المحدد بشكل منفصل</span>
+            <select id="teamDetailFilter" style="max-width:220px;" onchange="renderTeamJobs()">
+              <option value="الفريق 1">الفريق 1</option>
+              <option value="الفريق 2">الفريق 2</option>
+              <option value="الفريق 3">الفريق 3</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>العميل</th>
+                  <th>الخدمة</th>
+                  <th>تاريخ التنفيذ</th>
+                  <th>القيمة</th>
+                  <th>حالة التنفيذ</th>
+                </tr>
+              </thead>
+              <tbody id="teamJobsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. REPORTS -->
+      <section id="tab-reports" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>التقارير اليومية والشهرية والأسبوعية</h2>
+            <p>استخراج تقرير شامل بالأداء المالي والتشغيلي والفرق وأسباب التأجيل وعدم التحويل</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-item">
+            <label>نوع التقرير</label>
+            <select id="reportPeriod" onchange="onReportPeriodChange()">
+              <option value="daily">تقرير يومي</option>
+              <option value="weekly">تقرير أسبوعي</option>
+              <option value="monthly" selected>تقرير شهري</option>
+              <option value="custom">فترة مخصصة</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>من تاريخ</label>
+            <input type="date" id="repFrom" onchange="generateReport()" />
+          </div>
+          <div class="filter-item">
+            <label>إلى تاريخ</label>
+            <input type="date" id="repTo" onchange="generateReport()" />
+          </div>
+          <div class="filter-item" style="flex:0;">
+            <button class="btn btn-primary" onclick="generateReport()">تحديث التقرير</button>
+          </div>
+          <div class="filter-item" style="flex:0;">
+            <button class="btn btn-success" onclick="exportReportExcel()">تصدير Excel</button>
+          </div>
+          <div class="filter-item" style="flex:0;">
+            <button class="btn btn-outline" onclick="window.print()">طباعة / PDF</button>
+          </div>
+        </div>
+
+        <div id="reportOutput"></div>
+      </section>
+
+      <!-- 10. SEARCH & EXPORT -->
+      <section id="tab-search" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>البحث والتصفية وتصدير البيانات</h2>
+            <p>ابحث في جميع الطلبات وقم بتصدير النتائج إلى Excel أو PDF</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-item">
+            <label>رقم الطلب</label>
+            <input type="text" id="srchOrderId" placeholder="SP2-..." oninput="runSearch()" />
+          </div>
+          <div class="filter-item">
+            <label>اسم العميل</label>
+            <input type="text" id="srchClient" placeholder="اسم العميل" oninput="runSearch()" />
+          </div>
+          <div class="filter-item">
+            <label>رقم الجوال</label>
+            <input type="text" id="srchPhone" placeholder="05..." oninput="runSearch()" />
+          </div>
+          <div class="filter-item">
+            <label>تاريخ الطلب</label>
+            <input type="date" id="srchDate" onchange="runSearch()" />
+          </div>
+          <div class="filter-item">
+            <label>نوع الخدمة</label>
+            <select id="srchService" class="sp2-service-select" onchange="runSearch()">
+              <option value="">الكل</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>اسم الفريق</label>
+            <select id="srchTeam" class="team-select" onchange="runSearch()">
+              <option value="">الكل</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>حالة التنفيذ / الطلب</label>
+            <select id="srchExecStatus" onchange="runSearch()">
+              <option value="">الكل</option>
+              <option value="بانتظار الجدولة">بانتظار الجدولة</option>
+              <option value="مجدول">مجدول</option>
+              <option value="جاري التنفيذ">جاري التنفيذ</option>
+              <option value="مكتمل">مكتمل</option>
+              <option value="مؤجل">مؤجل</option>
+              <option value="ملغي">ملغي</option>
+              <option value="يحتاج إلى زيارة إضافية">يحتاج إلى زيارة إضافية</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>حالة الدفع</label>
+            <select id="srchPayStatus" onchange="runSearch()">
+              <option value="">الكل</option>
+              <option value="مدفوع بالكامل">مدفوع بالكامل</option>
+              <option value="مدفوع جزئياً">مدفوع جزئياً</option>
+              <option value="غير مدفوع">غير مدفوع</option>
+              <option value="بانتظار التحويل">بانتظار التحويل</option>
+              <option value="تم التحصيل">تم التحصيل</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>نتائج البحث (<span id="searchResultCount">0</span>)</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-success" onclick="exportSearchExcel()">تصدير Excel</button>
+              <button class="btn btn-sm btn-outline" onclick="window.print()">تصدير / طباعة PDF</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>تاريخ الطلب</th>
+                  <th>العميل</th>
+                  <th>الجوال</th>
+                  <th>الخدمة</th>
+                  <th>الفريق</th>
+                  <th>حالة التنفيذ</th>
+                  <th>إجمالي الخدمة</th>
+                  <th>المدفوع</th>
+                  <th>المتبقي</th>
+                  <th>حالة الدفع</th>
+                </tr>
+              </thead>
+              <tbody id="searchTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. PERMISSIONS -->
+      <section id="tab-permissions" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>الصلاحيات وحسابات الموظفين</h2>
+            <p>إدارة صلاحيات مسؤول القسم، خدمة العملاء، قادة الفرق، والإدارة، وإضافة حسابات الموظفين</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>مصفوفة الصلاحيات المعتمدة</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الدور الوظيفي</th>
+                  <th>الصلاحيات الممنوحة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge b-blue">مسؤول القسم</span></td>
+                  <td>صلاحية كاملة وإدارة ومتابعة جميع الطلبات، الفرق، المدفوعات، التقارير، وسجل التعديلات.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge b-green">خدمة العملاء</span></td>
+                  <td>إضافة الطلبات والاستفسارات والتنسيق وتحديث بيانات التواصل والمتابعة.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge b-amber">قائد فريق</span></td>
+                  <td>الاطلاع على الطلبات المسندة إليه وتحديث حالة التنفيذ وإضافة المعاينات.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge b-gray">الإدارة</span></td>
+                  <td>الاطلاع على التقارير والإحصائيات ولوحة التحكم والبيانات العامة.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>إضافة حساب موظف جديد</span></div>
+          <form id="userForm" onsubmit="addUserAccount(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>اسم الموظف *</label>
+                <input type="text" id="usrName" required />
+              </div>
+              <div class="form-group">
+                <label>الدور / الصلاحية *</label>
+                <select id="usrRole" required>
+                  <option value="dept_head">مسؤول القسم</option>
+                  <option value="cs">خدمة العملاء</option>
+                  <option value="team_lead">قائد فريق</option>
+                  <option value="management">الإدارة</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>اسم المستخدم / المعرف *</label>
+                <input type="text" id="usrHandle" required placeholder="مثال: emp_ahmed" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">إضافة الحساب</button>
+            </div>
+          </form>
+
+          <div class="table-wrap" style="margin-top:16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>اسم الموظف</th>
+                  <th>الصلاحية</th>
+                  <th>المعرف</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. AUDIT LOG & BACKUP -->
+      <section id="tab-audit" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>سجل التعديلات والنسخ الاحتياطي</h2>
+            <p>الاحتفاظ بكافة التعديلات والعمليات، واستعادة أو تصدير النسخة الاحتياطية الكاملة</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>إدارة النسخ الاحتياطي واستعادة البيانات</span></div>
+          <div class="form-actions" style="margin-top:0;">
+            <button class="btn btn-primary" onclick="exportBackupJSON()">تحميل نسخة احتياطية (JSON)</button>
+            <label class="btn btn-outline" style="cursor:pointer;">
+              استعادة نسخة احتياطية (JSON)
+              <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+            </label>
+            <button class="btn btn-danger" onclick="resetDemoData()">إعادة ضبط البيانات الافتراضية</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>سجل التعديلات والعمليات</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الوقت والتاريخ</th>
+                  <th>المستخدم / الصلاحية</th>
+                  <th>القسم</th>
+                  <th>تفاصيل التعديل أو العملية</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Datalist for Order IDs -->
+  <datalist id="ordersDatalist"></datalist>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'SP2_TECHNICAL24_DB_V1';
+
+    const SP2_SERVICES = [
+      'عزل الخزانات وبايبات',
+      'تركيب وصيانة الفلاتر.',
+      'تسليك الصرف الصحي.',
+      'رش ومكافحة الحشرات.',
+      'توريد وتركيب مضخات المياه.',
+      'توريد وتركيب السخانات المركزية.',
+      'تنظيف وتعقيم الخزانات'
+    ];
+
+    const ROLE_LABELS = {
+      dept_head: 'مسؤول القسم (صلاحية كاملة)',
+      cs: 'خدمة العملاء',
+      team_lead: 'قائد فريق',
+      management: 'الإدارة'
+    };
+
+    function todayStr() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function monthStartStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+    }
+
+    function createInitialState() {
+      const t = todayStr();
+      return {
+        currentRole: 'dept_head',
+        orders: [
+          {
+            id: 'SP2-1001',
+            date: t,
+            clientName: 'شركة الأفق التجارية',
+            phone: '0501122334',
+            location: 'الرياض - العليا',
+            source: 'عميل مباشر',
+            service: 'تنظيف وتعقيم الخزانات',
+            details: 'تنظيف وتعقيم خزان أرضي وعلوي مع فحص العوامات',
+            assignee: 'أحمد منصور'
+          },
+          {
+            id: 'SP2-1002',
+            date: t,
+            clientName: 'مجمع الشفاء الطبي',
+            phone: '0559876543',
+            location: 'الرياض - النرجس',
+            source: 'خدمة العملاء',
+            service: 'رش ومكافحة الحشرات.',
+            details: 'برنامج مكافحة وقائية شامل للمجمع الطبي',
+            assignee: 'سارة الدوسري'
+          }
+        ],
+        inquiries: [
+          {
+            id: 'INQ-1',
+            date: t,
+            client: 'فيلا م. الغامدي',
+            phone: '0563344556',
+            service: 'توريد وتركيب مضخات المياه.',
+            details: 'ضعف ضغط المياه في الدور الثاني والملحق',
+            initialPrice: 1850,
+            status: 'مهتم بالخدمة',
+            result: 'تم إرسال عرض السعر المبدئي والعميل يراجع الموعد'
+          }
+        ],
+        inspections: [
+          {
+            id: 'INSP-1',
+            orderId: 'SP2-1001',
+            date: t,
+            client: 'شركة الأفق التجارية',
+            location: 'الرياض - العليا',
+            inspector: 'م. محمود حسن',
+            team: 'الفريق 1',
+            service: 'تنظيف وتعقيم الخزانات',
+            details: 'معاينة الخزان الأرضي سعة 40 طن والعلوي سعة 10 طن',
+            problem: 'ترسبات طينية وطحالب خفيفة في القاع',
+            proposed: 'تفريغ كامل، غسيل بالضغط، تعقيم بمواد معتمدة، وفحص العوامة',
+            quote: 1400,
+            status: 'تمت الموافقة',
+            notes: 'يفضل التنفيذ صباحاً قبل الذروة',
+            attachments: []
+          }
+        ],
+        executions: [
+          {
+            id: 'EXEC-1',
+            orderId: 'SP2-1001',
+            client: 'شركة الأفق التجارية',
+            service: 'تنظيف وتعقيم الخزانات',
+            value: 1400,
+            date: t,
+            time: '09:00',
+            team: 'الفريق 1',
+            techs: 'أحمد، سالم',
+            status: 'مجدول',
+            details: 'تنفيذ غسيل وتعقيم الخزانات الأرضية والعلوية',
+            reason: ''
+          },
+          {
+            id: 'EXEC-2',
+            orderId: 'SP2-1002',
+            client: 'مجمع الشفاء الطبي',
+            service: 'رش ومكافحة الحشرات.',
+            value: 2200,
+            date: t,
+            time: '14:00',
+            team: 'الفريق 2',
+            techs: 'ياسر، كرم',
+            status: 'جاري التنفيذ',
+            details: 'رش الممرات والغرف والمناطق الخارجية',
+            reason: ''
+          }
+        ],
+        csRecords: [
+          {
+            id: 'CS-1',
+            orderId: 'SP2-1001',
+            sentDate: t,
+            clientContact: 'شركة الأفق التجارية - 0501122334',
+            service: 'تنظيف وتعقيم الخزانات',
+            area: 'الرياض - العليا',
+            requestedTime: `${t}T09:00`,
+            confirmed: 'مؤكد',
+            status: 'منسق ومجدول',
+            notes: 'تم تأكيد الموعد مع مسؤول الصيانة بالموقع',
+            deptNotes: 'تجهيز مضخة الغسيل ومواد التعقيم'
+          }
+        ],
+        payments: [
+          {
+            id: 'PAY-1',
+            orderId: 'SP2-1001',
+            client: 'شركة الأفق التجارية',
+            total: 1400,
+            paid: 700,
+            remaining: 700,
+            method: 'دفع جزئي',
+            date: t,
+            status: 'مدفوع جزئياً',
+            ref: 'INV-2026-01',
+            attachments: []
+          },
+          {
+            id: 'PAY-2',
+            orderId: 'SP2-1002',
+            client: 'مجمع الشفاء الطبي',
+            total: 2200,
+            paid: 0,
+            remaining: 2200,
+            method: 'لم يتم الدفع',
+            date: t,
+            status: 'غير مدفوع',
+            ref: 'INV-2026-02',
+            attachments: []
+          }
+        ],
+        teams: [
+          { name: 'الفريق 1', leader: 'أحمد علي', members: 'أحمد علي، سالم الحربي، وليد حسن', rating: 92 },
+          { name: 'الفريق 2', leader: 'ياسر محمود', members: 'ياسر محمود، كرم سعيد، طارق عمر', rating: 88 },
+          { name: 'الفريق 3', leader: 'محمود إبراهيم', members: 'محمود إبراهيم، حسن عادل، كريم نبيل', rating: 85 }
+        ],
+        users: [
+          { name: 'مسؤول قسم SP2', role: 'dept_head', handle: 'sp2_head' },
+          { name: 'موظف خدمة العملاء', role: 'cs', handle: 'cs_sp2' },
+          { name: 'قائد الفريق الأول', role: 'team_lead', handle: 'lead_t1' },
+          { name: 'الإدارة العليا', role: 'management', handle: 'mgmt_view' }
+        ],
+        auditLog: [
+          {
+            time: new Date().toLocaleString('ar-SA'),
+            user: 'مسؤول القسم',
+            section: 'النظام',
+            action: 'تهيئة قاعدة البيانات الأولية لقسم SP2 – Technical 24'
+          }
+        ]
+      };
+    }
+
+    let db = loadDB();
+    let inspTempAttachments = [];
+    let payTempAttachments = [];
+    let recallOnlyFilter = false;
+    let lastSearchRows = [];
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const initial = createInitialState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+          return initial;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      updateCounts();
+      updateDatalist();
+    }
+
+    function logAudit(section, action) {
+      db.auditLog.unshift({
+        time: new Date().toLocaleString('ar-SA'),
+        user: ROLE_LABELS[db.currentRole] || db.currentRole,
+        section,
+        action
+      });
+      saveDB();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.add('active');
+      document.getElementById('sidebar').classList.remove('open');
+
+      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'teams') renderTeams();
+      if (tabName === 'reports') generateReport();
+      if (tabName === 'search') runSearch();
+      if (tabName === 'permissions') renderUsers();
+      if (tabName === 'audit') renderAudit();
+    }
+
+    function changeRole(role) {
+      db.currentRole = role;
+      document.getElementById('activeRoleBanner').textContent = `المستخدم الحالي: ${ROLE_LABELS[role]}`;
+      logAudit('الصلاحيات', `تغيير الدور النشط إلى: ${ROLE_LABELS[role]}`);
+      applyRolePermissions();
+      showToast(`تم التبديل إلى صلاحية: ${ROLE_LABELS[role]}`);
+    }
+
+    function applyRolePermissions() {
+      const role = db.currentRole;
+      // الإدارة للعرض والتقارير فقط
+      const readOnly = role === 'management';
+      document.querySelectorAll('form button[type="submit"]').forEach(btn => {
+        btn.disabled = readOnly;
+      });
+    }
+
+    function populateSelects() {
+      document.querySelectorAll('.sp2-service-select').forEach(sel => {
+        const isFilter = sel.id === 'srchService';
+        const currentVal = sel.value;
+        sel.innerHTML = isFilter ? '<option value="">الكل</option>' : '';
+        SP2_SERVICES.forEach(srv => {
+          const opt = document.createElement('option');
+          opt.value = srv;
+          opt.textContent = srv;
+          sel.appendChild(opt);
+        });
+        if (currentVal) sel.value = currentVal;
+      });
+
+      document.querySelectorAll('.team-select').forEach(sel => {
+        const isFilter = sel.id === 'srchTeam';
+        const currentVal = sel.value;
+        sel.innerHTML = isFilter ? '<option value="">الكل</option>' : '';
+        db.teams.forEach(tm => {
+          const opt = document.createElement('option');
+          opt.value = tm.name;
+          opt.textContent = tm.name;
+          sel.appendChild(opt);
+        });
+        if (currentVal) sel.value = currentVal;
+      });
+
+      const teamEditSel = document.getElementById('teamSelectEdit');
+      if (teamEditSel) {
+        const prev = teamEditSel.value;
+        teamEditSel.innerHTML = '';
+        db.teams.forEach(tm => {
+          const opt = document.createElement('option');
+          opt.value = tm.name;
+          opt.textContent = tm.name;
+          teamEditSel.appendChild(opt);
+        });
+        if (prev) teamEditSel.value = prev;
+      }
+    }
+
+    function updateDatalist() {
+      const dl = document.getElementById('ordersDatalist');
+      dl.innerHTML = '';
+      db.orders.forEach(o => {
+        const opt = document.createElement('option');
+        opt.value = o.id;
+        opt.label = `${o.clientName} - ${o.service}`;
+        dl.appendChild(opt);
+      });
+    }
+
+    function updateCounts() {
+      document.getElementById('count-orders').textContent = db.orders.length;
+      document.getElementById('count-inquiries').textContent = db.inquiries.length;
+      document.getElementById('count-inspections').textContent = db.inspections.length;
+      document.getElementById('count-executions').textContent = db.executions.length;
+      document.getElementById('count-cs').textContent = db.csRecords.length;
+      document.getElementById('count-payments').textContent = db.payments.length;
+    }
+
+    function formatMoney(num) {
+      return `${Number(num || 0).toLocaleString('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`;
+    }
+
+    function statusBadge(st) {
+      if (!st) return '<span class="badge b-gray">-</span>';
+      if (st.includes('مكتمل') || st.includes('تمت الموافقة') || st.includes('مدفوع بالكامل') || st.includes('تم التحصيل') || st.includes('مؤكد') || st.includes('تم البيع')) {
+        return `<span class="badge b-green">${st}</span>`;
+      }
+      if (st.includes('ملغي') || st.includes('لم تتم الموافقة') || st.includes('لم يتم الاتفاق') || st.includes('غير مدفوع') || st.includes('غير متجاوب')) {
+        return `<span class="badge b-red">${st}</span>`;
+      }
+      if (st.includes('مؤجل') || st.includes('بانتظار') || st.includes('جزئياً') || st.includes('إعادة اتصال') || st.includes('موعد جديد') || st.includes('زيارة إضافية')) {
+        return `<span class="badge b-amber">${st}</span>`;
+      }
+      return `<span class="badge b-blue">${st}</span>`;
+    }
+
+    // DASHBOARD
+    function applyDashPreset() {
+      const preset = document.getElementById('dashPreset').value;
+      const fromEl = document.getElementById('dashFrom');
+      const toEl = document.getElementById('dashTo');
+      const t = todayStr();
+
+      if (preset === 'all') {
+        fromEl.value = '';
+        toEl.value = '';
+      } else if (preset === 'today') {
+        fromEl.value = t;
+        toEl.value = t;
+      } else if (preset === 'month') {
+        fromEl.value = monthStartStr();
+        toEl.value = t;
+      }
+      renderDashboard();
+    }
+
+    function resetDashFilter() {
+      document.getElementById('dashPreset').value = 'all';
+      document.getElementById('dashFrom').value = '';
+      document.getElementById('dashTo').value = '';
+      renderDashboard();
+    }
+
+    function inRange(dateStr, fromStr, toStr) {
+      if (!dateStr) return true;
+      if (fromStr && dateStr < fromStr) return false;
+      if (toStr && dateStr > toStr) return false;
+      return true;
+    }
+
+    function renderDashboard() {
+      const fromStr = document.getElementById('dashFrom').value;
+      const toStr = document.getElementById('dashTo').value;
+
+      const orders = db.orders.filter(o => inRange(o.date, fromStr, toStr));
+      const inspections = db.inspections.filter(i => inRange(i.date, fromStr, toStr));
+      const executions = db.executions.filter(e => inRange(e.date, fromStr, toStr));
+      const payments = db.payments.filter(p => inRange(p.date, fromStr, toStr));
+
+      const totalOrders = orders.length;
+      const newOrders = orders.filter(o => {
+        const ex = db.executions.find(e => e.orderId === o.id);
+        return !ex;
+      }).length;
+      const totalInspections = inspections.length;
+      const quotesSent = inspections.filter(i =>
+        ['تم إرسال عرض السعر', 'بانتظار موافقة العميل', 'تمت الموافقة', 'لم تتم الموافقة'].includes(i.status)
+      ).length;
+      const approvedOrders = inspections.filter(i => i.status === 'تمت الموافقة').length;
+      const scheduledJobs = executions.filter(e => e.status === 'مجدول').length;
+      const inProgressJobs = executions.filter(e => e.status === 'جاري التنفيذ').length;
+      const completedJobs = executions.filter(e => e.status === 'مكتمل').length;
+      const cancelledOrders = executions.filter(e => e.status === 'ملغي').length;
+      const postponedOrders = executions.filter(e => e.status === 'مؤجل').length;
+
+      const totalSales = payments.reduce((sum, p) => sum + Number(p.total || 0), 0);
+      const totalCollected = payments.reduce((sum, p) => sum + Number(p.paid || 0), 0);
+      const totalRemaining = payments.reduce((sum, p) => sum + Math.max(0, Number(p.total || 0) - Number(p.paid || 0)), 0);
+      const uncollectedCount = payments.filter(p => Number(p.paid || 0) < Number(p.total || 0) || p.status === 'غير مدفوع' || p.status === 'بانتظار التحويل').length;
+
+      const cards = [
+        { label: 'إجمالي الطلبات', val: totalOrders, cls: '' },
+        { label: 'عدد الطلبات الجديدة', val: newOrders, cls: 'info' },
+        { label: 'عدد المعاينات', val: totalInspections, cls: '' },
+        { label: 'عدد عروض الأسعار المرسلة', val: quotesSent, cls: 'info' },
+        { label: 'عدد الطلبات التي تمت الموافقة عليها', val: approvedOrders, cls: 'success' },
+        { label: 'عدد الأعمال المجدولة', val: scheduledJobs, cls: 'info' },
+        { label: 'عدد الأعمال قيد التنفيذ', val: inProgressJobs, cls: 'warning' },
+        { label: 'عدد الأعمال المكتملة', val: completedJobs, cls: 'success' },
+        { label: 'عدد الطلبات الملغاة', val: cancelledOrders, cls: 'danger' },
+        { label: 'عدد الطلبات المؤجلة', val: postponedOrders, cls: 'warning' },
+        { label: 'إجمالي المبيعات', val: formatMoney(totalSales), cls: 'success' },
+        { label: 'إجمالي المبالغ المحصلة', val: formatMoney(totalCollected), cls: 'success' },
+        { label: 'المبالغ المتبقية', val: formatMoney(totalRemaining), cls: 'danger' },
+        { label: 'عدد الطلبات غير المحصلة', val: uncollectedCount, cls: 'danger' }
+      ];
+
+      document.getElementById('dashboardKpis').innerHTML = cards.map(c => `
+        <div class="kpi-card ${c.cls}">
+          <div class="kpi-label">${c.label}</div>
+          <div class="kpi-value">${c.val}</div>
+        </div>
+      `).join('');
+    }
+
+    // ORDERS CRUD
+    function resetOrderForm() {
+      document.getElementById('orderForm').reset();
+      document.getElementById('orderEditOriginalId').value = '';
+      document.getElementById('ordDate').value = todayStr();
+      document.getElementById('orderFormTitle').textContent = 'إضافة طلب جديد';
+      document.getElementById('orderEditBadge').style.display = 'none';
+      document.getElementById('orderSubmitBtn').textContent = 'حفظ الطلب';
+    }
+
+    function saveOrder(e) {
+      e.preventDefault();
+      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
+
+      const id = document.getElementById('ordId').value.trim();
+      const origId = document.getElementById('orderEditOriginalId').value.trim();
+
+      const duplicate = db.orders.some(o => o.id.toLowerCase() === id.toLowerCase() && o.id !== origId);
+      if (duplicate) {
+        alert('رقم الطلب موجود مسبقاً! يرجى إدخال رقم طلب مستقل وغير مكرر.');
+        return;
+      }
+
+      const item = {
+        id,
+        date: document.getElementById('ordDate').value,
+        clientName: document.getElementById('ordClientName').value.trim(),
+        phone: document.getElementById('ordPhone').value.trim(),
+        location: document.getElementById('ordLocation').value.trim(),
+        source: document.getElementById('ordSource').value,
+        service: document.getElementById('ordService').value,
+        assignee: document.getElementById('ordAssignee').value.trim(),
+        details: document.getElementById('ordDetails').value.trim()
+      };
+
+      if (origId) {
+        const idx = db.orders.findIndex(o => o.id === origId);
+        if (idx > -1) db.orders[idx] = item;
+        logAudit('الطلبات', `تعديل بيانات الطلب رقم ${id}`);
+        showToast('تم تحديث بيانات الطلب');
+      } else {
+        db.orders.unshift(item);
+        // إنشاء سجل مبدئي في المدفوعات ليسهل متابعة الطلب
+        db.payments.unshift({
+          id: 'PAY-' + Date.now(),
+          orderId: item.id,
+          client: item.clientName,
+          total: 0,
+          paid: 0,
+          remaining: 0,
+          method: 'لم يتم الدفع',
+          date: item.date,
+          status: 'غير مدفوع',
+          ref: '',
+          attachments: []
+        });
+        logAudit('الطلبات', `إضافة طلب جديد برقم ${id} للعميل ${item.clientName}`);
+        showToast('تم حفظ الطلب الجديد بنجاح');
+      }
+
+      saveDB();
+      renderOrders();
+      renderPayments();
+      resetOrderForm();
+    }
+
+    function editOrder(id) {
+      const o = db.orders.find(x => x.id === id);
+      if (!o) return;
+      document.getElementById('orderEditOriginalId').value = o.id;
+      document.getElementById('ordId').value = o.id;
+      document.getElementById('ordDate').value = o.date;
+      document.getElementById('ordClientName').value = o.clientName;
+      document.getElementById('ordPhone').value = o.phone;
+      document.getElementById('ordLocation').value = o.location;
+      document.getElementById('ordSource').value = o.source;
+      document.getElementById('ordService').value = o.service;
+      document.getElementById('ordAssignee').value = o.assignee;
+      document.getElementById('ordDetails').value = o.details;
+      document.getElementById('orderFormTitle').textContent = `تعديل الطلب: ${o.id}`;
+      document.getElementById('orderEditBadge').style.display = 'inline-block';
+      document.getElementById('orderSubmitBtn').textContent = 'تحديث الطلب';
+      switchTab('orders');
+    }
+
+    function deleteOrder(id) {
+      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
+      if (!confirm(`هل أنت متأكد من حذف الطلب رقم ${id}؟`)) return;
+      db.orders = db.orders.filter(x => x.id !== id);
+      logAudit('الطلبات', `حذف الطلب رقم ${id}`);
+      saveDB();
+      renderOrders();
+      showToast('تم حذف الطلب');
+    }
+
+    function renderOrders() {
+      const body = document.getElementById('ordersTableBody');
+      if (!db.orders.length) {
+        body.innerHTML = '<tr><td colspan="10" class="empty-row">لا توجد طلبات مسجلة حالياً</td></tr>';
+        return;
+      }
+      body.innerHTML = db.orders.map(o => `
+        <tr>
+          <td><strong>${o.id}</strong></td>
+          <td>${o.date}</td>
+          <td>${o.clientName}</td>
+          <td>${o.phone}</td>
+          <td>${o.location}</td>
+          <td><span class="badge b-gray">${o.source}</span></td>
+          <td>${o.service}</td>
+          <td>${o.details}</td>
+          <td>${o.assignee}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm btn-outline" onclick="editOrder('${o.id}')">تعديل</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteOrder('${o.id}')">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // INQUIRY CRUD
+    function resetInquiryForm() {
+      document.getElementById('inquiryForm').reset();
+      document.getElementById('inqEditId').value = '';
+      document.getElementById('inqDate').value = todayStr();
+      document.getElementById('inqFormTitle').textContent = 'تسجيل استفسار جديد';
+    }
+
+    function saveInquiry(e) {
+      e.preventDefault();
+      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
+      const editId = document.getElementById('inqEditId').value;
+      const item = {
+        id: editId || ('INQ-' + Date.now()),
+        date: document.getElementById('inqDate').value,
+        client: document.getElementById('inqClient').value.trim(),
+        phone: document.getElementById('inqPhone').value.trim(),
+        service: document.getElementById('inqService').value,
+        initialPrice: Number(document.getElementById('inqPrice').value || 0),
+        status: document.getElementById('inqStatus').value,
+        details: document.getElementById('inqDetails').value.trim(),
+        result: document.getElementById('inqResult').value.trim()
+      };
+
+      if (editId) {
+        const idx = db.inquiries.findIndex(x => x.id === editId);
+        if (idx > -1) db.inquiries[idx] = item;
+        logAudit('الإنكويري', `تعديل استفسار العميل ${item.client}`);
+      } else {
+        db.inquiries.unshift(item);
+        logAudit('الإنكويري', `إضافة استفسار جديد من ${item.client}`);
+      }
+
+      saveDB();
+      renderInquiries();
+      resetInquiryForm();
+      showToast('تم حفظ بيانات الاستفسار');
+    }
+
+    function editInquiry(id) {
+      const x = db.inquiries.find(i => i.id === id);
+      if (!x) return;
+      document.getElementById('inqEditId').value = x.id;
+      document.getElementById('inqDate').value = x.date;
+      document.getElementById('inqClient').value = x.client;
+      document.getElementById('inqPhone').value = x.phone;
+      document.getElementById('inqService').value = x.service;
+      document.getElementById('inqPrice').value = x.initialPrice;
+      document.getElementById('inqStatus').value = x.status;
+      document.getElementById('inqDetails').value = x.details;
+      document.getElementById('inqResult').value = x.result;
+      document.getElementById('inqFormTitle').textContent = 'تعديل الاستفسار';
+    }
+
+    function convertInquiryToOrder(id) {
+      const x = db.inquiries.find(i => i.id === id);
+      if (!x) return;
+      const newOrderId = 'SP2-' + Math.floor(1000 + Math.random() * 9000);
+      db.orders.unshift({
+        id: newOrderId,
+        date: todayStr(),
+        clientName: x.client,
+        phone: x.phone,
+        location: 'يرجى تحديد الحي',
+        source: 'تسويق',
+        service: x.service,
+        assignee: 'مسؤول القسم',
+        details: `محول من إنكويري: ${x.details} | نتيجة التواصل: ${x.result}`
+      });
+      x.status = 'تم تحويله إلى معاينة';
+      logAudit('الإنكويري', `تحويل استفسار ${x.client} إلى طلب برقم ${newOrderId}`);
+      saveDB();
+      renderInquiries();
+      renderOrders();
+      showToast(`تم التحويل إلى طلب رقم ${newOrderId}`);
+    }
+
+    function renderInquiries() {
+      const body = document.getElementById('inquiryTableBody');
+      if (!db.inquiries.length) {
+        body.innerHTML = '<tr><td colspan="9" class="empty-row">لا توجد استفسارات مسجلة</td></tr>';
+        return;
+      }
+      body.innerHTML = db.inquiries.map(x => `
+        <tr>
+          <td>${x.date}</td>
+          <td><strong>${x.client}</strong></td>
+          <td>${x.phone}</td>
+          <td>${x.service}</td>
+          <td>${x.details}</td>
+          <td>${formatMoney(x.initialPrice)}</td>
+          <td>${statusBadge(x.status)}</td>
+          <td>${x.result}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm btn-outline" onclick="editInquiry('${x.id}')">تعديل</button>
+            <button class="btn btn-sm btn-success" onclick="convertInquiryToOrder('${x.id}')">تحويل لطلب</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ATTACHMENTS HELPER
+    function handleFileInput(input, targetArrayName) {
+      const files = Array.from(input.files || []);
+      const targetArr = targetArrayName === 'inspTempAttachments' ? inspTempAttachments : payTempAttachments;
+      const previewId = targetArrayName === 'inspTempAttachments' ? 'inspTempPreview' : 'payTempPreview';
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          targetArr.push({
+            name: file.name,
+            type: file.type,
+            dataUrl: reader.result
+          });
+          renderTempAttachments(targetArr, previewId);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderTempAttachments(arr, previewId) {
+      const el = document.getElementById(previewId);
+      el.innerHTML = arr.map((f, idx) => `
+        <span class="attach-chip">
+          ${f.type && f.type.startsWith('image/') ? `<img src="${f.dataUrl}" alt="${f.name}" />` : '📎'}
+          <span>${f.name}</span>
+          <button type="button" style="background:none;border:none;color:#b91c1c;font-weight:800;cursor:pointer;" onclick="removeTempAttach('${previewId}', ${idx})">×</button>
+        </span>
+      `).join('');
+    }
+
+    function removeTempAttach(previewId, idx) {
+      if (previewId === 'inspTempPreview') {
+        inspTempAttachments.splice(idx, 1);
+        renderTempAttachments(inspTempAttachments, previewId);
+      } else {
+        payTempAttachments.splice(idx, 1);
+        renderTempAttachments(payTempAttachments, previewId);
+      }
+    }
+
+    function renderSavedAttachments(list) {
+      if (!list || !list.length) return '<span style="color:var(--muted);font-size:0.78rem;">لا توجد مرفقات</span>';
+      return list.map(f => `
+        <a href="${f.dataUrl}" download="${f.name}" class="attach-chip" style="text-decoration:none;margin-bottom:4px;">
+          ${f.type && f.type.startsWith('image/') ? `<img src="${f.dataUrl}" alt="${f.name}" />` : '📄'}
+          <span>${f.name}</span>
+        </a>
+      `).join('');
+    }
+
+    // INSPECTION CRUD
+    function resetInspectionForm() {
+      document.getElementById('inspectionForm').reset();
+      document.getElementById('inspEditId').value = '';
+      document.getElementById('inspDate').value = todayStr();
+      inspTempAttachments = [];
+      document.getElementById('inspTempPreview').innerHTML = '';
+      document.getElementById('inspFormTitle').textContent = 'إضافة معاينة جديدة';
+    }
+
+    function saveInspection(e) {
+      e.preventDefault();
+      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
+      const editId = document.getElementById('inspEditId').value;
+      const existing = editId ? db.inspections.find(x => x.id === editId) : null;
+
+      const item = {
+        id: editId || ('INSP-' + Date.now()),
+        orderId: document.getElementById('inspOrderId').value.trim(),
+        date: document.getElementById('inspDate').value,
+        client: document.getElementById('inspClient').value.trim(),
+        location: document.getElementById('inspLocation').value.trim(),
+        inspector: document.getElementById('inspInspector').value.trim(),
+        team: document.getElementById('inspTeam').value,
+        service: document.getElementById('inspService').value,
+        quote: Number(document.getElementById('inspQuote').value || 0),
+        status: document.getElementById('inspStatus').value,
+        details: document.getElementById('inspDetails').value.trim(),
+        problem: document.getElementById('inspProblem').value.trim(),
+        proposed: document.getElementById('inspProposed').value.trim(),
+        notes: document.getElementById('inspNotes').value.trim(),
+        attachments: [...(existing ? existing.attachments : []), ...inspTempAttachments]
+      };
+
+      if (editId) {
+        const idx = db.inspections.findIndex(x => x.id === editId);
+        if (idx > -1) db.inspections[idx] = item;
+        logAudit('المعاينات', `تعديل معاينة الطلب ${item.orderId}`);
+      } else {
+        db.inspections.unshift(item);
+        logAudit('المعاينات', `إضافة معاينة للطلب ${item.orderId} للعميل ${item.client}`);
+      }
+
+      // تحديث قيمة الخدمة في المدفوعات إن وُجدت وكانت 0
+      const pay = db.payments.find(p => p.orderId === item.orderId);
+      if (pay && Number(pay.total) === 0 && item.quote > 0) {
+        pay.total = item.quote;
+        pay.remaining = Math.max(0, pay.total - Number(pay.paid || 0));
+      }
+
+      saveDB();
+      renderInspections();
+      renderPayments();
+      resetInspectionForm();
+      showToast('تم حفظ المعاينة بنجاح');
+    }
+
+    function editInspection(id) {
+      const x = db.inspections.find(i => i.id === id);
+      if (!x) return;
+      document.getElementById('inspEditId').value = x.id;
+      document.getElementById('inspOrderId').value = x.orderId;
+      document.getElementById('inspDate').value = x.date;
+      document.getElementById('inspClient').value = x.client;
+      document.getElementById('inspLocation').value = x.location;
+      document.getElementById('inspInspector').value = x.inspector;
+      document.getElementById('inspTeam').value = x.team;
+      document.getElementById('inspService').value = x.service;
+      document.getElementById('inspQuote').value = x.quote;
+      document.getElementById('inspStatus').value = x.status;
+      document.getElementById('inspDetails').value = x.details;
+      document.getElementById('inspProblem').value = x.problem;
+      document.getElementById('inspProposed').value = x.proposed;
+      document.getElementById('inspNotes').value = x.notes;
+      inspTempAttachments = [];
+      document.getElementById('inspTempPreview').innerHTML = '';
+      document.getElementById('inspFormTitle').textContent = `تعديل معاينة الطلب: ${x.orderId}`;
+    }
+
+    function renderInspections() {
+      const body = document.getElementById('inspectionTableBody');
+      if (!db.inspections.length) {
+        body.innerHTML = '<tr><td colspan="11" class="empty-row">لا توجد معاينات مسجلة</td></tr>';
+        return;
+      }
+      body.innerHTML = db.inspections.map(x => `
+        <tr>
+          <td><strong>${x.orderId}</strong></td>
+          <td>${x.date}</td>
+          <td>${x.client}<br><small style="color:var(--muted);">${x.location}</small></td>
+          <td>${x.inspector}</td>
+          <td>${x.team}</td>
+          <td>${x.service}</td>
+          <td><strong>المشكلة:</strong> ${x.problem}<br><strong>المقترح:</strong> ${x.proposed}</td>
+          <td><strong>${formatMoney(x.quote)}</strong></td>
+          <td>${statusBadge(x.status)}</td>
+          <td>${renderSavedAttachments(x.attachments)}</td>
+          <td><button class="btn btn-sm btn-outline" onclick="editInspection('${x.id}')">تعديل</button></td>
+        </tr>
+      `).join('');
+    }
+
+    // EXECUTION CRUD
+    function resetExecutionForm() {
+      document.getElementById('executionForm').reset();
+      document.getElementById('execEditId').value = '';
+      document.getElementById('execDate').value = todayStr();
+      document.getElementById('execFormTitle').textContent = 'تسجيل خدمة للتنفيذ';
+    }
+
+    function saveExecution(e) {
+      e.preventDefault();
+      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
+      const editId = document.getElementById('execEditId').value;
+      const item = {
+        id: editId || ('EXEC-' + Date.now()),
+        orderId: document.getElementById('execOrderId').value.trim(),
+        client: document.getElementById('execClient').value.trim(),
+        service: document.getElementById('execService').value,
+        value: Number(document.getElementById('execValue').value || 0),
+        date: document.getElementById('execDate').value,
+        time: document.getElementById('execTime').value,
+        team: document.getElementById('execTeam').value,
+        techs: document.getElementById('execTechs').value.trim(),
+        status: document.getElementById('execStatus').value,
+        details: document.getElementById('execDetails').value.trim(),
+        reason: document.getElementById('execReason').value.trim()
+      };
+
+      if (editId) {
+        const idx = db.executions.findIndex(x => x.id === editId);
+        if (idx > -1) db.executions[idx] = item;
+        logAudit('التنفيذ', `تعديل حالة/بيانات تنفيذ الطلب ${item.orderId} إلى (${item.status})`);
+      } else {
+        db.executions.unshift(item);
+        logAudit('التنفيذ', `إضافة خدمة للتنفيذ للطلب ${item.orderId} عبر ${item.team}`);
+      }
+
+      saveDB();
+      renderExecutions();
+      resetExecutionForm();
+      showToast('تم حفظ بيانات التنفيذ');
+    }
+
+    function editExecution(id) {
+      const x = db.executions.find(e => e.id === id);
+      if (!x) return;
+      document.getElementById('execEditId').value = x.id;
+      document.getElementById('execOrderId').value = x.orderId;
+      document.getElementById('execClient').value = x.client;
+      document.getElementById('execService').value = x.service;
+      document.getElementById('execValue').value = x.value;
+      document.getElementById('execDate').value = x.date;
+      document.getElementById('execTime').value = x.time;
+      document.getElementById('execTeam').value = x.team;
+      document.getElementById('execTechs').value = x.techs;
+      document.getElementById('execStatus').value = x.status;
+      document.getElementById('execDetails').value = x.details;
+      document.getElementById('execReason').value = x.reason || '';
+      document.getElementById('execFormTitle').textContent = `تعديل تنفيذ الطلب: ${x.orderId}`;
+    }
+
+    function renderExecutions() {
+      const body = document.getElementById('executionTableBody');
+      if (!db.executions.length) {
+        body.innerHTML = '<tr><td colspan="9" class="empty-row">لا توجد خدمات مسجلة في التنفيذ</td></tr>';
+        return;
+      }
+      body.innerHTML = db.executions.map(x => `
+        <tr>
+          <td><strong>${x.orderId}</strong></td>
+          <td>${x.client}</td>
+          <td>${x.service}</td>
+          <td><strong>${formatMoney(x.value)}</strong></td>
+          <td>${x.date} <br><small>${x.time}</small></td>
+          <td><strong>${x.team}</strong><br><small>${x.techs}</small></td>
+          <td>${x.details}${x.reason ? `<br><small style="color:var(--warning);">ملاحظة/سبب: ${x.reason}</small>` : ''}</td>
+          <td>${statusBadge(x.status)}</td>
+          <td><button class="btn btn-sm btn-outline" onclick="editExecution('${x.id}')">تعديل</button></td>
+        </tr>
+      `).join('');
+    }
+
+    // CUSTOMER SERVICE CRUD
+    function resetCsForm() {
+      document.getElementById('csForm').reset();
+      document.getElementById('csEditId').value = '';
+      document.getElementById('csSentDate').value = todayStr();
+      document.getElementById('csFormTitle').textContent = 'إضافة سجل تنسيق مع العميل';
+    }
+
+    function saveCsRecord(e) {
+      e.preventDefault();
+      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
+      const editId = document.getElementById('csEditId').value;
+      const item = {
+        id: editId || ('CS-' + Date.now()),
+        orderId: document.getElementById('csOrderId').value.trim(),
+        sentDate: document.getElementById('csSentDate').value,
+        clientContact: document.getElementById('csClientContact').value.trim(),
+        service: document.getElementById('csService').value,
+        area: document.getElementById('csArea').value.trim(),
+        requestedTime: document.getElementById('csRequestedTime').value,
+        confirmed: document.getElementById('csConfirmed').value,
+        status: document.getElementById('csStatus').value,
+        notes: document.getElementById('csNotes').value.trim(),
+        deptNotes: document.getElementById('csDeptNotes').value.trim()
+      };
+
+      if (editId) {
+        const idx = db.csRecords.findIndex(x => x.id === editId);
+        if (idx > -1) db.csRecords[idx] = item;
+        logAudit('خدمة العملاء', `تحديث تنسيق الطلب ${item.orderId}`);
+      } else {
+        db.csRecords.unshift(item);
+        logAudit('خدمة العملاء', `إضافة سجل تنسيق للطلب ${item.orderId}`);
+      }
+
+      saveDB();
+      renderCsRecords();
+      resetCsForm();
+      showToast('تم حفظ سجل التنسيق');
+    }
+
+    function editCsRecord(id) {
+      const x = db.csRecords.find(c => c.id === id);
+      if (!x) return;
+      document.getElementById('csEditId').value = x.id;
+      document.getElementById('csOrderId').value = x.orderId;
+      document.getElementById('csSentDate').value = x.sentDate;
+      document.getElementById('csClientContact').value = x.clientContact;
+      document.getElementById('csService').value = x.service;
+      document.getElementById('csArea').value = x.area;
+      document.getElementById('csRequestedTime').value = x.requestedTime;
+      document.getElementById('csConfirmed').value = x.confirmed;
+      document.getElementById('csStatus').value = x.status;
+      document.getElementById('csNotes').value = x.notes;
+      document.getElementById('csDeptNotes').value = x.deptNotes;
+      document.getElementById('csFormTitle').textContent = `تعديل تنسيق الطلب: ${x.orderId}`;
+    }
+
+    function toggleRecallFilter() {
+      recallOnlyFilter = !recallOnlyFilter;
+      document.getElementById('btnFilterRecall').textContent = recallOnlyFilter
+        ? 'عرض جميع سجلات التنسيق'
+        : 'عرض طلبات إعادة الاتصال / موعد جديد فقط';
+      renderCsRecords();
+    }
+
+    function renderCsRecords() {
+      const body = document.getElementById('csTableBody');
+      let list = db.csRecords;
+      if (recallOnlyFilter) {
+        list = list.filter(x =>
+          x.confirmed.includes('إعادة اتصال') ||
+          x.confirmed.includes('موعد جديد') ||
+          x.status.includes('إعادة اتصال') ||
+          x.status.includes('موعد جديد')
+        );
+      }
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="11" class="empty-row">لا توجد سجلات تنسيق مطابقة</td></tr>';
+        return;
+      }
+      body.innerHTML = list.map(x => `
+        <tr>
+          <td><strong>${x.orderId}</strong></td>
+          <td>${x.sentDate}</td>
+          <td>${x.clientContact}</td>
+          <td>${x.service}</td>
+          <td>${x.area}</td>
+          <td>${(x.requestedTime || '').replace('T', ' ')}</td>
+          <td>${statusBadge(x.confirmed)}</td>
+          <td>${x.notes || '-'}</td>
+          <td>${x.deptNotes || '-'}</td>
+          <td>${statusBadge(x.status)}</td>
+          <td><button class="btn btn-sm btn-outline" onclick="editCsRecord('${x.id}')">تعديل</button></td>
+        </tr>
+      `).join('');
+    }
+
+    // PAYMENTS CRUD
+    function calcRemaining() {
+      const total = Number(document.getElementById('payTotal').value || 0);
+      const paid = Number(document.getElementById('payPaid').value || 0);
+      document.getElementById('payRemaining').value = Math.max(0, total - paid).toFixed(2);
+    }
+
+    function resetPaymentForm() {
+      document.getElementById('paymentForm').reset();
+      document.getElementById('payEditId').value = '';
+      document.getElementById('payDate').value = todayStr();
+      document.getElementById('payRemaining').value = '0.00';
+      payTempAttachments = [];
+      document.getElementById('payTempPreview').innerHTML = '';
+      document.getElementById('payFormTitle').textContent = 'تسجيل عملية دفع / تحصيل';
+    }
+
+    function savePayment(e) {
+      e.preventDefault();
+      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
+      const editId = document.getElementById('payEditId').value;
+      const existing = editId ? db.payments.find(p => p.id === editId) : null;
+      const total = Number(document.getElementById('payTotal').value || 0);
+      const paid = Number(document.getElementById('payPaid').value || 0);
+      const remaining = Math.max(0, total - paid);
+
+      const item = {
+        id: editId || ('PAY-' + Date.now()),
+        orderId: document.getElementById('payOrderId').value.trim(),
+        client: document.getElementById('payClient').value.trim(),
+        total,
+        paid,
+        remaining,
+        method: document.getElementById('payMethod').value,
+        date: document.getElementById('payDate').value,
+        status: document.getElementById('payStatus').value,
+        ref: document.getElementById('payRef').value.trim(),
+        attachments: [...(existing ? existing.attachments : []), ...payTempAttachments]
+      };
+
+      if (editId) {
+        const idx = db.payments.findIndex(p => p.id === editId);
+        if (idx > -1) db.payments[idx] = item;
+        logAudit('المدفوعات', `تعديل سجل الدفع للطلب ${item.orderId} (المدفوع: ${paid}، المتبقي: ${remaining})`);
+      } else {
+        db.payments.unshift(item);
+        logAudit('المدفوعات', `تسجيل دفعة للطلب ${item.orderId} بقيمة ${paid} ر.س`);
+      }
+
+      saveDB();
+      renderPayments();
+      resetPaymentForm();
+      showToast('تم حفظ سجل الدفع وحساب المتبقي تلقائياً');
+    }
+
+    function editPayment(id) {
+      const p = db.payments.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('payEditId').value = p.id;
+      document.getElementById('payOrderId').value = p.orderId;
+      document.getElementById('payClient').value = p.client;
+      document.getElementById('payTotal').value = p.total;
+      document.getElementById('payPaid').value = p.paid;
+      document.getElementById('payRemaining').value = Math.max(0, p.total - p.paid).toFixed(2);
+      document.getElementById('payMethod').value = p.method;
+      document.getElementById('payDate').value = p.date;
+      document.getElementById('payStatus').value = p.status;
+      document.getElementById('payRef').value = p.ref || '';
+      payTempAttachments = [];
+      document.getElementById('payTempPreview').innerHTML = '';
+      document.getElementById('payFormTitle').textContent = `تعديل دفعة الطلب: ${p.orderId}`;
+    }
+
+    function renderPayments() {
+      const body = document.getElementById('paymentsTableBody');
+      if (!db.payments.length) {
+        body.innerHTML = '<tr><td colspan="11" class="empty-row">لا توجد سجلات مدفوعات</td></tr>';
+        return;
+      }
+      body.innerHTML = db.payments.map(p => {
+        const rem = Math.max(0, Number(p.total || 0) - Number(p.paid || 0));
+        return `
+          <tr>
+            <td><strong>${p.orderId}</strong></td>
+            <td>${p.client}</td>
+            <td>${formatMoney(p.total)}</td>
+            <td style="color:var(--success);font-weight:800;">${formatMoney(p.paid)}</td>
+            <td style="color:var(--danger);font-weight:800;">${formatMoney(rem)}</td>
+            <td>${p.method}</td>
+            <td>${p.date}</td>
+            <td>${statusBadge(p.status)}</td>
+            <td>${p.ref || '-'}</td>
+            <td>${renderSavedAttachments(p.attachments)}</td>
+            <td><button class="btn btn-sm btn-outline" onclick="editPayment('${p.id}')">تعديل</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // TEAMS MANAGEMENT
+    function renderTeams() {
+      const grid = document.getElementById('teamsCardsGrid');
+      grid.innerHTML = db.teams.map(tm => {
+        const assigned = db.executions.filter(e => e.team === tm.name);
+        const doneCount = assigned.filter(e => e.status === 'مكتمل').length;
+        const remCount = assigned.filter(e => !['مكتمل', 'ملغي'].includes(e.status)).length;
+        const executedValue = assigned.filter(e => e.status === 'مكتمل').reduce((s, e) => s + Number(e.value || 0), 0);
+
+        return `
+          <div class="team-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="color:var(--primary-dark);">${tm.name}</h3>
+              <span class="badge b-blue">تقييم: ${tm.rating}%</span>
+            </div>
+            <p style="font-size:0.86rem;margin-top:6px;"><strong>قائد الفريق:</strong> ${tm.leader}</p>
+            <p style="font-size:0.84rem;color:var(--muted);"><strong>الفنيون:</strong> ${tm.members}</p>
+            <div class="team-stats">
+              <div>الطلبات المسندة: <strong>${assigned.length}</strong></div>
+              <div>الأعمال المنجزة: <strong style="color:var(--success);">${doneCount}</strong></div>
+              <div>الأعمال المتبقية: <strong style="color:var(--warning);">${remCount}</strong></div>
+              <div>قيمة المنفذ: <strong>${formatMoney(executedValue)}</strong></div>
+            </div>
+            <button class="btn btn-sm btn-outline" style="width:100%;" onclick="selectTeamDetail('${tm.name}')">عرض أعمال ${tm.name} بشكل منفصل</button>
+          </div>
+        `;
+      }).join('');
+
+      loadTeamIntoForm();
+      renderTeamJobs();
+    }
+
+    function loadTeamIntoForm() {
+      const name = document.getElementById('teamSelectEdit').value;
+      const tm = db.teams.find(t => t.name === name);
+      if (!tm) return;
+      document.getElementById('teamLeader').value = tm.leader;
+      document.getElementById('teamMembers').value = tm.members;
+      document.getElementById('teamRating').value = tm.rating;
+    }
+
+    function saveTeam(e) {
+      e.preventDefault();
+      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
+      const name = document.getElementById('teamSelectEdit').value;
+      const tm = db.teams.find(t => t.name === name);
+      if (!tm) return;
+      tm.leader = document.getElementById('teamLeader').value.trim();
+      tm.members = document.getElementById('teamMembers').value.trim();
+      tm.rating = Number(document.getElementById('teamRating').value || 0);
+      logAudit('الفرق', `تحديث بيانات وتقييم ${name}`);
+      saveDB();
+      renderTeams();
+      showToast(`تم تحديث بيانات ${name}`);
+    }
+
+    function selectTeamDetail(teamName) {
+      document.getElementById('teamDetailFilter').value = teamName;
+      renderTeamJobs();
+    }
+
+    function renderTeamJobs() {
+      const teamName = document.getElementById('teamDetailFilter').value;
+      const jobs = db.executions.filter(e => e.team === teamName);
+      const body = document.getElementById('teamJobsBody');
+      if (!jobs.length) {
+        body.innerHTML = `<tr><td colspan="6" class="empty-row">لا توجد أعمال مسندة إلى ${teamName}</td></tr>`;
+        return;
+      }
+      body.innerHTML = jobs.map(j => `
+        <tr>
+          <td><strong>${j.orderId}</strong></td>
+          <td>${j.client}</td>
+          <td>${j.service}</td>
+          <td>${j.date} (${j.time})</td>
+          <td>${formatMoney(j.value)}</td>
+          <td>${statusBadge(j.status)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // REPORTS
+    function onReportPeriodChange() {
+      const period = document.getElementById('reportPeriod').value;
+      const t = new Date();
+      const toStr = todayStr();
+      const fromEl = document.getElementById('repFrom');
+      const toEl = document.getElementById('repTo');
+
+      if (period === 'daily') {
+        fromEl.value = toStr;
+        toEl.value = toStr;
+      } else if (period === 'weekly') {
+        const w = new Date(t);
+        w.setDate(t.getDate() - 7);
+        fromEl.value = w.toISOString().slice(0, 10);
+        toEl.value = toStr;
+      } else if (period === 'monthly') {
+        fromEl.value = monthStartStr();
+        toEl.value = toStr;
+      }
+      generateReport();
+    }
+
+    function generateReport() {
+      const fromStr = document.getElementById('repFrom').value;
+      const toStr = document.getElementById('repTo').value;
+
+      const orders = db.orders.filter(o => inRange(o.date, fromStr, toStr));
+      const inspections = db.inspections.filter(i => inRange(i.date, fromStr, toStr));
+      const executions = db.executions.filter(e => inRange(e.date, fromStr, toStr));
+      const payments = db.payments.filter(p => inRange(p.date, fromStr, toStr));
+
+      const receivedCount = orders.length;
+      const inspectedCount = inspections.filter(i => i.status === 'تمت المعاينة' || i.status === 'تمت الموافقة' || i.status === 'تم إرسال عرض السعر').length || inspections.length;
+      const approvedCount = inspections.filter(i => i.status === 'تمت الموافقة').length;
+      const completedCount = executions.filter(e => e.status === 'مكتمل').length;
+
+      const salesSum = payments.reduce((s, p) => s + Number(p.total || 0), 0);
+      const collectedSum = payments.reduce((s, p) => s + Number(p.paid || 0), 0);
+      const remainingSum = payments.reduce((s, p) => s + Math.max(0, Number(p.total || 0) - Number(p.paid || 0)), 0);
+
+      const postponedList = executions.filter(e => e.status === 'مؤجل');
+      const notConvertedList = [
+        ...db.inquiries.filter(q => q.status === 'لم يتم الاتفاق' || q.status === 'مغلق').map(q => ({
+          ref: q.client,
+          service: q.service,
+          reason: q.result || 'لم يتم الاتفاق'
+        })),
+        ...inspections.filter(i => i.status === 'لم تتم الموافقة').map(i => ({
+          ref: `${i.client} (${i.orderId})`,
+          service: i.service,
+          reason: i.notes || 'لم تتم الموافقة على عرض السعر'
+        }))
+      ];
+
+      const teamRows = db.teams.map(tm => {
+        const tJobs = executions.filter(e => e.team === tm.name);
+        const done = tJobs.filter(e => e.status === 'مكتمل').length;
+        const val = tJobs.filter(e => e.status === 'مكتمل').reduce((s, e) => s + Number(e.value || 0), 0);
+        return `
+          <tr>
+            <td><strong>${tm.name}</strong> (${tm.leader})</td>
+            <td>${tJobs.length}</td>
+            <td>${done}</td>
+            <td>${formatMoney(val)}</td>
+            <td>${tm.rating}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('reportOutput').innerHTML = `
+        <div class="card">
+          <div class="card-title">
+            <span>ملخص التقرير (${fromStr || 'البداية'} إلى ${toStr || 'اليوم'})</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">عدد الطلبات المستلمة</div><div class="kpi-value">${receivedCount}</div></div>
+            <div class="kpi-card info"><div class="kpi-label">عدد المعاينات المنفذة</div><div class="kpi-value">${inspectedCount}</div></div>
+            <div class="kpi-card success"><div class="kpi-label">عدد العملاء الموافقين على الأسعار</div><div class="kpi-value">${approvedCount}</div></div>
+            <div class="kpi-card success"><div class="kpi-label">عدد الأعمال المنفذة</div><div class="kpi-value">${completedCount}</div></div>
+            <div class="kpi-card"><div class="kpi-label">إجمالي المبيعات</div><div class="kpi-value">${formatMoney(salesSum)}</div></div>
+            <div class="kpi-card success"><div class="kpi-label">إجمالي التحصيل</div><div class="kpi-value">${formatMoney(collectedSum)}</div></div>
+            <div class="kpi-card danger"><div class="kpi-label">المبالغ المتبقية</div><div class="kpi-value">${formatMoney(remainingSum)}</div></div>
+          </div>
+
+          <h3 style="margin:14px 0 8px;color:var(--primary-dark);">أداء كل فريق</h3>
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table>
+              <thead>
+                <tr><th>الفريق</th><th>الطلبات المسندة</th><th>الأعمال المنفذة</th><th>قيمة المنفذ</th><th>التقييم</th></tr>
+              </thead>
+              <tbody>${teamRows}</tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:14px 0 8px;color:var(--primary-dark);">الطلبات المؤجلة وأسباب التأجيل</h3>
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table>
+              <thead>
+                <tr><th>رقم الطلب</th><th>العميل</th><th>الفريق</th><th>سبب التأجيل / الملاحظات</th></tr>
+              </thead>
+              <tbody>
+                ${postponedList.length ? postponedList.map(p => `
+                  <tr>
+                    <td>${p.orderId}</td>
+                    <td>${p.client}</td>
+                    <td>${p.team}</td>
+                    <td>${p.reason || 'لم يُذكر سبب محدد'}</td>
+                  </tr>
+                `).join('') : '<tr><td colspan="4" class="empty-row">لا توجد طلبات مؤجلة في هذه الفترة</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:14px 0 8px;color:var(--primary-dark);">الطلبات / الاستفسارات التي لم يتم تحويلها إلى مبيعات وأسباب ذلك</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>العميل / المرجع</th><th>الخدمة</th><th>السبب</th></tr>
+              </thead>
+              <tbody>
+                ${notConvertedList.length ? notConvertedList.map(n => `
+                  <tr>
+                    <td>${n.ref}</td>
+                    <td>${n.service}</td>
+                    <td>${n.reason}</td>
+                  </tr>
+                `).join('') : '<tr><td colspan="3" class="empty-row">لا توجد حالات عدم تحويل مسجلة في هذه الفترة</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportReportExcel() {
+      const fromStr = document.getElementById('repFrom').value;
+      const toStr = document.getElementById('repTo').value;
+      const rows = db.orders.filter(o => inRange(o.date, fromStr, toStr)).map(o => {
+        const ex = db.executions.find(e => e.orderId === o.id) || {};
+        const py = db.payments.find(p => p.orderId === o.id) || {};
+        return {
+          'رقم الطلب': o.id,
+          'تاريخ الطلب': o.date,
+          'اسم العميل': o.clientName,
+          'الجوال': o.phone,
+          'الحي': o.location,
+          'الخدمة': o.service,
+          'الفريق': ex.team || '-',
+          'حالة التنفيذ': ex.status || 'جديد',
+          'إجمالي الخدمة': py.total || 0,
+          'المدفوع': py.paid || 0,
+          'المتبقي': Math.max(0, (py.total || 0) - (py.paid || 0)),
+          'حالة الدفع': py.status || 'غير مدفوع'
+        };
+      });
+      downloadXLSX(rows, `تقرير_SP2_${fromStr || 'all'}_${toStr || 'all'}.xlsx`);
+    }
+
+    // SEARCH & EXPORT
+    function runSearch() {
+      const qId = document.getElementById('srchOrderId').value.trim().toLowerCase();
+      const qClient = document.getElementById('srchClient').value.trim().toLowerCase();
+      const qPhone = document.getElementById('srchPhone').value.trim().toLowerCase();
+      const qDate = document.getElementById('srchDate').value;
+      const qService = document.getElementById('srchService').value;
+      const qTeam = document.getElementById('srchTeam').value;
+      const qExecStatus = document.getElementById('srchExecStatus').value;
+      const qPayStatus = document.getElementById('srchPayStatus').value;
+
+      const combined = db.orders.map(o => {
+        const ex = db.executions.find(e => e.orderId === o.id) || {};
+        const py = db.payments.find(p => p.orderId === o.id) || {};
+        const total = Number(py.total || ex.value || 0);
+        const paid = Number(py.paid || 0);
+        const remaining = Math.max(0, total - paid);
+        return {
+          orderId: o.id,
+          date: o.date,
+          client: o.clientName,
+          phone: o.phone,
+          service: o.service,
+          team: ex.team || '-',
+          execStatus: ex.status || 'جديد',
+          total,
+          paid,
+          remaining,
+          payStatus: py.status || 'غير مدفوع'
+        };
+      }).filter(r => {
+        if (qId && !r.orderId.toLowerCase().includes(qId)) return false;
+        if (qClient && !r.client.toLowerCase().includes(qClient)) return false;
+        if (qPhone && !r.phone.toLowerCase().includes(qPhone)) return false;
+        if (qDate && r.date !== qDate) return false;
+        if (qService && r.service !== qService) return false;
+        if (qTeam && r.team !== qTeam) return false;
+        if (qExecStatus && r.execStatus !== qExecStatus) return false;
+        if (qPayStatus && r.payStatus !== qPayStatus) return false;
+        return true;
+      });
+
+      lastSearchRows = combined;
+      document.getElementById('searchResultCount').textContent = combined.length;
+      const body = document.getElementById('searchTableBody');
+
+      if (!combined.length) {
+        body.innerHTML = '<tr><td colspan="11" class="empty-row">لا توجد نتائج مطابقة لمعايير البحث</td></tr>';
+        return;
+      }
+
+      body.innerHTML = combined.map(r => `
+        <tr>
+          <td><strong>${r.orderId}</strong></td>
+          <td>${r.date}</td>
+          <td>${r.client}</td>
+          <td>${r.phone}</td>
+          <td>${r.service}</td>
+          <td>${r.team}</td>
+          <td>${statusBadge(r.execStatus)}</td>
+          <td>${formatMoney(r.total)}</td>
+          <td>${formatMoney(r.paid)}</td>
+          <td>${formatMoney(r.remaining)}</td>
+          <td>${statusBadge(r.payStatus)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportSearchExcel() {
+      const formatted = lastSearchRows.map(r => ({
+        'رقم الطلب': r.orderId,
+        'تاريخ الطلب': r.date,
+        'اسم العميل': r.client,
+        'رقم الجوال': r.phone,
+        'الخدمة': r.service,
+        'الفريق': r.team,
+        'حالة التنفيذ': r.execStatus,
+        'إجمالي الخدمة': r.total,
+        'المدفوع': r.paid,
+        'المتبقي': r.remaining,
+        'حالة الدفع': r.payStatus
+      }));
+      downloadXLSX(formatted, 'نتائج_البحث_SP2.xlsx');
+    }
+
+    function exportTableToExcel(type) {
+      if (type === 'orders') {
+        const rows = db.orders.map(o => ({
+          'رقم الطلب': o.id,
+          'تاريخ الاستلام': o.date,
+          'اسم العميل': o.clientName,
+          'رقم الجوال': o.phone,
+          'الموقع / الحي': o.location,
+          'المصدر': o.source,
+          'نوع الخدمة': o.service,
+          'التفاصيل': o.details,
+          'المسؤول': o.assignee
+        }));
+        downloadXLSX(rows, 'طلبات_قسم_SP2.xlsx');
+      }
+    }
+
+    function downloadXLSX(rows, filename) {
+      if (!rows || !rows.length) return showToast('لا توجد بيانات لتصديرها');
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'SP2');
+      XLSX.writeFile(wb, filename);
+      logAudit('التصدير', `تصدير ملف Excel باسم ${filename}`);
+      showToast('تم تصدير ملف Excel بنجاح');
+    }
+
+    // USERS & PERMISSIONS
+    function addUserAccount(e) {
+      e.preventDefault();
+      if (db.currentRole !== 'dept_head') return showToast('إضافة الحسابات متاحة لمسؤول القسم فقط');
+      const u = {
+        name: document.getElementById('usrName').value.trim(),
+        role: document.getElementById('usrRole').value,
+        handle: document.getElementById('usrHandle').value.trim()
+      };
+      db.users.push(u);
+      document.getElementById('userForm').reset();
+      logAudit('الصلاحيات', `إضافة حساب موظف جديد: ${u.name} (${ROLE_LABELS[u.role]})`);
+      saveDB();
+      renderUsers();
+      showToast('تم إضافة حساب الموظف');
+    }
+
+    function deleteUser(idx) {
+      if (db.currentRole !== 'dept_head') return showToast('الحذف متاح لمسؤول القسم فقط');
+      const removed = db.users[idx];
+      db.users.splice(idx, 1);
+      logAudit('الصلاحيات', `حذف حساب الموظف: ${removed ? removed.name : ''}`);
+      saveDB();
+      renderUsers();
+    }
+
+    function renderUsers() {
+      const body = document.getElementById('usersTableBody');
+      body.innerHTML = db.users.map((u, i) => `
+        <tr>
+          <td><strong>${u.name}</strong></td>
+          <td><span class="badge b-blue">${ROLE_LABELS[u.role] || u.role}</span></td>
+          <td>${u.handle}</td>
+          <td><button class="btn btn-sm btn-danger" onclick="deleteUser(${i})">حذف</button></td>
+        </tr>
+      `).join('');
+    }
+
+    // AUDIT & BACKUP
+    function renderAudit() {
+      const body = document.getElementById('auditTableBody');
+      if (!db.auditLog.length) {
+        body.innerHTML = '<tr><td colspan="4" class="empty-row">لا توجد سجلات تعديل</td></tr>';
+        return;
+      }
+      body.innerHTML = db.auditLog.map(a => `
+        <tr>
+          <td>${a.time}</td>
+          <td>${a.user}</td>
+          <td><span class="badge b-gray">${a.section}</span></td>
+          <td>${a.action}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SP2_Backup_${todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      logAudit('النسخ الاحتياطي', 'تصدير نسخة احتياطية JSON');
+      showToast('تم تحميل النسخة الاحتياطية');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.orders)) {
+            alert('ملف النسخة الاحتياطية غير صالح');
+            return;
+          }
+          db = parsed;
+          saveDB();
+          populateSelects();
+          renderAll();
+          logAudit('النسخ الاحتياطي', 'استعادة نسخة احتياطية JSON');
+          showToast('تمت استعادة البيانات بنجاح');
+        } catch (err) {
+          alert('حدث خطأ أثناء قراءة الملف');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+      if (!confirm('سيتم إعادة تعيين البيانات إلى الحالة الافتراضية. هل أنت متأكد؟')) return;
+      db = createInitialState();
+      saveDB();
+      populateSelects();
+      renderAll();
+      showToast('تمت إعادة ضبط البيانات الافتراضية');
+    }
+
+    function renderAll() {
+      updateCounts();
+      updateDatalist();
+      renderDashboard();
+      renderOrders();
+      renderInquiries();
+      renderInspections();
+      renderExecutions();
+      renderCsRecords();
+      renderPayments();
+      renderTeams();
+      generateReport();
+      runSearch();
+      renderUsers();
+      renderAudit();
+      applyRolePermissions();
+    }
+
+    // INIT
+    (function init() {
+      document.getElementById('ordDate').value = todayStr();
+      document.getElementById('inqDate').value = todayStr();
+      document.getElementById('inspDate').value = todayStr();
+      document.getElementById('execDate').value = todayStr();
+      document.getElementById('csSentDate').value = todayStr();
+      document.getElementById('payDate').value = todayStr();
+      document.getElementById('repFrom').value = monthStartStr();
+      document.getElementById('repTo').value = todayStr();
+      document.getElementById('roleSelect').value = db.currentRole || 'dept_head';
+      document.getElementById('activeRoleBanner').textContent = `المستخدم الحالي: ${ROLE_LABELS[db.currentRole]}`;
+
+      populateSelects();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
