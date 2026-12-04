@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SP2 – Technical 24</title>
+  <title>إدارة ومتابعة قسم SP2 – Technical 24</title>
+  <meta name="application-name" content="SP2 – Technical 24" />
+  <meta name="apple-mobile-web-app-title" content="SP2 – Technical 24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f4c81" />
+
+  <!-- أيقونة التطبيق المصغرة (Favicon & Home Screen Shortcut Icon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23072642'/%3E%3Cstop offset='55%25' stop-color='%230f4c81'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Crect x='22' y='22' width='468' height='468' rx='94' fill='none' stroke='%2338bdf8' stroke-width='8' stroke-opacity='0.45'/%3E%3C!-- Cityscape Icon --%3E%3Cg fill='%23bae6fd' opacity='0.9'%3E%3Crect x='110' y='88' width='48' height='92' rx='6'/%3E%3Crect x='170' y='62' width='58' height='118' rx='6' fill='%2338bdf8'/%3E%3Crect x='240' y='78' width='52' height='102' rx='6'/%3E%3Crect x='304' y='96' width='46' height='84' rx='6' fill='%237dd3fc'/%3E%3Crect x='360' y='70' width='44' height='110' rx='6'/%3E%3C/g%3E%3C!-- Service Van Badge --%3E%3Cpath d='M92 205 H345 C356 205 365 214 365 225 V248 H410 C423 248 434 256 440 268 L453 296 C456 302 457 308 457 315 V335 C457 343 450 350 442 350 H426 A34 34 0 0 0 358 350 H218 A34 34 0 0 0 150 350 H108 C99 350 92 343 92 335 Z' fill='%23ffffff'/%3E%3Cpath d='M376 260 H408 C415 260 421 264 425 271 L435 290 H376 Z' fill='%23072642'/%3E%3Ccircle cx='184' cy='350' r='26' fill='%23072642' stroke='%2338bdf8' stroke-width='9'/%3E%3Ccircle cx='392' cy='350' r='26' fill='%23072642' stroke='%2338bdf8' stroke-width='9'/%3E%3Ctext x='232' y='296' text-anchor='middle' fill='%230f4c81' font-family='Arial,sans-serif' font-weight='900' font-size='34'%3ETECH-24%3C/text%3E%3C!-- SP2 Bottom Pill --%3E%3Crect x='136' y='396' width='240' height='64' rx='32' fill='%2304182c' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='256' y='440' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='900' font-size='38' letter-spacing='3'%3ESP2%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" id="appleTouchIcon" href="" />
+  <link rel="shortcut icon" id="shortcutIcon" href="" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -2259,6 +2270,109 @@
   <script>
     const STORAGE_KEY = 'SP2_TECHNICAL24_DB_V2';
     const AUTH_SESSION_KEY = 'SP2_TECHNICAL24_AUTH_OK';
+
+    /* ================= GENERATE PNG APP ICON FOR MOBILE SHORTCUTS ================= */
+    (function setupAppIcons() {
+      try {
+        const size = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Rounded Square Background
+        const r = 112;
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(size - r, 0);
+        ctx.quadraticCurveTo(size, 0, size, r);
+        ctx.lineTo(size, size - r);
+        ctx.quadraticCurveTo(size, size, size - r, size);
+        ctx.lineTo(r, size);
+        ctx.quadraticCurveTo(0, size, 0, size - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#072642');
+        grad.addColorStop(0.55, '#0f4c81');
+        grad.addColorStop(1, '#0284c7');
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Inner Subtle Border
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+        ctx.stroke();
+
+        // Cityscape Skyline Silhouettes (🏙)
+        const buildings = [
+          { x: 108, y: 92, w: 48, h: 95, c: 'rgba(186, 230, 253, 0.88)' },
+          { x: 168, y: 64, w: 58, h: 123, c: '#38bdf8' },
+          { x: 238, y: 80, w: 52, h: 107, c: 'rgba(186, 230, 253, 0.92)' },
+          { x: 302, y: 98, w: 46, h: 89, c: '#7dd3fc' },
+          { x: 358, y: 72, w: 46, h: 115, c: 'rgba(186, 230, 253, 0.88)' }
+        ];
+        buildings.forEach(b => {
+          ctx.fillStyle = b.c;
+          ctx.beginPath();
+          ctx.roundRect(b.x, b.y, b.w, b.h, 6);
+          ctx.fill();
+        });
+
+        // White Van Body
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(96, 198, 265, 138, 16);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(338, 240, 114, 96, 18);
+        ctx.fill();
+
+        // Cab Window
+        ctx.fillStyle = '#072642';
+        ctx.beginPath();
+        ctx.roundRect(374, 252, 58, 36, 8);
+        ctx.fill();
+
+        // Wheels
+        [184, 392].forEach(cx => {
+          ctx.beginPath();
+          ctx.arc(cx, 338, 28, 0, Math.PI * 2);
+          ctx.fillStyle = '#072642';
+          ctx.fill();
+          ctx.lineWidth = 9;
+          ctx.strokeStyle = '#38bdf8';
+          ctx.stroke();
+        });
+
+        // Text on Van
+        ctx.fillStyle = '#0f4c81';
+        ctx.font = '900 34px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('TECHNICAL-24', 228, 284);
+
+        // Bottom Pill Badge: SP2
+        ctx.fillStyle = '#04182c';
+        ctx.beginPath();
+        ctx.roundRect(136, 394, 240, 68, 34);
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#38bdf8';
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 40px Arial, sans-serif';
+        ctx.fillText('SP2', 256, 442);
+
+        const pngDataUrl = canvas.toDataURL('image/png');
+        const appleIcon = document.getElementById('appleTouchIcon');
+        const shortcutIcon = document.getElementById('shortcutIcon');
+        if (appleIcon) appleIcon.href = pngDataUrl;
+        if (shortcutIcon) shortcutIcon.href = pngDataUrl;
+      } catch (e) {}
+    })();
 
     /* ================= LOGIN / AUTH LOGIC ================= */
     function checkAuthState() {
