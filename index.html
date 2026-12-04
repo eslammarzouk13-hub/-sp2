@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <style>
     :root {
       --bg: #f3f6fb;
@@ -46,7 +46,153 @@
       min-height: 100vh;
     }
 
-    /* Top Bar */
+    /* ================= EXTERNAL LOGIN OVERLAY ================= */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: radial-gradient(circle at 20% 20%, #0284c7 0%, #0f4c81 48%, #061e36 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .login-screen.hidden {
+      display: none !important;
+    }
+
+    .plumbing-bg-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.16;
+      overflow: hidden;
+    }
+
+    .plumbing-bg-pattern svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .login-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(3, 18, 36, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      text-align: center;
+    }
+
+    .login-city-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #072642, #0284c7);
+      color: #fff;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+    }
+
+    .login-logo-wrap {
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .login-card h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .login-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .login-form {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .login-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .login-field input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      background: #fff;
+      transition: all 0.2s;
+    }
+
+    .login-field input:focus {
+      outline: none;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+
+    .login-error {
+      display: none;
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .login-submit-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f4c81, #0284c7);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 76, 129, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .login-submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(15, 76, 129, 0.36);
+    }
+
+    .app-shell.locked {
+      display: none;
+    }
+
+    /* ================= TOP BAR ================= */
     .topbar {
       position: sticky;
       top: 0;
@@ -83,6 +229,24 @@
       font-weight: 800;
     }
 
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: rgba(239, 68, 68, 0.85);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
     .menu-toggle {
       display: none;
       background: rgba(255, 255, 255, 0.16);
@@ -95,18 +259,19 @@
       cursor: pointer;
     }
 
-    /* Expanded Cover Banner with Clear Company Logo Background */
+    /* ================= EXPANDED COVER BANNER ================= */
     .cover-banner {
       position: relative;
       overflow: hidden;
       background: linear-gradient(125deg, #072642 0%, #0f4c81 55%, #0284c7 100%);
       color: #fff;
       border-radius: 18px;
-      min-height: 235px;
-      padding: 36px 28px;
+      min-height: 265px;
+      padding: 58px 28px 54px;
       margin-bottom: 22px;
       box-shadow: 0 10px 28px rgba(9, 50, 86, 0.22);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -116,11 +281,11 @@
       position: absolute;
       top: 14px;
       right: 18px;
-      z-index: 2;
+      z-index: 3;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(7, 38, 66, 0.72);
+      background: rgba(7, 38, 66, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 5px 12px;
       border-radius: 999px;
@@ -161,8 +326,8 @@
       position: absolute;
       top: 14px;
       left: 18px;
-      z-index: 2;
-      background: rgba(7, 38, 66, 0.72);
+      z-index: 3;
+      background: rgba(7, 38, 66, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 5px 13px;
       border-radius: 999px;
@@ -173,6 +338,65 @@
       backdrop-filter: blur(4px);
     }
 
+    /* Greeting Pill inside Banner */
+    .banner-greeting-box {
+      position: relative;
+      z-index: 3;
+      background: rgba(7, 38, 66, 0.68);
+      border: 1px solid rgba(186, 230, 253, 0.38);
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(6px);
+      text-align: center;
+    }
+
+    /* Animated Marquee Ticker inside Blue Banner */
+    .banner-ticker {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      background: rgba(4, 24, 44, 0.82);
+      border-top: 1px solid rgba(56, 189, 248, 0.35);
+      height: 38px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 48px;
+      white-space: nowrap;
+      padding-right: 100%;
+      animation: bannerTickerMove 18s linear infinite;
+    }
+
+    .banner-ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes bannerTickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #e0f2fe;
+      letter-spacing: 0.4px;
+    }
+
     .cover-logo-bg {
       position: absolute;
       inset: 0;
@@ -181,8 +405,8 @@
       justify-content: center;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.45;
-      padding-top: 22px;
+      opacity: 0.42;
+      padding-bottom: 16px;
     }
 
     .cover-logo-bg svg {
@@ -803,8 +1027,8 @@
       }
 
       .cover-banner {
-        min-height: 190px;
-        padding: 46px 14px 18px;
+        min-height: 225px;
+        padding: 52px 14px 48px;
       }
 
       .banner-top-right {
@@ -819,6 +1043,11 @@
         left: 10px;
         font-size: 0.74rem;
         padding: 4px 9px;
+      }
+
+      .banner-greeting-box {
+        font-size: 0.94rem;
+        padding: 6px 15px;
       }
     }
 
@@ -853,1082 +1082,1169 @@
 </head>
 <body>
 
-  <!-- Top Navigation Bar -->
-  <header class="topbar">
-    <div class="brand">
-      <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">☰ القائمة</button>
-      <div class="brand-badge">SP2</div>
-      <div class="brand-title">
-        <h1>قسم SP2 – Technical 24</h1>
-      </div>
+  <!-- ================= EXTERNAL LOGIN SCREEN ================= -->
+  <div class="login-screen" id="loginScreen">
+    <!-- Plumbing Tools & Pipes Decorative Blue SVG Pattern -->
+    <div class="plumbing-bg-pattern" aria-hidden="true">
+      <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="plumbingPattern" width="300" height="300" patternUnits="userSpaceOnUse">
+            <!-- Pipe elbow & flanges -->
+            <path d="M30 60 H110 V140" fill="none" stroke="#bae6fd" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="22" y="48" width="12" height="24" rx="3" fill="#7dd3fc"/>
+            <rect x="98" y="136" width="24" height="12" rx="3" fill="#7dd3fc"/>
+            <!-- Wrench -->
+            <path d="M195 45 A24 24 0 0 0 175 80 L232 137 A13 13 0 0 0 250 119 L193 62 A24 24 0 0 0 195 45 Z" fill="#e0f2fe"/>
+            <!-- Water Drop -->
+            <path d="M75 185 C75 185 48 220 48 240 A27 27 0 0 0 102 240 C102 220 75 185 75 185 Z" fill="#38bdf8"/>
+            <!-- Valve Wheel -->
+            <circle cx="215" cy="225" r="28" fill="none" stroke="#bae6fd" stroke-width="8"/>
+            <line x1="187" y1="225" x2="243" y2="225" stroke="#bae6fd" stroke-width="7"/>
+            <line x1="215" y1="197" x2="215" y2="253" stroke="#bae6fd" stroke-width="7"/>
+            <!-- Gear / Pump -->
+            <circle cx="145" cy="145" r="16" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-dasharray="8 6"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#plumbingPattern)"/>
+      </svg>
     </div>
-  </header>
 
-  <div class="layout">
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
-      <div class="nav-group-label">القائمة الرئيسية</div>
-      <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
-        <span>📊 لوحة التحكم</span>
-      </button>
-      <button class="nav-btn" data-tab="orders" onclick="switchTab('orders')">
-        <span>📋 بيانات الطلب والعميل</span>
-        <span class="nav-count" id="count-orders">0</span>
-      </button>
-      <button class="nav-btn" data-tab="inquiry" onclick="switchTab('inquiry')">
-        <span>💬 قسم الإنكويري</span>
-        <span class="nav-count" id="count-inquiries">0</span>
-      </button>
-      <button class="nav-btn" data-tab="inspection" onclick="switchTab('inspection')">
-        <span>🔍 قسم المعاينات</span>
-        <span class="nav-count" id="count-inspections">0</span>
-      </button>
-      <button class="nav-btn" data-tab="execution" onclick="switchTab('execution')">
-        <span>🛠️ الخدمات والتنفيذ</span>
-        <span class="nav-count" id="count-executions">0</span>
-      </button>
-      <button class="nav-btn" data-tab="cs" onclick="switchTab('cs')">
-        <span>🎧 خدمة العملاء</span>
-        <span class="nav-count" id="count-cs">0</span>
-      </button>
-      <button class="nav-btn" data-tab="payments" onclick="switchTab('payments')">
-        <span>💳 المدفوعات والتحصيل</span>
-        <span class="nav-count" id="count-payments">0</span>
-      </button>
+    <div class="login-card">
+      <div class="login-city-badge">🏙 بوابة الدخول الخارجية – قسم SP2</div>
+      <div class="login-logo-wrap">
+        <svg viewBox="0 0 520 260" width="170" height="86" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="38" width="95" height="12" rx="6" fill="#0284c7"/>
+          <rect x="5" y="62" width="110" height="12" rx="6" fill="#0284c7"/>
+          <rect x="35" y="86" width="80" height="12" rx="6" fill="#0284c7"/>
+          <rect x="15" y="110" width="100" height="12" rx="6" fill="#0284c7"/>
+          <path d="M110 28 H375 C386 28 395 37 395 48 V75 H448 C462 75 475 84 481 97 L496 130 C499 136 500 142 500 149 V172 C500 180 493 187 485 187 H468 A40 40 0 0 0 388 187 H242 A40 40 0 0 0 162 187 H125 C116 187 110 180 110 172 Z" fill="#0f4c81"/>
+          <path d="M408 88 H446 C454 88 461 93 465 100 L476 122 H408 Z" fill="#072642"/>
+          <circle cx="202" cy="187" r="31" fill="#072642" stroke="#38bdf8" stroke-width="10"/>
+          <circle cx="428" cy="187" r="31" fill="#072642" stroke="#38bdf8" stroke-width="10"/>
+          <path d="M235 52 A22 22 0 0 0 215 84 L268 137 A12 12 0 0 0 285 120 L232 67 A22 22 0 0 0 235 52 Z" fill="#84cc16"/>
+          <path d="M262 74 L284 54 L306 76 L278 102 C271 108 260 107 254 100 L248 93 C243 87 244 78 250 73 Z" fill="#ffffff"/>
+          <text x="255" y="152" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="24" letter-spacing="1.5">TECHNICAL-24</text>
+          <text x="260" y="248" text-anchor="middle" fill="#0f4c81" font-family="Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="2">TECHNICAL-24</text>
+        </svg>
+      </div>
+      <h2>(TECHNICAL-24_SP2قسم )✨️</h2>
+      <p>يرجى إدخال اسم المستخدم والرقم السري للدخول إلى النظام</p>
 
-      <div class="nav-group-label">الفرق والتقارير والإدارة</div>
-      <button class="nav-btn" data-tab="teams" onclick="switchTab('teams')">
-        <span>👷 إدارة الفرق (3 فرق)</span>
-      </button>
-      <button class="nav-btn" data-tab="reports" onclick="switchTab('reports')">
-        <span>📈 التقارير اليومية والشهرية</span>
-      </button>
-      <button class="nav-btn" data-tab="search" onclick="switchTab('search')">
-        <span>🔎 البحث والتصفية والتصدير</span>
-      </button>
-      <button class="nav-btn" data-tab="permissions" onclick="switchTab('permissions')">
-        <span>🔐 الصلاحيات والمستخدمين</span>
-      </button>
-      <button class="nav-btn" data-tab="audit" onclick="switchTab('audit')">
-        <span>🕒 سجل التعديلات</span>
-      </button>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="main">
-
-      <!-- Expanded Cover Banner with Company Logo -->
-      <div class="cover-banner" id="coverBanner">
-        <div class="banner-top-right">
-          <span>مسئول القسم : مهندس موسي</span>
-          <span class="verified-icon" title="موثق">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12" cy="12" r="10" fill="#1d9bf0"/>
-              <path d="M7.5 12.2L10.5 15.2L16.8 8.9" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <span class="online-status">
-            <span class="online-dot"></span>
-            <span>متصل</span>
-          </span>
+      <form class="login-form" id="loginForm" onsubmit="handleAppLogin(event)" autocomplete="off">
+        <div class="login-field">
+          <label for="loginUsername">اسم المستخدم</label>
+          <input type="text" id="loginUsername" name="sp2_user_field" value="" autocomplete="off" required />
         </div>
+        <div class="login-field">
+          <label for="loginPassword">الرقم السري</label>
+          <input type="password" id="loginPassword" name="sp2_pass_field" value="" autocomplete="new-password" required />
+        </div>
+        <div class="login-error" id="loginError">اسم المستخدم أو الرقم السري غير صحيح</div>
+        <button type="submit" class="login-submit-btn">دخول إلى النظام</button>
+      </form>
+    </div>
+  </div>
 
-        <div class="banner-top-left" id="bannerClock">--:--:-- --</div>
-
-        <div class="cover-logo-bg" aria-hidden="true">
-          <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
-            <!-- Speed lines -->
-            <rect x="20" y="38" width="95" height="12" rx="6" fill="#38bdf8"/>
-            <rect x="5" y="62" width="110" height="12" rx="6" fill="#38bdf8"/>
-            <rect x="35" y="86" width="80" height="12" rx="6" fill="#38bdf8"/>
-            <rect x="15" y="110" width="100" height="12" rx="6" fill="#38bdf8"/>
-            <!-- Van body -->
-            <path d="M110 28 H375 C386 28 395 37 395 48 V75 H448 C462 75 475 84 481 97 L496 130 C499 136 500 142 500 149 V172 C500 180 493 187 485 187 H468 A40 40 0 0 0 388 187 H242 A40 40 0 0 0 162 187 H125 C116 187 110 180 110 172 Z" fill="#1d70b8"/>
-            <!-- Cab window -->
-            <path d="M408 88 H446 C454 88 461 93 465 100 L476 122 H408 Z" fill="#072642"/>
-            <!-- Wheels -->
-            <circle cx="202" cy="187" r="31" fill="#072642" stroke="#38bdf8" stroke-width="10"/>
-            <circle cx="428" cy="187" r="31" fill="#072642" stroke="#38bdf8" stroke-width="10"/>
-            <!-- Wrench & Hand icon -->
-            <path d="M235 52 A22 22 0 0 0 215 84 L268 137 A12 12 0 0 0 285 120 L232 67 A22 22 0 0 0 235 52 Z" fill="#84cc16"/>
-            <path d="M262 74 L284 54 L306 76 L278 102 C271 108 260 107 254 100 L248 93 C243 87 244 78 250 73 Z" fill="#ffffff"/>
-            <!-- Brand Text -->
-            <text x="255" y="152" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="24" letter-spacing="1.5">TECHNICAL-24</text>
-            <text x="260" y="248" text-anchor="middle" fill="#38bdf8" font-family="Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="2">TECHNICAL-24</text>
-          </svg>
+  <!-- ================= MAIN APPLICATION SHELL ================= -->
+  <div class="app-shell locked" id="appShell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">☰ القائمة</button>
+        <div class="brand-badge">SP2</div>
+        <div class="brand-title">
+          <h1>قسم SP2 – Technical 24</h1>
         </div>
       </div>
+      <button type="button" class="logout-btn" onclick="logoutApp()">🔒 تسجيل الخروج</button>
+    </header>
 
-      <!-- 1. DASHBOARD -->
-      <section id="tab-dashboard" class="page-section active">
-        <div class="section-header">
-          <div>
-            <h2>لوحة التحكم – قسم SP2</h2>
-            <p>إحصائيات القسم اليومية والشهرية والفترية لجميع الطلبات والمبيعات والتحصيل</p>
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="nav-group-label">القائمة الرئيسية</div>
+        <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+          <span>📊 لوحة التحكم</span>
+        </button>
+        <button class="nav-btn" data-tab="orders" onclick="switchTab('orders')">
+          <span>📋 بيانات الطلب والعميل</span>
+          <span class="nav-count" id="count-orders">0</span>
+        </button>
+        <button class="nav-btn" data-tab="inquiry" onclick="switchTab('inquiry')">
+          <span>💬 قسم الإنكويري</span>
+          <span class="nav-count" id="count-inquiries">0</span>
+        </button>
+        <button class="nav-btn" data-tab="inspection" onclick="switchTab('inspection')">
+          <span>🔍 قسم المعاينات</span>
+          <span class="nav-count" id="count-inspections">0</span>
+        </button>
+        <button class="nav-btn" data-tab="execution" onclick="switchTab('execution')">
+          <span>🛠️ الخدمات والتنفيذ</span>
+          <span class="nav-count" id="count-executions">0</span>
+        </button>
+        <button class="nav-btn" data-tab="cs" onclick="switchTab('cs')">
+          <span>🎧 خدمة العملاء</span>
+          <span class="nav-count" id="count-cs">0</span>
+        </button>
+        <button class="nav-btn" data-tab="payments" onclick="switchTab('payments')">
+          <span>💳 المدفوعات والتحصيل</span>
+          <span class="nav-count" id="count-payments">0</span>
+        </button>
+
+        <div class="nav-group-label">الفرق والتقارير والإدارة</div>
+        <button class="nav-btn" data-tab="teams" onclick="switchTab('teams')">
+          <span>👷 إدارة الفرق (3 فرق)</span>
+        </button>
+        <button class="nav-btn" data-tab="reports" onclick="switchTab('reports')">
+          <span>📈 التقارير اليومية والشهرية</span>
+        </button>
+        <button class="nav-btn" data-tab="search" onclick="switchTab('search')">
+          <span>🔎 البحث والتصفية والتصدير</span>
+        </button>
+        <button class="nav-btn" data-tab="permissions" onclick="switchTab('permissions')">
+          <span>🔐 الصلاحيات والمستخدمين</span>
+        </button>
+        <button class="nav-btn" data-tab="audit" onclick="switchTab('audit')">
+          <span>🕒 سجل التعديلات</span>
+        </button>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main">
+
+        <!-- Expanded Cover Banner with Company Logo, Greeting & Animated Marquee -->
+        <div class="cover-banner" id="coverBanner">
+          <div class="banner-top-right">
+            <span>مسئول القسم : مهندس موسي</span>
+            <span class="verified-icon" title="موثق">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" fill="#1d9bf0"/>
+                <path d="M7.5 12.2L10.5 15.2L16.8 8.9" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="online-status">
+              <span class="online-dot"></span>
+              <span>متصل</span>
+            </span>
+          </div>
+
+          <div class="banner-top-left" id="bannerClock">--:--:-- --</div>
+
+          <!-- Dynamic Time-Based Greeting -->
+          <div class="banner-greeting-box" id="bannerGreeting">صباح الخير 🤚</div>
+
+          <!-- Background Company Logo -->
+          <div class="cover-logo-bg" aria-hidden="true">
+            <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="38" width="95" height="12" rx="6" fill="#38bdf8"/>
+              <rect x="5" y="62" width="110" height="12" rx="6" fill="#38bdf8"/>
+              <rect x="35" y="86" width="80" height="12" rx="6" fill="#38bdf8"/>
+              <rect x="15" y="110" width="100" height="12" rx="6" fill="#38bdf8"/>
+              <path d="M110 28 H375 C386 28 395 37 395 48 V75 H448 C462 75 475 84 481 97 L496 130 C499 136 500 142 500 149 V172 C500 180 493 187 485 187 H468 A40 40 0 0 0 388 187 H242 A40 40 0 0 0 162 187 H125 C116 187 110 180 110 172 Z" fill="#1d70b8"/>
+              <path d="M408 88 H446 C454 88 461 93 465 100 L476 122 H408 Z" fill="#072642"/>
+              <circle cx="202" cy="187" r="31" fill="#072642" stroke="#38bdf8" stroke-width="10"/>
+              <circle cx="428" cy="187" r="31" fill="#072642" stroke="#38bdf8" stroke-width="10"/>
+              <path d="M235 52 A22 22 0 0 0 215 84 L268 137 A12 12 0 0 0 285 120 L232 67 A22 22 0 0 0 235 52 Z" fill="#84cc16"/>
+              <path d="M262 74 L284 54 L306 76 L278 102 C271 108 260 107 254 100 L248 93 C243 87 244 78 250 73 Z" fill="#ffffff"/>
+              <text x="255" y="152" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="24" letter-spacing="1.5">TECHNICAL-24</text>
+              <text x="260" y="248" text-anchor="middle" fill="#38bdf8" font-family="Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="2">TECHNICAL-24</text>
+            </svg>
+          </div>
+
+          <!-- Animated Ticker Strip inside Blue Banner -->
+          <div class="banner-ticker" aria-label="شريط الشركة المتحرك">
+            <div class="ticker-track">
+              <span class="ticker-item">
+                <svg viewBox="0 0 520 260" width="44" height="22" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M110 28 H375 C386 28 395 37 395 48 V75 H448 C462 75 475 84 481 97 L496 130 C499 136 500 142 500 149 V172 C500 180 493 187 485 187 H468 A40 40 0 0 0 388 187 H242 A40 40 0 0 0 162 187 H125 C116 187 110 180 110 172 Z" fill="#38bdf8"/>
+                  <circle cx="202" cy="187" r="31" fill="#072642" stroke="#ffffff" stroke-width="10"/>
+                  <circle cx="428" cy="187" r="31" fill="#072642" stroke="#ffffff" stroke-width="10"/>
+                </svg>
+                <span>(TECHNICAL-24_SP2قسم )✨️</span>
+              </span>
+              <span class="ticker-item">
+                <span>•</span>
+                <span>(TECHNICAL-24_SP2قسم )✨️</span>
+              </span>
+              <span class="ticker-item">
+                <span>•</span>
+                <span>(TECHNICAL-24_SP2قسم )✨️</span>
+              </span>
+            </div>
           </div>
         </div>
 
-        <div class="filter-bar">
-          <div class="filter-item">
-            <label>نطاق سريع</label>
-            <select id="dashPreset" onchange="applyDashPreset()">
-              <option value="all">كل الفترات</option>
-              <option value="today">اليوم</option>
-              <option value="month">الشهر الحالي</option>
-              <option value="custom">فترة مخصصة</option>
-            </select>
+        <!-- 1. DASHBOARD -->
+        <section id="tab-dashboard" class="page-section active">
+          <div class="section-header">
+            <div>
+              <h2>لوحة التحكم – قسم SP2</h2>
+              <p>إحصائيات القسم اليومية والشهرية والفترية لجميع الطلبات والمبيعات والتحصيل</p>
+            </div>
           </div>
-          <div class="filter-item">
-            <label>من تاريخ</label>
-            <input type="date" id="dashFrom" onchange="renderDashboard()" />
-          </div>
-          <div class="filter-item">
-            <label>إلى تاريخ</label>
-            <input type="date" id="dashTo" onchange="renderDashboard()" />
-          </div>
-          <div class="filter-item" style="flex:0;">
-            <button class="btn btn-outline" onclick="resetDashFilter()">إعادة ضبط</button>
-          </div>
-        </div>
 
-        <div class="kpi-grid" id="dashboardKpis"></div>
-      </section>
-
-      <!-- 2. ORDERS & CLIENT DATA -->
-      <section id="tab-orders" class="page-section">
-        <div class="section-header">
-          <div>
-            <h2>بيانات الطلب والعميل</h2>
-            <p>تسجيل ومتابعة الطلبات برقم مستقل غير مكرر وربطها بكافة أقسام القسم</p>
+          <div class="filter-bar">
+            <div class="filter-item">
+              <label>نطاق سريع</label>
+              <select id="dashPreset" onchange="applyDashPreset()">
+                <option value="all">كل الفترات</option>
+                <option value="today">اليوم</option>
+                <option value="month">الشهر الحالي</option>
+                <option value="custom">فترة مخصصة</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>من تاريخ</label>
+              <input type="date" id="dashFrom" onchange="renderDashboard()" />
+            </div>
+            <div class="filter-item">
+              <label>إلى تاريخ</label>
+              <input type="date" id="dashTo" onchange="renderDashboard()" />
+            </div>
+            <div class="filter-item" style="flex:0;">
+              <button class="btn btn-outline" onclick="resetDashFilter()">إعادة ضبط</button>
+            </div>
           </div>
-        </div>
 
-        <div class="card">
-          <div class="card-title">
-            <span id="orderFormTitle">إضافة طلب جديد</span>
-            <span class="badge b-blue" id="orderEditBadge" style="display:none;">وضع التعديل</span>
+          <div class="kpi-grid" id="dashboardKpis"></div>
+        </section>
+
+        <!-- 2. ORDERS & CLIENT DATA -->
+        <section id="tab-orders" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>بيانات الطلب والعميل</h2>
+              <p>تسجيل ومتابعة الطلبات برقم مستقل غير مكرر وربطها بكافة أقسام القسم</p>
+            </div>
           </div>
-          <form id="orderForm" onsubmit="saveOrder(event)">
-            <input type="hidden" id="orderEditOriginalId" />
-            <div class="form-grid">
-              <div class="form-group">
-                <label>1. رقم الطلب (INQ) *</label>
-                <div class="inq-input-wrap">
-                  <span class="inq-prefix">INQ</span>
-                  <input type="text" id="ordIdNum" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this); syncInvoiceFromOrder();" />
+
+          <div class="card">
+            <div class="card-title">
+              <span id="orderFormTitle">إضافة طلب جديد</span>
+              <span class="badge b-blue" id="orderEditBadge" style="display:none;">وضع التعديل</span>
+            </div>
+            <form id="orderForm" onsubmit="saveOrder(event)">
+              <input type="hidden" id="orderEditOriginalId" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>1. رقم الطلب (INQ) *</label>
+                  <div class="inq-input-wrap">
+                    <span class="inq-prefix">INQ</span>
+                    <input type="text" id="ordIdNum" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this); syncInvoiceFromOrder();" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>2. تاريخ استلام الطلب *</label>
+                  <input type="date" id="ordDate" required />
+                </div>
+                <div class="form-group">
+                  <label>3. اسم العميل *</label>
+                  <input type="text" id="ordClientName" required />
+                </div>
+                <div class="form-group">
+                  <label>4. رقم الجوال (أرقام فقط) *</label>
+                  <input type="tel" id="ordPhone" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
+                </div>
+                <div class="form-group">
+                  <label>5. موقع العميل / الحي *</label>
+                  <input type="text" id="ordLocation" required />
+                </div>
+                <div class="form-group">
+                  <label>6. مصدر الطلب *</label>
+                  <select id="ordSource" required>
+                    <option value="خدمة العملاء">خدمة العملاء</option>
+                    <option value="عميل مباشر">عميل مباشر</option>
+                    <option value="عميل سابق">عميل سابق</option>
+                    <option value="تسويق">تسويق</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>7. نوع الخدمة المطلوبة *</label>
+                  <select id="ordService" class="sp2-service-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label>9. اسم الموظف المسؤول عن المتابعة *</label>
+                  <input type="text" id="ordAssignee" required />
+                </div>
+                <div class="form-group full">
+                  <label>8. تفاصيل طلب العميل *</label>
+                  <textarea id="ordDetails" required></textarea>
                 </div>
               </div>
-              <div class="form-group">
-                <label>2. تاريخ استلام الطلب *</label>
-                <input type="date" id="ordDate" required />
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="orderSubmitBtn">حفظ الطلب</button>
+                <button type="button" class="btn btn-outline" onclick="resetOrderForm()">تفريغ الحقول</button>
               </div>
-              <div class="form-group">
-                <label>3. اسم العميل *</label>
-                <input type="text" id="ordClientName" required />
-              </div>
-              <div class="form-group">
-                <label>4. رقم الجوال (أرقام فقط) *</label>
-                <input type="tel" id="ordPhone" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
-              </div>
-              <div class="form-group">
-                <label>5. موقع العميل / الحي *</label>
-                <input type="text" id="ordLocation" required />
-              </div>
-              <div class="form-group">
-                <label>6. مصدر الطلب *</label>
-                <select id="ordSource" required>
-                  <option value="خدمة العملاء">خدمة العملاء</option>
-                  <option value="عميل مباشر">عميل مباشر</option>
-                  <option value="عميل سابق">عميل سابق</option>
-                  <option value="تسويق">تسويق</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>7. نوع الخدمة المطلوبة *</label>
-                <select id="ordService" class="sp2-service-select" required></select>
-              </div>
-              <div class="form-group">
-                <label>9. اسم الموظف المسؤول عن المتابعة *</label>
-                <input type="text" id="ordAssignee" required />
-              </div>
-              <div class="form-group full">
-                <label>8. تفاصيل طلب العميل *</label>
-                <textarea id="ordDetails" required></textarea>
-              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>سجل الطلبات وبيانات العملاء (<span id="ordersShownCount">0</span>)</span>
             </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="orderSubmitBtn">حفظ الطلب</button>
-              <button type="button" class="btn btn-outline" onclick="resetOrderForm()">تفريغ الحقول</button>
+
+            <!-- Monthly Calendar Filter & Export/Print Toolbar -->
+            <div class="month-toolbar">
+              <label for="ordersMonthPicker">📅 التقويم الشهري للطلبات:</label>
+              <input type="month" id="ordersMonthPicker" onchange="renderOrders()" />
+              <button type="button" class="btn btn-sm btn-outline" onclick="clearOrdersMonthFilter()">عرض كل الشهور</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="printMonthlyOrders()">🖨️ طباعة سجل الشهر</button>
+              <button type="button" class="btn btn-sm btn-success" onclick="exportTableToExcel('orders')">📊 تصدير شيت Excel</button>
             </div>
-          </form>
-        </div>
 
-        <div class="card">
-          <div class="card-title">
-            <span>سجل الطلبات وبيانات العملاء (<span id="ordersShownCount">0</span>)</span>
-          </div>
-
-          <!-- Monthly Calendar Filter & Export/Print Toolbar -->
-          <div class="month-toolbar">
-            <label for="ordersMonthPicker">📅 التقويم الشهري للطلبات:</label>
-            <input type="month" id="ordersMonthPicker" onchange="renderOrders()" />
-            <button type="button" class="btn btn-sm btn-outline" onclick="clearOrdersMonthFilter()">عرض كل الشهور</button>
-            <button type="button" class="btn btn-sm btn-primary" onclick="printMonthlyOrders()">🖨️ طباعة سجل الشهر</button>
-            <button type="button" class="btn btn-sm btn-success" onclick="exportTableToExcel('orders')">📊 تصدير شيت Excel</button>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>رقم الطلب</th>
-                  <th>تاريخ الاستلام</th>
-                  <th>اسم العميل</th>
-                  <th>رقم الجوال</th>
-                  <th>الموقع / الحي</th>
-                  <th>المصدر</th>
-                  <th>نوع الخدمة</th>
-                  <th>التفاصيل</th>
-                  <th>المسؤول</th>
-                  <th>إجراءات (حذف / تعديل / طباعة)</th>
-                </tr>
-              </thead>
-              <tbody id="ordersTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. INQUIRY -->
-      <section id="tab-inquiry" class="page-section">
-        <div class="section-header">
-          <div>
-            <h2>قسم الإنكويري (Inquiry)</h2>
-            <p>تسجيل ومتابعة استفسارات العملاء وتحويل المهتمين مباشرة إلى طلب أو معاينة</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span id="inqFormTitle">تسجيل استفسار جديد</span></div>
-          <form id="inquiryForm" onsubmit="saveInquiry(event)">
-            <input type="hidden" id="inqEditId" />
-            <div class="form-grid">
-              <div class="form-group">
-                <label>تاريخ الاستفسار *</label>
-                <input type="date" id="inqDate" required />
-              </div>
-              <div class="form-group">
-                <label>اسم العميل *</label>
-                <input type="text" id="inqClient" required />
-              </div>
-              <div class="form-group">
-                <label>رقم الجوال (أرقام فقط) *</label>
-                <input type="tel" id="inqPhone" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
-              </div>
-              <div class="form-group">
-                <label>الخدمة المطلوبة *</label>
-                <select id="inqService" class="sp2-service-select" required></select>
-              </div>
-              <div class="form-group">
-                <label>السعر المبدئي إن وجد (ر.س)</label>
-                <input type="number" step="0.01" min="0" id="inqPrice" />
-              </div>
-              <div class="form-group">
-                <label>حالة الاستفسار *</label>
-                <select id="inqStatus" required>
-                  <option value="جديد">جديد</option>
-                  <option value="تم التواصل">تم التواصل</option>
-                  <option value="بانتظار رد العميل">بانتظار رد العميل</option>
-                  <option value="مهتم بالخدمة">مهتم بالخدمة</option>
-                  <option value="تم تحويله إلى معاينة">تم تحويله إلى معاينة</option>
-                  <option value="تم البيع">تم البيع</option>
-                  <option value="لم يتم الاتفاق">لم يتم الاتفاق</option>
-                  <option value="مغلق">مغلق</option>
-                </select>
-              </div>
-              <div class="form-group full">
-                <label>تفاصيل الاستفسار *</label>
-                <textarea id="inqDetails" required></textarea>
-              </div>
-              <div class="form-group full">
-                <label>نتيجة التواصل *</label>
-                <textarea id="inqResult" required></textarea>
-              </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>رقم الطلب</th>
+                    <th>تاريخ الاستلام</th>
+                    <th>اسم العميل</th>
+                    <th>رقم الجوال</th>
+                    <th>الموقع / الحي</th>
+                    <th>المصدر</th>
+                    <th>نوع الخدمة</th>
+                    <th>التفاصيل</th>
+                    <th>المسؤول</th>
+                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
             </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">حفظ الاستفسار</button>
-              <button type="button" class="btn btn-outline" onclick="resetInquiryForm()">تفريغ الحقول</button>
+          </div>
+        </section>
+
+        <!-- 3. INQUIRY -->
+        <section id="tab-inquiry" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>قسم الإنكويري (Inquiry)</h2>
+              <p>تسجيل ومتابعة استفسارات العملاء وتحويل المهتمين مباشرة إلى طلب أو معاينة</p>
             </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>سجل الاستفسارات</span></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>التاريخ</th>
-                  <th>العميل</th>
-                  <th>الجوال</th>
-                  <th>الخدمة</th>
-                  <th>التفاصيل</th>
-                  <th>السعر المبدئي</th>
-                  <th>الحالة</th>
-                  <th>نتيجة التواصل</th>
-                  <th>إجراءات (حذف / تعديل / طباعة)</th>
-                </tr>
-              </thead>
-              <tbody id="inquiryTableBody"></tbody>
-            </table>
           </div>
-        </div>
-      </section>
 
-      <!-- 4. INSPECTION -->
-      <section id="tab-inspection" class="page-section">
-        <div class="section-header">
-          <div>
-            <h2>قسم المعاينات (Inspection)</h2>
-            <p>تسجيل المعاينات الفنية للعملاء، تحديد السعر المقدم، وإرفاق صور المعاينة</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span id="inspFormTitle">إضافة معاينة جديدة</span>
-            <span class="badge b-blue" id="inspEditBadge" style="display:none;">وضع التعديل</span>
-          </div>
-          <form id="inspectionForm" onsubmit="saveInspection(event)">
-            <input type="hidden" id="inspEditId" />
-            <div class="form-grid">
-              <div class="form-group">
-                <label>رقم الطلب (INQ) *</label>
-                <div class="inq-input-wrap">
-                  <span class="inq-prefix">INQ</span>
-                  <input type="text" id="inspOrderIdNum" list="ordersDatalist" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
+          <div class="card">
+            <div class="card-title"><span id="inqFormTitle">تسجيل استفسار جديد</span></div>
+            <form id="inquiryForm" onsubmit="saveInquiry(event)">
+              <input type="hidden" id="inqEditId" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>تاريخ الاستفسار *</label>
+                  <input type="date" id="inqDate" required />
+                </div>
+                <div class="form-group">
+                  <label>اسم العميل *</label>
+                  <input type="text" id="inqClient" required />
+                </div>
+                <div class="form-group">
+                  <label>رقم الجوال (أرقام فقط) *</label>
+                  <input type="tel" id="inqPhone" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
+                </div>
+                <div class="form-group">
+                  <label>الخدمة المطلوبة *</label>
+                  <select id="inqService" class="sp2-service-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label>السعر المبدئي إن وجد (ر.س)</label>
+                  <input type="number" step="0.01" min="0" id="inqPrice" />
+                </div>
+                <div class="form-group">
+                  <label>حالة الاستفسار *</label>
+                  <select id="inqStatus" required>
+                    <option value="جديد">جديد</option>
+                    <option value="تم التواصل">تم التواصل</option>
+                    <option value="بانتظار رد العميل">بانتظار رد العميل</option>
+                    <option value="مهتم بالخدمة">مهتم بالخدمة</option>
+                    <option value="تم تحويله إلى معاينة">تم تحويله إلى معاينة</option>
+                    <option value="تم البيع">تم البيع</option>
+                    <option value="لم يتم الاتفاق">لم يتم الاتفاق</option>
+                    <option value="مغلق">مغلق</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label>تفاصيل الاستفسار *</label>
+                  <textarea id="inqDetails" required></textarea>
+                </div>
+                <div class="form-group full">
+                  <label>نتيجة التواصل *</label>
+                  <textarea id="inqResult" required></textarea>
                 </div>
               </div>
-              <div class="form-group">
-                <label>تاريخ المعاينة *</label>
-                <input type="date" id="inspDate" required />
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">حفظ الاستفسار</button>
+                <button type="button" class="btn btn-outline" onclick="resetInquiryForm()">تفريغ الحقول</button>
               </div>
-              <div class="form-group">
-                <label>اسم العميل *</label>
-                <input type="text" id="inspClient" required />
-              </div>
-              <div class="form-group">
-                <label>الموقع *</label>
-                <input type="text" id="inspLocation" required />
-              </div>
-              <div class="form-group">
-                <label>اسم مسؤول المعاينة *</label>
-                <input type="text" id="inspInspector" required />
-              </div>
-              <div class="form-group">
-                <label>الفريق المكلف *</label>
-                <select id="inspTeam" class="team-select" required></select>
-              </div>
-              <div class="form-group">
-                <label>نوع الخدمة *</label>
-                <select id="inspService" class="sp2-service-select" required></select>
-              </div>
-              <div class="form-group">
-                <label>السعر المقدم للعميل (ر.س) *</label>
-                <input type="number" step="0.01" min="0" id="inspQuote" required />
-              </div>
-              <div class="form-group">
-                <label>حالة المعاينة *</label>
-                <select id="inspStatus" required>
-                  <option value="لم يتم تحديد موعد">لم يتم تحديد موعد</option>
-                  <option value="تم تحديد موعد">تم تحديد موعد</option>
-                  <option value="تمت المعاينة">تمت المعاينة</option>
-                  <option value="بانتظار عرض السعر">بانتظار عرض السعر</option>
-                  <option value="تم إرسال عرض السعر">تم إرسال عرض السعر</option>
-                  <option value="بانتظار موافقة العميل">بانتظار موافقة العميل</option>
-                  <option value="تمت الموافقة">تمت الموافقة</option>
-                  <option value="لم تتم الموافقة">لم تتم الموافقة</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>إرفاق صور المعاينة</label>
-                <input type="file" id="inspPhotos" accept="image/*" multiple onchange="handleFileInput(this, 'inspTempAttachments')" />
-                <div class="attach-preview" id="inspTempPreview"></div>
-              </div>
-              <div class="form-group full">
-                <label>تفاصيل المعاينة الفنية *</label>
-                <textarea id="inspDetails" required></textarea>
-              </div>
-              <div class="form-group">
-                <label>المشكلة الموجودة *</label>
-                <textarea id="inspProblem" required></textarea>
-              </div>
-              <div class="form-group">
-                <label>الخدمة المقترحة *</label>
-                <textarea id="inspProposed" required></textarea>
-              </div>
-              <div class="form-group full">
-                <label>ملاحظات إضافية</label>
-                <textarea id="inspNotes"></textarea>
-              </div>
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="inspSubmitBtn">حفظ المعاينة</button>
-              <button type="button" class="btn btn-outline" onclick="resetInspectionForm()">تفريغ الحقول</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>سجل المعاينات</span></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>رقم الطلب</th>
-                  <th>تاريخ المعاينة</th>
-                  <th>العميل / الموقع</th>
-                  <th>مسؤول المعاينة</th>
-                  <th>الفريق</th>
-                  <th>الخدمة</th>
-                  <th>المشكلة والحل</th>
-                  <th>السعر المقدم</th>
-                  <th>الحالة</th>
-                  <th>المرفقات</th>
-                  <th>إجراءات (حذف / تعديل / طباعة)</th>
-                </tr>
-              </thead>
-              <tbody id="inspectionTableBody"></tbody>
-            </table>
+            </form>
           </div>
-        </div>
-      </section>
 
-      <!-- 5. EXECUTION -->
-      <section id="tab-execution" class="page-section">
-        <div class="section-header">
-          <div>
-            <h2>قسم الخدمات والتنفيذ</h2>
-            <p>تسجيل ومتابعة الخدمات المعتمدة من العملاء وجدولتها وتنفيذها ميدانياً</p>
+          <div class="card">
+            <div class="card-title"><span>سجل الاستفسارات</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>التاريخ</th>
+                    <th>العميل</th>
+                    <th>الجوال</th>
+                    <th>الخدمة</th>
+                    <th>التفاصيل</th>
+                    <th>السعر المبدئي</th>
+                    <th>الحالة</th>
+                    <th>نتيجة التواصل</th>
+                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                  </tr>
+                </thead>
+                <tbody id="inquiryTableBody"></tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="card">
-          <div class="card-title"><span id="execFormTitle">تسجيل خدمة للتنفيذ</span></div>
-          <form id="executionForm" onsubmit="saveExecution(event)">
-            <input type="hidden" id="execEditId" />
-            <div class="form-grid">
-              <div class="form-group">
-                <label>رقم الطلب (INQ) *</label>
-                <div class="inq-input-wrap">
-                  <span class="inq-prefix">INQ</span>
-                  <input type="text" id="execOrderIdNum" list="ordersDatalist" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
+        <!-- 4. INSPECTION -->
+        <section id="tab-inspection" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>قسم المعاينات (Inspection)</h2>
+              <p>تسجيل المعاينات الفنية للعملاء، تحديد السعر المقدم، وإرفاق صور المعاينة</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span id="inspFormTitle">إضافة معاينة جديدة</span>
+              <span class="badge b-blue" id="inspEditBadge" style="display:none;">وضع التعديل</span>
+            </div>
+            <form id="inspectionForm" onsubmit="saveInspection(event)">
+              <input type="hidden" id="inspEditId" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>رقم الطلب (INQ) *</label>
+                  <div class="inq-input-wrap">
+                    <span class="inq-prefix">INQ</span>
+                    <input type="text" id="inspOrderIdNum" list="ordersDatalist" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>تاريخ المعاينة *</label>
+                  <input type="date" id="inspDate" required />
+                </div>
+                <div class="form-group">
+                  <label>اسم العميل *</label>
+                  <input type="text" id="inspClient" required />
+                </div>
+                <div class="form-group">
+                  <label>الموقع *</label>
+                  <input type="text" id="inspLocation" required />
+                </div>
+                <div class="form-group">
+                  <label>اسم مسؤول المعاينة *</label>
+                  <input type="text" id="inspInspector" required />
+                </div>
+                <div class="form-group">
+                  <label>الفريق المكلف *</label>
+                  <select id="inspTeam" class="team-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label>نوع الخدمة *</label>
+                  <select id="inspService" class="sp2-service-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label>السعر المقدم للعميل (ر.س) *</label>
+                  <input type="number" step="0.01" min="0" id="inspQuote" required />
+                </div>
+                <div class="form-group">
+                  <label>حالة المعاينة *</label>
+                  <select id="inspStatus" required>
+                    <option value="لم يتم تحديد موعد">لم يتم تحديد موعد</option>
+                    <option value="تم تحديد موعد">تم تحديد موعد</option>
+                    <option value="تمت المعاينة">تمت المعاينة</option>
+                    <option value="بانتظار عرض السعر">بانتظار عرض السعر</option>
+                    <option value="تم إرسال عرض السعر">تم إرسال عرض السعر</option>
+                    <option value="بانتظار موافقة العميل">بانتظار موافقة العميل</option>
+                    <option value="تمت الموافقة">تمت الموافقة</option>
+                    <option value="لم تتم الموافقة">لم تتم الموافقة</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>إرفاق صور المعاينة</label>
+                  <input type="file" id="inspPhotos" accept="image/*" multiple onchange="handleFileInput(this, 'inspTempAttachments')" />
+                  <div class="attach-preview" id="inspTempPreview"></div>
+                </div>
+                <div class="form-group full">
+                  <label>تفاصيل المعاينة الفنية *</label>
+                  <textarea id="inspDetails" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label>المشكلة الموجودة *</label>
+                  <textarea id="inspProblem" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label>الخدمة المقترحة *</label>
+                  <textarea id="inspProposed" required></textarea>
+                </div>
+                <div class="form-group full">
+                  <label>ملاحظات إضافية</label>
+                  <textarea id="inspNotes"></textarea>
                 </div>
               </div>
-              <div class="form-group">
-                <label>اسم العميل *</label>
-                <input type="text" id="execClient" required />
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="inspSubmitBtn">حفظ المعاينة</button>
+                <button type="button" class="btn btn-outline" onclick="resetInspectionForm()">تفريغ الحقول</button>
               </div>
-              <div class="form-group">
-                <label>نوع الخدمة *</label>
-                <select id="execService" class="sp2-service-select" required></select>
-              </div>
-              <div class="form-group">
-                <label>قيمة العمل (ر.س) *</label>
-                <input type="number" step="0.01" min="0" id="execValue" required />
-              </div>
-              <div class="form-group">
-                <label>تاريخ التنفيذ *</label>
-                <input type="date" id="execDate" required />
-              </div>
-              <div class="form-group">
-                <label>وقت التنفيذ *</label>
-                <input type="time" id="execTime" required />
-              </div>
-              <div class="form-group">
-                <label>الفريق المسؤول *</label>
-                <select id="execTeam" class="team-select" required></select>
-              </div>
-              <div class="form-group">
-                <label>أسماء الفنيين *</label>
-                <input type="text" id="execTechs" required />
-              </div>
-              <div class="form-group">
-                <label>حالة العمل *</label>
-                <select id="execStatus" required>
-                  <option value="بانتظار الجدولة">بانتظار الجدولة</option>
-                  <option value="مجدول">مجدول</option>
-                  <option value="جاري التنفيذ">جاري التنفيذ</option>
-                  <option value="مكتمل">مكتمل</option>
-                  <option value="مؤجل">مؤجل</option>
-                  <option value="ملغي">ملغي</option>
-                  <option value="يحتاج إلى زيارة إضافية">يحتاج إلى زيارة إضافية</option>
-                </select>
-              </div>
-              <div class="form-group full">
-                <label>تفاصيل الأعمال المطلوبة *</label>
-                <textarea id="execDetails" required></textarea>
-              </div>
-              <div class="form-group full" id="execReasonGroup">
-                <label>سبب التأجيل أو عدم التحويل / ملاحظات التنفيذ</label>
-                <input type="text" id="execReason" />
-              </div>
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">حفظ التنفيذ</button>
-              <button type="button" class="btn btn-outline" onclick="resetExecutionForm()">تفريغ الحقول</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>جدول الخدمات والتنفيذ</span></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>رقم الطلب</th>
-                  <th>العميل</th>
-                  <th>نوع الخدمة</th>
-                  <th>القيمة</th>
-                  <th>التاريخ والوقت</th>
-                  <th>الفريق والفنيون</th>
-                  <th>تفاصيل العمل</th>
-                  <th>الحالة</th>
-                  <th>إجراءات (حذف / تعديل / طباعة)</th>
-                </tr>
-              </thead>
-              <tbody id="executionTableBody"></tbody>
-            </table>
+            </form>
           </div>
-        </div>
-      </section>
 
-      <!-- 6. CUSTOMER SERVICE -->
-      <section id="tab-cs" class="page-section">
-        <div class="section-header">
-          <div>
-            <h2>قسم خدمة العملاء (Customer Service)</h2>
-            <p>تنسيق المواعيد وتأكيد العملاء ومتابعة طلبات إعادة الاتصال أو تحديد موعد جديد</p>
+          <div class="card">
+            <div class="card-title"><span>سجل المعاينات</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>رقم الطلب</th>
+                    <th>تاريخ المعاينة</th>
+                    <th>العميل / الموقع</th>
+                    <th>مسؤول المعاينة</th>
+                    <th>الفريق</th>
+                    <th>الخدمة</th>
+                    <th>المشكلة والحل</th>
+                    <th>السعر المقدم</th>
+                    <th>الحالة</th>
+                    <th>المرفقات</th>
+                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                  </tr>
+                </thead>
+                <tbody id="inspectionTableBody"></tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="card">
-          <div class="card-title"><span id="csFormTitle">إضافة سجل تنسيق مع العميل</span></div>
-          <form id="csForm" onsubmit="saveCsRecord(event)">
-            <input type="hidden" id="csEditId" />
-            <div class="form-grid">
-              <div class="form-group">
-                <label>رقم الطلب (INQ) *</label>
-                <div class="inq-input-wrap">
-                  <span class="inq-prefix">INQ</span>
-                  <input type="text" id="csOrderIdNum" list="ordersDatalist" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
+        <!-- 5. EXECUTION -->
+        <section id="tab-execution" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>قسم الخدمات والتنفيذ</h2>
+              <p>تسجيل ومتابعة الخدمات المعتمدة من العملاء وجدولتها وتنفيذها ميدانياً</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span id="execFormTitle">تسجيل خدمة للتنفيذ</span></div>
+            <form id="executionForm" onsubmit="saveExecution(event)">
+              <input type="hidden" id="execEditId" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>رقم الطلب (INQ) *</label>
+                  <div class="inq-input-wrap">
+                    <span class="inq-prefix">INQ</span>
+                    <input type="text" id="execOrderIdNum" list="ordersDatalist" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>اسم العميل *</label>
+                  <input type="text" id="execClient" required />
+                </div>
+                <div class="form-group">
+                  <label>نوع الخدمة *</label>
+                  <select id="execService" class="sp2-service-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label>قيمة العمل (ر.س) *</label>
+                  <input type="number" step="0.01" min="0" id="execValue" required />
+                </div>
+                <div class="form-group">
+                  <label>تاريخ التنفيذ *</label>
+                  <input type="date" id="execDate" required />
+                </div>
+                <div class="form-group">
+                  <label>وقت التنفيذ *</label>
+                  <input type="time" id="execTime" required />
+                </div>
+                <div class="form-group">
+                  <label>الفريق المسؤول *</label>
+                  <select id="execTeam" class="team-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label>أسماء الفنيين *</label>
+                  <input type="text" id="execTechs" required />
+                </div>
+                <div class="form-group">
+                  <label>حالة العمل *</label>
+                  <select id="execStatus" required>
+                    <option value="بانتظار الجدولة">بانتظار الجدولة</option>
+                    <option value="مجدول">مجدول</option>
+                    <option value="جاري التنفيذ">جاري التنفيذ</option>
+                    <option value="مكتمل">مكتمل</option>
+                    <option value="مؤجل">مؤجل</option>
+                    <option value="ملغي">ملغي</option>
+                    <option value="يحتاج إلى زيارة إضافية">يحتاج إلى زيارة إضافية</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label>تفاصيل الأعمال المطلوبة *</label>
+                  <textarea id="execDetails" required></textarea>
+                </div>
+                <div class="form-group full" id="execReasonGroup">
+                  <label>سبب التأجيل أو عدم التحويل / ملاحظات التنفيذ</label>
+                  <input type="text" id="execReason" />
                 </div>
               </div>
-              <div class="form-group">
-                <label>تاريخ إرسال الطلب *</label>
-                <input type="date" id="csSentDate" required />
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">حفظ التنفيذ</button>
+                <button type="button" class="btn btn-outline" onclick="resetExecutionForm()">تفريغ الحقول</button>
               </div>
-              <div class="form-group">
-                <label>اسم العميل ورقم التواصل *</label>
-                <input type="text" id="csClientContact" required />
-              </div>
-              <div class="form-group">
-                <label>الخدمة المطلوبة *</label>
-                <select id="csService" class="sp2-service-select" required></select>
-              </div>
-              <div class="form-group">
-                <label>المنطقة / الحي *</label>
-                <input type="text" id="csArea" required />
-              </div>
-              <div class="form-group">
-                <label>الموعد المطلوب *</label>
-                <input type="datetime-local" id="csRequestedTime" required />
-              </div>
-              <div class="form-group">
-                <label>تأكيد العميل *</label>
-                <select id="csConfirmed" required>
-                  <option value="مؤكد">مؤكد</option>
-                  <option value="بانتظار التأكيد">بانتظار التأكيد</option>
-                  <option value="يحتاج إعادة اتصال">يحتاج إعادة اتصال</option>
-                  <option value="طلب موعد جديد">طلب موعد جديد</option>
-                  <option value="غير متجاوب">غير متجاوب</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>حالة التنسيق *</label>
-                <select id="csStatus" required>
-                  <option value="منسق ومجدول">منسق ومجدول</option>
-                  <option value="يحتاج إعادة اتصال">يحتاج إعادة اتصال</option>
-                  <option value="بحاجة لتحديد موعد جديد">بحاجة لتحديد موعد جديد</option>
-                  <option value="تم الإرسال للقسم">تم الإرسال للقسم</option>
-                  <option value="مغلق">مغلق</option>
-                </select>
-              </div>
-              <div class="form-group full">
-                <label>ملاحظات خدمة العملاء</label>
-                <textarea id="csNotes"></textarea>
-              </div>
-              <div class="form-group full">
-                <label>ملاحظات مسؤول القسم</label>
-                <textarea id="csDeptNotes"></textarea>
-              </div>
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">حفظ التنسيق</button>
-              <button type="button" class="btn btn-outline" onclick="resetCsForm()">تفريغ الحقول</button>
-            </div>
-          </form>
-        </div>
+            </form>
+          </div>
 
-        <div class="card">
-          <div class="card-title">
-            <span>قائمة التنسيق وإعادة الاتصال</span>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-sm btn-warning" id="btnFilterRecall" onclick="toggleRecallFilter()">عرض طلبات إعادة الاتصال / موعد جديد فقط</button>
+          <div class="card">
+            <div class="card-title"><span>جدول الخدمات والتنفيذ</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>رقم الطلب</th>
+                    <th>العميل</th>
+                    <th>نوع الخدمة</th>
+                    <th>القيمة</th>
+                    <th>التاريخ والوقت</th>
+                    <th>الفريق والفنيون</th>
+                    <th>تفاصيل العمل</th>
+                    <th>الحالة</th>
+                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                  </tr>
+                </thead>
+                <tbody id="executionTableBody"></tbody>
+              </table>
             </div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>رقم الطلب</th>
-                  <th>تاريخ الإرسال</th>
-                  <th>العميل والتواصل</th>
-                  <th>الخدمة</th>
-                  <th>المنطقة / الحي</th>
-                  <th>الموعد المطلوب</th>
-                  <th>تأكيد العميل</th>
-                  <th>ملاحظات خدمة العملاء</th>
-                  <th>ملاحظات مسؤول القسم</th>
-                  <th>حالة التنسيق</th>
-                  <th>إجراءات (حذف / تعديل / طباعة)</th>
-                </tr>
-              </thead>
-              <tbody id="csTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 7. PAYMENTS -->
-      <section id="tab-payments" class="page-section">
-        <div class="section-header">
-          <div>
-            <h2>قسم المدفوعات والتحصيل (Payments)</h2>
-            <p>قسم مستقل لمتابعة الفواتير، الدفعات، حساب المبلغ المتبقي تلقائياً، وربط رقم الفاتورة برقم INQ</p>
+        <!-- 6. CUSTOMER SERVICE -->
+        <section id="tab-cs" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>قسم خدمة العملاء (Customer Service)</h2>
+              <p>تنسيق المواعيد وتأكيد العملاء ومتابعة طلبات إعادة الاتصال أو تحديد موعد جديد</p>
+            </div>
           </div>
-        </div>
 
-        <div class="card">
-          <div class="card-title"><span id="payFormTitle">تسجيل عملية دفع / تحصيل</span></div>
-          <form id="paymentForm" onsubmit="savePayment(event)">
-            <input type="hidden" id="payEditId" />
-            <div class="form-grid">
-              <div class="form-group">
-                <label>رقم الطلب (INQ) *</label>
-                <div class="inq-input-wrap">
-                  <span class="inq-prefix">INQ</span>
-                  <input type="text" id="payOrderIdNum" list="ordersDatalist" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this); syncInvoiceFromOrder();" />
+          <div class="card">
+            <div class="card-title"><span id="csFormTitle">إضافة سجل تنسيق مع العميل</span></div>
+            <form id="csForm" onsubmit="saveCsRecord(event)">
+              <input type="hidden" id="csEditId" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>رقم الطلب (INQ) *</label>
+                  <div class="inq-input-wrap">
+                    <span class="inq-prefix">INQ</span>
+                    <input type="text" id="csOrderIdNum" list="ordersDatalist" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>تاريخ إرسال الطلب *</label>
+                  <input type="date" id="csSentDate" required />
+                </div>
+                <div class="form-group">
+                  <label>اسم العميل ورقم التواصل *</label>
+                  <input type="text" id="csClientContact" required />
+                </div>
+                <div class="form-group">
+                  <label>الخدمة المطلوبة *</label>
+                  <select id="csService" class="sp2-service-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label>المنطقة / الحي *</label>
+                  <input type="text" id="csArea" required />
+                </div>
+                <div class="form-group">
+                  <label>الموعد المطلوب *</label>
+                  <input type="datetime-local" id="csRequestedTime" required />
+                </div>
+                <div class="form-group">
+                  <label>تأكيد العميل *</label>
+                  <select id="csConfirmed" required>
+                    <option value="مؤكد">مؤكد</option>
+                    <option value="بانتظار التأكيد">بانتظار التأكيد</option>
+                    <option value="يحتاج إعادة اتصال">يحتاج إعادة اتصال</option>
+                    <option value="طلب موعد جديد">طلب موعد جديد</option>
+                    <option value="غير متجاوب">غير متجاوب</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>حالة التنسيق *</label>
+                  <select id="csStatus" required>
+                    <option value="منسق ومجدول">منسق ومجدول</option>
+                    <option value="يحتاج إعادة اتصال">يحتاج إعادة اتصال</option>
+                    <option value="بحاجة لتحديد موعد جديد">بحاجة لتحديد موعد جديد</option>
+                    <option value="تم الإرسال للقسم">تم الإرسال للقسم</option>
+                    <option value="مغلق">مغلق</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label>ملاحظات خدمة العملاء</label>
+                  <textarea id="csNotes"></textarea>
+                </div>
+                <div class="form-group full">
+                  <label>ملاحظات مسؤول القسم</label>
+                  <textarea id="csDeptNotes"></textarea>
                 </div>
               </div>
-              <div class="form-group">
-                <label>اسم العميل *</label>
-                <input type="text" id="payClient" required />
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">حفظ التنسيق</button>
+                <button type="button" class="btn btn-outline" onclick="resetCsForm()">تفريغ الحقول</button>
               </div>
-              <div class="form-group">
-                <label>إجمالي قيمة الخدمة (ر.س) *</label>
-                <input type="number" step="0.01" min="0" id="payTotal" required oninput="calcRemaining()" />
-              </div>
-              <div class="form-group">
-                <label>المبلغ المدفوع (ر.س) *</label>
-                <input type="number" step="0.01" min="0" id="payPaid" required oninput="calcRemaining()" />
-              </div>
-              <div class="form-group">
-                <label>المبلغ المتبقي (تلقائي)</label>
-                <input type="number" step="0.01" id="payRemaining" readonly />
-              </div>
-              <div class="form-group">
-                <label>طريقة الدفع *</label>
-                <select id="payMethod" required>
-                  <option value="تحويل بنكي إلى حساب الشركة">تحويل بنكي إلى حساب الشركة</option>
-                  <option value="شبكة / مدى">شبكة / مدى</option>
-                  <option value="نقداً">نقداً</option>
-                  <option value="دفع جزئي">دفع جزئي</option>
-                  <option value="لم يتم الدفع">لم يتم الدفع</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>تاريخ الدفع *</label>
-                <input type="date" id="payDate" required />
-              </div>
-              <div class="form-group">
-                <label>حالة الدفع *</label>
-                <select id="payStatus" required>
-                  <option value="مدفوع بالكامل">مدفوع بالكامل</option>
-                  <option value="مدفوع جزئياً">مدفوع جزئياً</option>
-                  <option value="غير مدفوع">غير مدفوع</option>
-                  <option value="بانتظار التحويل">بانتظار التحويل</option>
-                  <option value="تم التحصيل">تم التحصيل</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>رقم الفاتورة أو مرجع التحويل (مرتبط برقم INQ)</label>
-                <input type="text" id="payRef" readonly />
-              </div>
-              <div class="form-group">
-                <label>إرفاق الفاتورة أو إثبات التحويل</label>
-                <input type="file" id="payProof" accept="image/*,.pdf" multiple onchange="handleFileInput(this, 'payTempAttachments')" />
-                <div class="attach-preview" id="payTempPreview"></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>قائمة التنسيق وإعادة الاتصال</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-warning" id="btnFilterRecall" onclick="toggleRecallFilter()">عرض طلبات إعادة الاتصال / موعد جديد فقط</button>
               </div>
             </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-success">حفظ سجل الدفع</button>
-              <button type="button" class="btn btn-outline" onclick="resetPaymentForm()">تفريغ الحقول</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>سجل المدفوعات والتحصيل</span></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>رقم الطلب</th>
-                  <th>العميل</th>
-                  <th>إجمالي الخدمة</th>
-                  <th>المدفوع</th>
-                  <th>المتبقي</th>
-                  <th>طريقة الدفع</th>
-                  <th>تاريخ الدفع</th>
-                  <th>حالة الدفع</th>
-                  <th>رقم الفاتورة / المرجع</th>
-                  <th>المرفقات</th>
-                  <th>إجراءات (حذف / تعديل / طباعة)</th>
-                </tr>
-              </thead>
-              <tbody id="paymentsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. TEAMS MANAGEMENT -->
-      <section id="tab-teams" class="page-section">
-        <div class="section-header">
-          <div>
-            <h2>إدارة الفرق (الفرق الثلاثة لقسم SP2)</h2>
-            <p>متابعة قادة الفرق والفنيين والأعمال المنجزة والمتبقية وقيمة الأعمال المنفذة وتقييم الأداء</p>
-          </div>
-        </div>
-
-        <div class="teams-grid" id="teamsCardsGrid"></div>
-
-        <div class="card">
-          <div class="card-title"><span>تعديل بيانات الفريق وتقييم الأداء</span></div>
-          <form id="teamForm" onsubmit="saveTeam(event)">
-            <div class="form-grid">
-              <div class="form-group">
-                <label>اختر الفريق *</label>
-                <select id="teamSelectEdit" onchange="loadTeamIntoForm()" required></select>
-              </div>
-              <div class="form-group">
-                <label>اسم قائد الفريق *</label>
-                <input type="text" id="teamLeader" required />
-              </div>
-              <div class="form-group">
-                <label>تقييم أداء الفريق (من 100) (أرقام فقط) *</label>
-                <input type="number" min="0" max="100" id="teamRating" required />
-              </div>
-              <div class="form-group full">
-                <label>أسماء الفنيين *</label>
-                <input type="text" id="teamMembers" required />
-              </div>
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">تحديث بيانات الفريق</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span>أعمال الفريق المحدد بشكل منفصل</span>
-            <select id="teamDetailFilter" style="max-width:220px;" onchange="renderTeamJobs()">
-              <option value="الفريق 1">الفريق 1</option>
-              <option value="الفريق 2">الفريق 2</option>
-              <option value="الفريق 3">الفريق 3</option>
-            </select>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>رقم الطلب</th>
-                  <th>العميل</th>
-                  <th>الخدمة</th>
-                  <th>تاريخ التنفيذ</th>
-                  <th>القيمة</th>
-                  <th>حالة التنفيذ</th>
-                  <th>إجراءات (حذف / تعديل / طباعة)</th>
-                </tr>
-              </thead>
-              <tbody id="teamJobsBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 9. REPORTS -->
-      <section id="tab-reports" class="page-section">
-        <div class="section-header">
-          <div>
-            <h2>التقارير اليومية والشهرية والأسبوعية</h2>
-            <p>استخراج تقرير شامل بالأداء المالي والتشغيلي والفرق وأسباب التأجيل وعدم التحويل</p>
-          </div>
-        </div>
-
-        <div class="filter-bar">
-          <div class="filter-item">
-            <label>نوع التقرير</label>
-            <select id="reportPeriod" onchange="onReportPeriodChange()">
-              <option value="daily">تقرير يومي</option>
-              <option value="weekly">تقرير أسبوعي</option>
-              <option value="monthly" selected>تقرير شهري</option>
-              <option value="custom">فترة مخصصة</option>
-            </select>
-          </div>
-          <div class="filter-item">
-            <label>من تاريخ</label>
-            <input type="date" id="repFrom" onchange="generateReport()" />
-          </div>
-          <div class="filter-item">
-            <label>إلى تاريخ</label>
-            <input type="date" id="repTo" onchange="generateReport()" />
-          </div>
-          <div class="filter-item" style="flex:0;">
-            <button class="btn btn-primary" onclick="generateReport()">تحديث التقرير</button>
-          </div>
-          <div class="filter-item" style="flex:0;">
-            <button class="btn btn-success" onclick="exportReportExcel()">تصدير Excel</button>
-          </div>
-          <div class="filter-item" style="flex:0;">
-            <button class="btn btn-outline" onclick="printGeneralSection()">طباعة / PDF</button>
-          </div>
-        </div>
-
-        <div id="reportOutput"></div>
-      </section>
-
-      <!-- 10. SEARCH & EXPORT -->
-      <section id="tab-search" class="page-section">
-        <div class="section-header">
-          <div>
-            <h2>البحث والتصفية وتصدير البيانات</h2>
-            <p>ابحث في جميع الطلبات وقم بتصدير النتائج إلى Excel أو PDF</p>
-          </div>
-        </div>
-
-        <div class="filter-bar">
-          <div class="filter-item">
-            <label>رقم الطلب</label>
-            <input type="text" id="srchOrderId" oninput="runSearch()" />
-          </div>
-          <div class="filter-item">
-            <label>اسم العميل</label>
-            <input type="text" id="srchClient" oninput="runSearch()" />
-          </div>
-          <div class="filter-item">
-            <label>رقم الجوال</label>
-            <input type="text" id="srchPhone" oninput="runSearch()" />
-          </div>
-          <div class="filter-item">
-            <label>تاريخ الطلب</label>
-            <input type="date" id="srchDate" onchange="runSearch()" />
-          </div>
-          <div class="filter-item">
-            <label>نوع الخدمة</label>
-            <select id="srchService" class="sp2-service-select" onchange="runSearch()">
-              <option value="">الكل</option>
-            </select>
-          </div>
-          <div class="filter-item">
-            <label>اسم الفريق</label>
-            <select id="srchTeam" class="team-select" onchange="runSearch()">
-              <option value="">الكل</option>
-            </select>
-          </div>
-          <div class="filter-item">
-            <label>حالة التنفيذ / الطلب</label>
-            <select id="srchExecStatus" onchange="runSearch()">
-              <option value="">الكل</option>
-              <option value="بانتظار الجدولة">بانتظار الجدولة</option>
-              <option value="مجدول">مجدول</option>
-              <option value="جاري التنفيذ">جاري التنفيذ</option>
-              <option value="مكتمل">مكتمل</option>
-              <option value="مؤجل">مؤجل</option>
-              <option value="ملغي">ملغي</option>
-              <option value="يحتاج إلى زيارة إضافية">يحتاج إلى زيارة إضافية</option>
-            </select>
-          </div>
-          <div class="filter-item">
-            <label>حالة الدفع</label>
-            <select id="srchPayStatus" onchange="runSearch()">
-              <option value="">الكل</option>
-              <option value="مدفوع بالكامل">مدفوع بالكامل</option>
-              <option value="مدفوع جزئياً">مدفوع جزئياً</option>
-              <option value="غير مدفوع">غير مدفوع</option>
-              <option value="بانتظار التحويل">بانتظار التحويل</option>
-              <option value="تم التحصيل">تم التحصيل</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span>نتائج البحث (<span id="searchResultCount">0</span>)</span>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-sm btn-success" onclick="exportSearchExcel()">تصدير Excel</button>
-              <button class="btn btn-sm btn-outline" onclick="printGeneralSection()">تصدير / طباعة PDF</button>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>رقم الطلب</th>
+                    <th>تاريخ الإرسال</th>
+                    <th>العميل والتواصل</th>
+                    <th>الخدمة</th>
+                    <th>المنطقة / الحي</th>
+                    <th>الموعد المطلوب</th>
+                    <th>تأكيد العميل</th>
+                    <th>ملاحظات خدمة العملاء</th>
+                    <th>ملاحظات مسؤول القسم</th>
+                    <th>حالة التنسيق</th>
+                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                  </tr>
+                </thead>
+                <tbody id="csTableBody"></tbody>
+              </table>
             </div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>رقم الطلب</th>
-                  <th>تاريخ الطلب</th>
-                  <th>العميل</th>
-                  <th>الجوال</th>
-                  <th>الخدمة</th>
-                  <th>الفريق</th>
-                  <th>حالة التنفيذ</th>
-                  <th>إجمالي الخدمة</th>
-                  <th>المدفوع</th>
-                  <th>المتبقي</th>
-                  <th>حالة الدفع</th>
-                  <th>إجراءات (حذف / تعديل / طباعة)</th>
-                </tr>
-              </thead>
-              <tbody id="searchTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 11. PERMISSIONS -->
-      <section id="tab-permissions" class="page-section">
-        <div class="section-header">
-          <div>
-            <h2>الصلاحيات وحسابات الموظفين</h2>
-            <p>إدارة صلاحيات مسؤول القسم، خدمة العملاء، قادة الفرق، والإدارة، وإضافة حسابات الموظفين</p>
+        <!-- 7. PAYMENTS -->
+        <section id="tab-payments" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>قسم المدفوعات والتحصيل (Payments)</h2>
+              <p>قسم مستقل لمتابعة الفواتير، الدفعات، حساب المبلغ المتبقي تلقائياً، وربط رقم الفاتورة برقم INQ</p>
+            </div>
           </div>
-        </div>
 
-        <div class="card">
-          <div class="card-title"><span>مصفوفة الصلاحيات المعتمدة</span></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>الدور الوظيفي</th>
-                  <th>الصلاحيات الممنوحة</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="badge b-blue">مسؤول القسم</span></td>
-                  <td>صلاحية كاملة وإدارة ومتابعة جميع الطلبات، الفرق، المدفوعات، التقارير، وسجل التعديلات.</td>
-                </tr>
-                <tr>
-                  <td><span class="badge b-green">خدمة العملاء</span></td>
-                  <td>إضافة الطلبات والاستفسارات والتنسيق وتحديث بيانات التواصل والمتابعة.</td>
-                </tr>
-                <tr>
-                  <td><span class="badge b-amber">قائد فريق</span></td>
-                  <td>الاطلاع على الطلبات المسندة إليه وتحديث حالة التنفيذ وإضافة المعاينات.</td>
-                </tr>
-                <tr>
-                  <td><span class="badge b-gray">الإدارة</span></td>
-                  <td>الاطلاع على التقارير والإحصائيات ولوحة التحكم والبيانات العامة.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>إضافة حساب موظف جديد</span></div>
-          <form id="userForm" onsubmit="addUserAccount(event)">
-            <div class="form-grid">
-              <div class="form-group">
-                <label>اسم الموظف *</label>
-                <input type="text" id="usrName" required />
+          <div class="card">
+            <div class="card-title"><span id="payFormTitle">تسجيل عملية دفع / تحصيل</span></div>
+            <form id="paymentForm" onsubmit="savePayment(event)">
+              <input type="hidden" id="payEditId" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>رقم الطلب (INQ) *</label>
+                  <div class="inq-input-wrap">
+                    <span class="inq-prefix">INQ</span>
+                    <input type="text" id="payOrderIdNum" list="ordersDatalist" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this); syncInvoiceFromOrder();" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>اسم العميل *</label>
+                  <input type="text" id="payClient" required />
+                </div>
+                <div class="form-group">
+                  <label>إجمالي قيمة الخدمة (ر.س) *</label>
+                  <input type="number" step="0.01" min="0" id="payTotal" required oninput="calcRemaining()" />
+                </div>
+                <div class="form-group">
+                  <label>المبلغ المدفوع (ر.س) *</label>
+                  <input type="number" step="0.01" min="0" id="payPaid" required oninput="calcRemaining()" />
+                </div>
+                <div class="form-group">
+                  <label>المبلغ المتبقي (تلقائي)</label>
+                  <input type="number" step="0.01" id="payRemaining" readonly />
+                </div>
+                <div class="form-group">
+                  <label>طريقة الدفع *</label>
+                  <select id="payMethod" required>
+                    <option value="تحويل بنكي إلى حساب الشركة">تحويل بنكي إلى حساب الشركة</option>
+                    <option value="شبكة / مدى">شبكة / مدى</option>
+                    <option value="نقداً">نقداً</option>
+                    <option value="دفع جزئي">دفع جزئي</option>
+                    <option value="لم يتم الدفع">لم يتم الدفع</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>تاريخ الدفع *</label>
+                  <input type="date" id="payDate" required />
+                </div>
+                <div class="form-group">
+                  <label>حالة الدفع *</label>
+                  <select id="payStatus" required>
+                    <option value="مدفوع بالكامل">مدفوع بالكامل</option>
+                    <option value="مدفوع جزئياً">مدفوع جزئياً</option>
+                    <option value="غير مدفوع">غير مدفوع</option>
+                    <option value="بانتظار التحويل">بانتظار التحويل</option>
+                    <option value="تم التحصيل">تم التحصيل</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>رقم الفاتورة أو مرجع التحويل (مرتبط برقم INQ)</label>
+                  <input type="text" id="payRef" readonly />
+                </div>
+                <div class="form-group">
+                  <label>إرفاق الفاتورة أو إثبات التحويل</label>
+                  <input type="file" id="payProof" accept="image/*,.pdf" multiple onchange="handleFileInput(this, 'payTempAttachments')" />
+                  <div class="attach-preview" id="payTempPreview"></div>
+                </div>
               </div>
-              <div class="form-group">
-                <label>الدور / الصلاحية *</label>
-                <select id="usrRole" required>
-                  <option value="dept_head">مسؤول القسم</option>
-                  <option value="cs">خدمة العملاء</option>
-                  <option value="team_lead">قائد فريق</option>
-                  <option value="management">الإدارة</option>
-                </select>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-success">حفظ سجل الدفع</button>
+                <button type="button" class="btn btn-outline" onclick="resetPaymentForm()">تفريغ الحقول</button>
               </div>
-              <div class="form-group">
-                <label>اسم المستخدم / المعرف *</label>
-                <input type="text" id="usrHandle" required />
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>سجل المدفوعات والتحصيل</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>رقم الطلب</th>
+                    <th>العميل</th>
+                    <th>إجمالي الخدمة</th>
+                    <th>المدفوع</th>
+                    <th>المتبقي</th>
+                    <th>طريقة الدفع</th>
+                    <th>تاريخ الدفع</th>
+                    <th>حالة الدفع</th>
+                    <th>رقم الفاتورة / المرجع</th>
+                    <th>المرفقات</th>
+                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. TEAMS MANAGEMENT -->
+        <section id="tab-teams" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>إدارة الفرق (الفرق الثلاثة لقسم SP2)</h2>
+              <p>متابعة قادة الفرق والفنيين والأعمال المنجزة والمتبقية وقيمة الأعمال المنفذة وتقييم الأداء</p>
+            </div>
+          </div>
+
+          <div class="teams-grid" id="teamsCardsGrid"></div>
+
+          <div class="card">
+            <div class="card-title"><span>تعديل بيانات الفريق وتقييم الأداء</span></div>
+            <form id="teamForm" onsubmit="saveTeam(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>اختر الفريق *</label>
+                  <select id="teamSelectEdit" onchange="loadTeamIntoForm()" required></select>
+                </div>
+                <div class="form-group">
+                  <label>اسم قائد الفريق *</label>
+                  <input type="text" id="teamLeader" required />
+                </div>
+                <div class="form-group">
+                  <label>تقييم أداء الفريق (من 100) (أرقام فقط) *</label>
+                  <input type="number" min="0" max="100" id="teamRating" required />
+                </div>
+                <div class="form-group full">
+                  <label>أسماء الفنيين *</label>
+                  <input type="text" id="teamMembers" required />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">تحديث بيانات الفريق</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>أعمال الفريق المحدد بشكل منفصل</span>
+              <select id="teamDetailFilter" style="max-width:220px;" onchange="renderTeamJobs()">
+                <option value="الفريق 1">الفريق 1</option>
+                <option value="الفريق 2">الفريق 2</option>
+                <option value="الفريق 3">الفريق 3</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>رقم الطلب</th>
+                    <th>العميل</th>
+                    <th>الخدمة</th>
+                    <th>تاريخ التنفيذ</th>
+                    <th>القيمة</th>
+                    <th>حالة التنفيذ</th>
+                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                  </tr>
+                </thead>
+                <tbody id="teamJobsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. REPORTS -->
+        <section id="tab-reports" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>التقارير اليومية والشهرية والأسبوعية</h2>
+              <p>استخراج تقرير شامل بالأداء المالي والتشغيلي والفرق وأسباب التأجيل وعدم التحويل</p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-item">
+              <label>نوع التقرير</label>
+              <select id="reportPeriod" onchange="onReportPeriodChange()">
+                <option value="daily">تقرير يومي</option>
+                <option value="weekly">تقرير أسبوعي</option>
+                <option value="monthly" selected>تقرير شهري</option>
+                <option value="custom">فترة مخصصة</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>من تاريخ</label>
+              <input type="date" id="repFrom" onchange="generateReport()" />
+            </div>
+            <div class="filter-item">
+              <label>إلى تاريخ</label>
+              <input type="date" id="repTo" onchange="generateReport()" />
+            </div>
+            <div class="filter-item" style="flex:0;">
+              <button class="btn btn-primary" onclick="generateReport()">تحديث التقرير</button>
+            </div>
+            <div class="filter-item" style="flex:0;">
+              <button class="btn btn-success" onclick="exportReportExcel()">تصدير Excel</button>
+            </div>
+            <div class="filter-item" style="flex:0;">
+              <button class="btn btn-outline" onclick="printGeneralSection()">طباعة / PDF</button>
+            </div>
+          </div>
+
+          <div id="reportOutput"></div>
+        </section>
+
+        <!-- 10. SEARCH & EXPORT -->
+        <section id="tab-search" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>البحث والتصفية وتصدير البيانات</h2>
+              <p>ابحث في جميع الطلبات وقم بتصدير النتائج إلى Excel أو PDF</p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-item">
+              <label>رقم الطلب</label>
+              <input type="text" id="srchOrderId" oninput="runSearch()" />
+            </div>
+            <div class="filter-item">
+              <label>اسم العميل</label>
+              <input type="text" id="srchClient" oninput="runSearch()" />
+            </div>
+            <div class="filter-item">
+              <label>رقم الجوال</label>
+              <input type="text" id="srchPhone" oninput="runSearch()" />
+            </div>
+            <div class="filter-item">
+              <label>تاريخ الطلب</label>
+              <input type="date" id="srchDate" onchange="runSearch()" />
+            </div>
+            <div class="filter-item">
+              <label>نوع الخدمة</label>
+              <select id="srchService" class="sp2-service-select" onchange="runSearch()">
+                <option value="">الكل</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>اسم الفريق</label>
+              <select id="srchTeam" class="team-select" onchange="runSearch()">
+                <option value="">الكل</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>حالة التنفيذ / الطلب</label>
+              <select id="srchExecStatus" onchange="runSearch()">
+                <option value="">الكل</option>
+                <option value="بانتظار الجدولة">بانتظار الجدولة</option>
+                <option value="مجدول">مجدول</option>
+                <option value="جاري التنفيذ">جاري التنفيذ</option>
+                <option value="مكتمل">مكتمل</option>
+                <option value="مؤجل">مؤجل</option>
+                <option value="ملغي">ملغي</option>
+                <option value="يحتاج إلى زيارة إضافية">يحتاج إلى زيارة إضافية</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>حالة الدفع</label>
+              <select id="srchPayStatus" onchange="runSearch()">
+                <option value="">الكل</option>
+                <option value="مدفوع بالكامل">مدفوع بالكامل</option>
+                <option value="مدفوع جزئياً">مدفوع جزئياً</option>
+                <option value="غير مدفوع">غير مدفوع</option>
+                <option value="بانتظار التحويل">بانتظار التحويل</option>
+                <option value="تم التحصيل">تم التحصيل</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>نتائج البحث (<span id="searchResultCount">0</span>)</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-success" onclick="exportSearchExcel()">تصدير Excel</button>
+                <button class="btn btn-sm btn-outline" onclick="printGeneralSection()">تصدير / طباعة PDF</button>
               </div>
             </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">إضافة الحساب</button>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>رقم الطلب</th>
+                    <th>تاريخ الطلب</th>
+                    <th>العميل</th>
+                    <th>الجوال</th>
+                    <th>الخدمة</th>
+                    <th>الفريق</th>
+                    <th>حالة التنفيذ</th>
+                    <th>إجمالي الخدمة</th>
+                    <th>المدفوع</th>
+                    <th>المتبقي</th>
+                    <th>حالة الدفع</th>
+                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                  </tr>
+                </thead>
+                <tbody id="searchTableBody"></tbody>
+              </table>
             </div>
-          </form>
-
-          <div class="table-wrap" style="margin-top:16px;">
-            <table>
-              <thead>
-                <tr>
-                  <th>اسم الموظف</th>
-                  <th>الصلاحية</th>
-                  <th>المعرف</th>
-                  <th>إجراء</th>
-                </tr>
-              </thead>
-              <tbody id="usersTableBody"></tbody>
-            </table>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 12. AUDIT LOG -->
-      <section id="tab-audit" class="page-section">
-        <div class="section-header">
-          <div>
-            <h2>سجل التعديلات</h2>
-            <p>الاحتفاظ بكافة التعديلات والعمليات داخل النظام</p>
+        <!-- 11. PERMISSIONS -->
+        <section id="tab-permissions" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>الصلاحيات وحسابات الموظفين</h2>
+              <p>إدارة صلاحيات مسؤول القسم، خدمة العملاء، قادة الفرق، والإدارة، وإضافة حسابات الموظفين</p>
+            </div>
           </div>
-        </div>
 
-        <div class="card">
-          <div class="card-title"><span>سجل التعديلات والعمليات</span></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>الوقت والتاريخ</th>
-                  <th>المستخدم / الصلاحية</th>
-                  <th>القسم</th>
-                  <th>تفاصيل التعديل أو العملية</th>
-                </tr>
-              </thead>
-              <tbody id="auditTableBody"></tbody>
-            </table>
+          <div class="card">
+            <div class="card-title"><span>مصفوفة الصلاحيات المعتمدة</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الدور الوظيفي</th>
+                    <th>الصلاحيات الممنوحة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge b-blue">مسؤول القسم</span></td>
+                    <td>صلاحية كاملة وإدارة ومتابعة جميع الطلبات، الفرق، المدفوعات، التقارير، وسجل التعديلات.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge b-green">خدمة العملاء</span></td>
+                    <td>إضافة الطلبات والاستفسارات والتنسيق وتحديث بيانات التواصل والمتابعة.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge b-amber">قائد فريق</span></td>
+                    <td>الاطلاع على الطلبات المسندة إليه وتحديث حالة التنفيذ وإضافة المعاينات.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge b-gray">الإدارة</span></td>
+                    <td>الاطلاع على التقارير والإحصائيات ولوحة التحكم والبيانات العامة.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </section>
 
-    </main>
+          <div class="card">
+            <div class="card-title"><span>إضافة حساب موظف جديد</span></div>
+            <form id="userForm" onsubmit="addUserAccount(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>اسم الموظف *</label>
+                  <input type="text" id="usrName" required />
+                </div>
+                <div class="form-group">
+                  <label>الدور / الصلاحية *</label>
+                  <select id="usrRole" required>
+                    <option value="dept_head">مسؤول القسم</option>
+                    <option value="cs">خدمة العملاء</option>
+                    <option value="team_lead">قائد فريق</option>
+                    <option value="management">الإدارة</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>اسم المستخدم / المعرف *</label>
+                  <input type="text" id="usrHandle" required />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">إضافة الحساب</button>
+              </div>
+            </form>
+
+            <div class="table-wrap" style="margin-top:16px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>اسم الموظف</th>
+                    <th>الصلاحية</th>
+                    <th>المعرف</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. AUDIT LOG -->
+        <section id="tab-audit" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>سجل التعديلات</h2>
+              <p>الاحتفاظ بكافة التعديلات والعمليات داخل النظام</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>سجل التعديلات والعمليات</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الوقت والتاريخ</th>
+                    <th>المستخدم / الصلاحية</th>
+                    <th>القسم</th>
+                    <th>تفاصيل التعديل أو العملية</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
   </div>
 
   <!-- Printable Sheet for Single Section -->
@@ -1942,6 +2258,50 @@
 
   <script>
     const STORAGE_KEY = 'SP2_TECHNICAL24_DB_V2';
+    const AUTH_SESSION_KEY = 'SP2_TECHNICAL24_AUTH_OK';
+
+    /* ================= LOGIN / AUTH LOGIC ================= */
+    function checkAuthState() {
+      const isAuthed = sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
+      const loginScreen = document.getElementById('loginScreen');
+      const appShell = document.getElementById('appShell');
+      const userField = document.getElementById('loginUsername');
+      const passField = document.getElementById('loginPassword');
+
+      if (isAuthed) {
+        loginScreen.classList.add('hidden');
+        appShell.classList.remove('locked');
+      } else {
+        if (userField) userField.value = '';
+        if (passField) passField.value = '';
+        loginScreen.classList.remove('hidden');
+        appShell.classList.add('locked');
+      }
+    }
+
+    function handleAppLogin(e) {
+      e.preventDefault();
+      const userVal = document.getElementById('loginUsername').value.trim();
+      const passVal = document.getElementById('loginPassword').value.trim();
+      const errBox = document.getElementById('loginError');
+
+      if (userVal === 'admin' && passVal === '0000') {
+        errBox.style.display = 'none';
+        sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+        document.getElementById('loginUsername').value = '';
+        document.getElementById('loginPassword').value = '';
+        checkAuthState();
+        showToast('مرحباً بك في قسم SP2 – Technical 24');
+      } else {
+        errBox.style.display = 'block';
+      }
+    }
+
+    function logoutApp() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById('loginError').style.display = 'none';
+      checkAuthState();
+    }
 
     const SP2_SERVICES = [
       'عزل الخزانات وبايبات',
@@ -1985,14 +2345,23 @@
 
     function updateBannerClock() {
       const clockEl = document.getElementById('bannerClock');
-      if (!clockEl) return;
+      const greetEl = document.getElementById('bannerGreeting');
       const now = new Date();
-      clockEl.textContent = now.toLocaleTimeString('en-US', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true
-      });
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleTimeString('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        });
+      }
+      if (greetEl) {
+        const hour = now.getHours();
+        const isMorning = hour >= 5 && hour < 12;
+        greetEl.textContent = isMorning
+          ? 'صباح الخير 🤚 — أهلاً بك في (TECHNICAL-24_SP2قسم )✨️'
+          : 'مساء الخير 🤚 — أهلاً بك في (TECHNICAL-24_SP2قسم )✨️';
+      }
     }
 
     function enforceDigitsOnly(input) {
@@ -2207,7 +2576,7 @@
       return `<span class="badge b-blue">${st}</span>`;
     }
 
-    // UNIVERSAL PRINT HELPER (DEDICATED PER SECTION)
+    // UNIVERSAL PRINT HELPER
     function triggerSheetPrint(htmlContent) {
       document.getElementById('printableClientSheet').innerHTML = htmlContent;
       document.body.classList.add('printing-client-sheet');
@@ -2308,7 +2677,7 @@
       `).join('');
     }
 
-    // ORDERS CRUD + MONTHLY CALENDAR + DEDICATED PRINT ONLY
+    // ORDERS CRUD + MONTHLY CALENDAR
     function getFilteredOrdersByMonth() {
       const selectedMonth = document.getElementById('ordersMonthPicker')?.value || '';
       if (!selectedMonth) return db.orders;
@@ -2425,19 +2794,22 @@
         showToast('تم تحديث بيانات الطلب');
       } else {
         db.orders.unshift(item);
-        db.payments.unshift({
-          id: 'PAY-' + Date.now(),
-          orderId: item.id,
-          client: item.clientName,
-          total: 0,
-          paid: 0,
-          remaining: 0,
-          method: 'لم يتم الدفع',
-          date: item.date,
-          status: 'غير مدفوع',
-          ref: invoiceRef,
-          attachments: []
-        });
+        const alreadyHasPay = db.payments.some(p => p.orderId === item.id);
+        if (!alreadyHasPay) {
+          db.payments.unshift({
+            id: 'PAY-' + Date.now(),
+            orderId: item.id,
+            client: item.clientName,
+            total: 0,
+            paid: 0,
+            remaining: 0,
+            method: 'لم يتم الدفع',
+            date: item.date,
+            status: 'غير مدفوع',
+            ref: invoiceRef,
+            attachments: []
+          });
+        }
         logAudit('الطلبات', `إضافة طلب جديد برقم ${id} للعميل ${item.clientName}`);
         showToast('تم حفظ الطلب الجديد بنجاح');
       }
@@ -2557,7 +2929,7 @@
       `).join('');
     }
 
-    // INQUIRY CRUD + DEDICATED PRINT ONLY
+    // INQUIRY CRUD
     function resetInquiryForm() {
       document.getElementById('inquiryForm').reset();
       document.getElementById('inqEditId').value = '';
@@ -2669,8 +3041,12 @@
     function convertInquiryToOrder(id) {
       const x = db.inquiries.find(i => i.id === id);
       if (!x) return;
-      const numPart = String(Math.floor(1000 + Math.random() * 9000));
-      const newOrderId = formatInqId(numPart);
+      let numPart = String(Math.floor(1000 + Math.random() * 9000));
+      let newOrderId = formatInqId(numPart);
+      while (db.orders.some(o => o.id === newOrderId)) {
+        numPart = String(Math.floor(1000 + Math.random() * 9000));
+        newOrderId = formatInqId(numPart);
+      }
       db.orders.unshift({
         id: newOrderId,
         date: todayStr(),
@@ -2783,7 +3159,7 @@
       `).join('');
     }
 
-    // INSPECTION CRUD + DEDICATED PRINT ONLY
+    // INSPECTION CRUD
     function resetInspectionForm() {
       document.getElementById('inspectionForm').reset();
       document.getElementById('inspEditId').value = '';
@@ -2980,7 +3356,7 @@
       `).join('');
     }
 
-    // EXECUTION CRUD + DEDICATED PRINT ONLY
+    // EXECUTION CRUD
     function resetExecutionForm() {
       document.getElementById('executionForm').reset();
       document.getElementById('execEditId').value = '';
@@ -3140,7 +3516,7 @@
       `).join('');
     }
 
-    // CUSTOMER SERVICE CRUD + DEDICATED PRINT ONLY
+    // CUSTOMER SERVICE CRUD
     function resetCsForm() {
       document.getElementById('csForm').reset();
       document.getElementById('csEditId').value = '';
@@ -3312,7 +3688,7 @@
       `).join('');
     }
 
-    // PAYMENTS CRUD + DEDICATED PRINT ONLY
+    // PAYMENTS CRUD
     function calcRemaining() {
       const total = Number(document.getElementById('payTotal').value || 0);
       const paid = Number(document.getElementById('payPaid').value || 0);
@@ -3706,28 +4082,44 @@
       `;
     }
 
+    /* ================= DEDUPLICATED & STYLED EXCEL EXPORT ================= */
+    function buildDeduplicatedSheetRows(ordersList) {
+      const seenIds = new Set();
+      const rows = [];
+
+      ordersList.forEach(o => {
+        const cleanId = String(o.id || '').trim().toUpperCase();
+        if (!cleanId || seenIds.has(cleanId)) return;
+        seenIds.add(cleanId);
+
+        const ex = db.executions.find(e => String(e.orderId || '').trim().toUpperCase() === cleanId) || {};
+        const py = db.payments.find(p => String(p.orderId || '').trim().toUpperCase() === cleanId) || {};
+        const total = Number(py.total || ex.value || 0);
+        const paid = Number(py.paid || 0);
+        const remaining = Math.max(0, total - paid);
+
+        rows.push({
+          'رقم INQ': cleanId,
+          'اسم العميل': o.clientName || '',
+          'رقم الجوال': o.phone || '',
+          'الحي': o.location || '',
+          'الخدمة': o.service || '',
+          'حالة التنفيذ': ex.status || 'جديد',
+          'إجمالي الخدمة': total,
+          'المدفوع': paid,
+          'المتبقي': remaining,
+          'حالة الدفع': py.status || 'غير مدفوع'
+        });
+      });
+
+      return rows;
+    }
+
     function exportReportExcel() {
       const fromStr = document.getElementById('repFrom').value;
       const toStr = document.getElementById('repTo').value;
-      const rows = db.orders.filter(o => inRange(o.date, fromStr, toStr)).map(o => {
-        const ex = db.executions.find(e => e.orderId === o.id) || {};
-        const py = db.payments.find(p => p.orderId === o.id) || {};
-        return {
-          'رقم الطلب': o.id,
-          'رقم الفاتورة': buildInvoiceNumberFromOrder(o.id),
-          'تاريخ الطلب': o.date,
-          'اسم العميل': o.clientName,
-          'الجوال': o.phone,
-          'الحي': o.location,
-          'الخدمة': o.service,
-          'الفريق': ex.team || '-',
-          'حالة التنفيذ': ex.status || 'جديد',
-          'إجمالي الخدمة': py.total || 0,
-          'المدفوع': py.paid || 0,
-          'المتبقي': Math.max(0, (py.total || 0) - (py.paid || 0)),
-          'حالة الدفع': py.status || 'غير مدفوع'
-        };
-      });
+      const filteredOrders = db.orders.filter(o => inRange(o.date, fromStr, toStr));
+      const rows = buildDeduplicatedSheetRows(filteredOrders);
       downloadXLSX(rows, `تقرير_SP2_${fromStr || 'all'}_${toStr || 'all'}.xlsx`);
     }
 
@@ -3742,17 +4134,26 @@
       const qExecStatus = document.getElementById('srchExecStatus').value;
       const qPayStatus = document.getElementById('srchPayStatus').value;
 
-      const combined = db.orders.map(o => {
-        const ex = db.executions.find(e => e.orderId === o.id) || {};
-        const py = db.payments.find(p => p.orderId === o.id) || {};
+      const seen = new Set();
+      const combined = [];
+
+      db.orders.forEach(o => {
+        const cleanId = String(o.id || '').trim().toUpperCase();
+        if (!cleanId || seen.has(cleanId)) return;
+        seen.add(cleanId);
+
+        const ex = db.executions.find(e => String(e.orderId || '').trim().toUpperCase() === cleanId) || {};
+        const py = db.payments.find(p => String(p.orderId || '').trim().toUpperCase() === cleanId) || {};
         const total = Number(py.total || ex.value || 0);
         const paid = Number(py.paid || 0);
         const remaining = Math.max(0, total - paid);
-        return {
-          orderId: o.id,
+
+        const r = {
+          orderId: cleanId,
           date: o.date,
           client: o.clientName,
           phone: o.phone,
+          location: o.location || '',
           service: o.service,
           team: ex.team || '-',
           execStatus: ex.status || 'جديد',
@@ -3761,16 +4162,17 @@
           remaining,
           payStatus: py.status || 'غير مدفوع'
         };
-      }).filter(r => {
-        if (qId && !r.orderId.toLowerCase().includes(qId)) return false;
-        if (qClient && !r.client.toLowerCase().includes(qClient)) return false;
-        if (qPhone && !r.phone.toLowerCase().includes(qPhone)) return false;
-        if (qDate && r.date !== qDate) return false;
-        if (qService && r.service !== qService) return false;
-        if (qTeam && r.team !== qTeam) return false;
-        if (qExecStatus && r.execStatus !== qExecStatus) return false;
-        if (qPayStatus && r.payStatus !== qPayStatus) return false;
-        return true;
+
+        if (qId && !r.orderId.toLowerCase().includes(qId)) return;
+        if (qClient && !r.client.toLowerCase().includes(qClient)) return;
+        if (qPhone && !r.phone.toLowerCase().includes(qPhone)) return;
+        if (qDate && r.date !== qDate) return;
+        if (qService && r.service !== qService) return;
+        if (qTeam && r.team !== qTeam) return;
+        if (qExecStatus && r.execStatus !== qExecStatus) return;
+        if (qPayStatus && r.payStatus !== qPayStatus) return;
+
+        combined.push(r);
       });
 
       lastSearchRows = combined;
@@ -3807,19 +4209,24 @@
     }
 
     function exportSearchExcel() {
-      const formatted = lastSearchRows.map(r => ({
-        'رقم الطلب': r.orderId,
-        'تاريخ الطلب': r.date,
-        'اسم العميل': r.client,
-        'رقم الجوال': r.phone,
-        'الخدمة': r.service,
-        'الفريق': r.team,
-        'حالة التنفيذ': r.execStatus,
-        'إجمالي الخدمة': r.total,
-        'المدفوع': r.paid,
-        'المتبقي': r.remaining,
-        'حالة الدفع': r.payStatus
-      }));
+      const seen = new Set();
+      const formatted = [];
+      lastSearchRows.forEach(r => {
+        if (seen.has(r.orderId)) return;
+        seen.add(r.orderId);
+        formatted.push({
+          'رقم INQ': r.orderId,
+          'اسم العميل': r.client,
+          'رقم الجوال': r.phone,
+          'الحي': r.location || '',
+          'الخدمة': r.service,
+          'حالة التنفيذ': r.execStatus,
+          'إجمالي الخدمة': r.total,
+          'المدفوع': r.paid,
+          'المتبقي': r.remaining,
+          'حالة الدفع': r.payStatus
+        });
+      });
       downloadXLSX(formatted, 'نتائج_البحث_SP2.xlsx');
     }
 
@@ -3827,17 +4234,7 @@
       if (type === 'orders') {
         const selectedMonth = document.getElementById('ordersMonthPicker')?.value || '';
         const list = getFilteredOrdersByMonth();
-        const rows = list.map(o => ({
-          'رقم الطلب': o.id,
-          'تاريخ الاستلام': o.date,
-          'اسم العميل': o.clientName,
-          'رقم الجوال': o.phone,
-          'الموقع / الحي': o.location,
-          'المصدر': o.source,
-          'نوع الخدمة': o.service,
-          'التفاصيل': o.details,
-          'المسؤول': o.assignee
-        }));
+        const rows = buildDeduplicatedSheetRows(list);
         const fileName = selectedMonth ? `طلبات_SP2_${selectedMonth}.xlsx` : 'طلبات_قسم_SP2.xlsx';
         downloadXLSX(rows, fileName);
       }
@@ -3845,12 +4242,100 @@
 
     function downloadXLSX(rows, filename) {
       if (!rows || !rows.length) return showToast('لا توجد بيانات لتصديرها');
-      const ws = XLSX.utils.json_to_sheet(rows);
+
+      const headers = [
+        'رقم INQ',
+        'اسم العميل',
+        'رقم الجوال',
+        'الحي',
+        'الخدمة',
+        'حالة التنفيذ',
+        'إجمالي الخدمة',
+        'المدفوع',
+        'المتبقي',
+        'حالة الدفع'
+      ];
+
+      const bannerRow = ['TECHNICAL-24 | قسم SP2 – كشف الطلبات والمدفوعات', '', '', '', '', '', '', '', '', ''];
+      const dataMatrix = [
+        bannerRow,
+        headers,
+        ...rows.map(r => headers.map(h => (r[h] !== undefined && r[h] !== null ? r[h] : '')))
+      ];
+
+      const ws = XLSX.utils.aoa_to_sheet(dataMatrix);
+
+      // Merge top blue banner across all 10 columns
+      ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: headers.length - 1 } }];
+
+      // Column widths
+      ws['!cols'] = [
+        { wch: 15 },
+        { wch: 24 },
+        { wch: 16 },
+        { wch: 18 },
+        { wch: 28 },
+        { wch: 18 },
+        { wch: 16 },
+        { wch: 15 },
+        { wch: 15 },
+        { wch: 18 }
+      ];
+
+      // Row heights
+      ws['!rows'] = [{ hpt: 32 }, { hpt: 25 }];
+
+      const borderStyle = {
+        top: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+      };
+
+      // Style Row 0 (Main Blue Banner)
+      for (let c = 0; c < headers.length; c++) {
+        const cellAddr = XLSX.utils.encode_cell({ r: 0, c });
+        if (!ws[cellAddr]) ws[cellAddr] = { t: 's', v: '' };
+        ws[cellAddr].s = {
+          fill: { fgColor: { rgb: '0F4C81' } },
+          font: { name: 'Arial', sz: 14, bold: true, color: { rgb: 'FFFFFF' } },
+          alignment: { horizontal: 'center', vertical: 'center' }
+        };
+      }
+
+      // Style Row 1 (Column Headers - Blue Accent)
+      for (let c = 0; c < headers.length; c++) {
+        const cellAddr = XLSX.utils.encode_cell({ r: 1, c });
+        if (!ws[cellAddr]) continue;
+        ws[cellAddr].s = {
+          fill: { fgColor: { rgb: '0284C7' } },
+          font: { name: 'Arial', sz: 11, bold: true, color: { rgb: 'FFFFFF' } },
+          alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+          border: borderStyle
+        };
+      }
+
+      // Style Data Rows
+      for (let r = 2; r < dataMatrix.length; r++) {
+        const isEven = r % 2 === 0;
+        for (let c = 0; c < headers.length; c++) {
+          const cellAddr = XLSX.utils.encode_cell({ r, c });
+          if (!ws[cellAddr]) ws[cellAddr] = { t: 's', v: '' };
+          ws[cellAddr].s = {
+            fill: { fgColor: { rgb: isEven ? 'F8FAFC' : 'FFFFFF' } },
+            font: { name: 'Arial', sz: 11, bold: c === 0, color: { rgb: '0F172A' } },
+            alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+            border: borderStyle
+          };
+        }
+      }
+
       const wb = XLSX.utils.book_new();
+      wb.Workbook = { Views: [{ RTL: true }] };
       XLSX.utils.book_append_sheet(wb, ws, 'SP2');
       XLSX.writeFile(wb, filename);
-      logAudit('التصدير', `تصدير ملف Excel باسم ${filename}`);
-      showToast('تم تصدير ملف Excel بنجاح');
+      logAudit('التصدير', `تصدير ملف Excel منسق بدون تكرار باسم ${filename}`);
+      showToast('تم تصدير شيت Excel المنسق بنجاح بدون تكرار');
     }
 
     // USERS & PERMISSIONS
@@ -3931,6 +4416,7 @@
 
     // INIT
     (function init() {
+      checkAuthState();
       updateBannerClock();
       setInterval(updateBannerClock, 1000);
       populateSelects();
