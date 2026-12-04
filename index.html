@@ -180,9 +180,16 @@
       text-align: center;
     }
 
+    .login-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .login-submit-btn {
-      width: 100%;
-      padding: 12px;
+      padding: 12px 18px;
       border: none;
       border-radius: 12px;
       background: linear-gradient(135deg, #0f4c81, #0284c7);
@@ -198,6 +205,12 @@
     .login-submit-btn:hover {
       transform: translateY(-1px);
       box-shadow: 0 10px 24px rgba(15, 76, 129, 0.36);
+    }
+
+    .login-dev-credit {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
     .app-shell.locked {
@@ -1202,7 +1215,10 @@
           <input type="password" id="loginPassword" name="sp2_pass_field" value="" autocomplete="new-password" required />
         </div>
         <div class="login-error" id="loginError">اسم المستخدم أو الرقم السري غير صحيح</div>
-        <button type="submit" class="login-submit-btn">دخول إلى النظام</button>
+        <div class="login-action-row">
+          <button type="submit" class="login-submit-btn">دخول إلى النظام</button>
+          <span class="login-dev-credit">مطور بواسطه ESLAM AHMED​© 2026</span>
+        </div>
       </form>
     </div>
   </div>
