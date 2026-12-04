@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إدارة ومتابعة قسم SP2 – Technical 24</title>
+  <title>SP2 – Technical 24</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -83,11 +83,6 @@
       font-weight: 800;
     }
 
-    .brand-title p {
-      font-size: 0.8rem;
-      opacity: 0.88;
-    }
-
     .menu-toggle {
       display: none;
       background: rgba(255, 255, 255, 0.16);
@@ -100,21 +95,20 @@
       cursor: pointer;
     }
 
-    /* Large Cover Banner with Company Logo Watermark */
+    /* Clean Cover Banner with Company Logo Background */
     .cover-banner {
       position: relative;
       overflow: hidden;
       background: linear-gradient(125deg, #072642 0%, #0f4c81 55%, #0284c7 100%);
       color: #fff;
       border-radius: 18px;
+      min-height: 155px;
       padding: 26px 28px;
       margin-bottom: 20px;
       box-shadow: 0 10px 28px rgba(9, 50, 86, 0.22);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      justify-content: center;
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
@@ -126,7 +120,7 @@
       justify-content: center;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.14;
+      opacity: 0.28;
     }
 
     .cover-logo-bg svg {
@@ -136,67 +130,11 @@
       filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
     }
 
-    .cover-main,
-    .cover-clock-box {
-      position: relative;
-      z-index: 1;
-    }
-
-    .cover-main h2 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .cover-main p {
-      font-size: 0.96rem;
-      opacity: 0.92;
-      margin-bottom: 10px;
-    }
-
-    .cover-supervisor {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 800;
-    }
-
-    .cover-clock-box {
-      background: rgba(9, 32, 56, 0.62);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 16px;
-      padding: 16px 24px;
-      text-align: center;
-      min-width: 245px;
-    }
-
-    .cover-clock-time {
-      font-size: 1.95rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      line-height: 1.2;
-      direction: ltr;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    .cover-clock-date {
-      font-size: 0.86rem;
-      opacity: 0.92;
-      margin-top: 6px;
-      direction: ltr;
-    }
-
     /* Layout */
     .layout {
       display: grid;
       grid-template-columns: 270px 1fr;
-      min-height: calc(100vh - 68px);
+      min-height: calc(100vh - 64px);
     }
 
     .sidebar {
@@ -207,8 +145,8 @@
       flex-direction: column;
       gap: 6px;
       position: sticky;
-      top: 68px;
-      height: calc(100vh - 68px);
+      top: 64px;
+      height: calc(100vh - 64px);
       overflow-y: auto;
     }
 
@@ -517,6 +455,12 @@
       border-radius: 8px;
     }
 
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
     .form-actions {
       margin-top: 16px;
       display: flex;
@@ -679,28 +623,38 @@
       margin-bottom: 18px;
     }
 
+    .print-section-title {
+      background: #e6f0fa;
+      color: #093256;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 7px 12px;
+      border-right: 4px solid #0f4c81;
+      margin: 14px 0 8px;
+    }
+
     .print-grid {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .print-grid th, .print-grid td {
       border: 1px solid #cbd5e1;
-      padding: 9px 12px;
+      padding: 8px 11px;
       text-align: right;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .print-grid th {
       background: #f1f5f9;
-      width: 24%;
+      width: 23%;
       color: #093256;
     }
 
     .print-footer-sign {
-      margin-top: 26px;
-      padding-top: 14px;
+      margin-top: 24px;
+      padding-top: 12px;
       border-top: 2px dashed #94a3b8;
       text-align: center;
       font-size: 1rem;
@@ -721,9 +675,9 @@
       .sidebar {
         position: fixed;
         right: -290px;
-        top: 68px;
+        top: 64px;
         width: 275px;
-        height: calc(100vh - 68px);
+        height: calc(100vh - 64px);
         z-index: 50;
         transition: right 0.25s ease;
         box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
@@ -738,11 +692,8 @@
       }
 
       .cover-banner {
+        min-height: 120px;
         padding: 18px;
-      }
-
-      .cover-main h2 {
-        font-size: 1.25rem;
       }
     }
 
@@ -783,8 +734,7 @@
       <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">☰ القائمة</button>
       <div class="brand-badge">SP2</div>
       <div class="brand-title">
-        <h1>إدارة ومتابعة قسم SP2 – Technical 24</h1>
-        <p id="activeRoleBanner">مسئول القسم : موسي | نظام الإدارة والمتابعة</p>
+        <h1>قسم SP2 – Technical 24</h1>
       </div>
     </div>
   </header>
@@ -842,8 +792,8 @@
     <!-- Main Content -->
     <main class="main">
 
-      <!-- Large Cover Banner with Company Logo Watermark & English 12h Clock -->
-      <div class="cover-banner">
+      <!-- Clean Cover Banner with Company Logo -->
+      <div class="cover-banner" id="coverBanner">
         <div class="cover-logo-bg" aria-hidden="true">
           <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
             <!-- Speed lines -->
@@ -865,19 +815,6 @@
             <text x="255" y="152" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="24" letter-spacing="1.5">TECHNICAL-24</text>
             <text x="260" y="248" text-anchor="middle" fill="#38bdf8" font-family="Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="2">TECHNICAL-24</text>
           </svg>
-        </div>
-
-        <div class="cover-main">
-          <h2>نظام إدارة ومتابعة قسم SP2 – Technical 24</h2>
-          <p>متابعة الطلبات، الاستفسارات، المعاينات، التنفيذ، خدمة العملاء، التحصيل، والفرق الثلاثة</p>
-          <div class="cover-supervisor">
-            <span>مسئول القسم : موسي</span>
-          </div>
-        </div>
-
-        <div class="cover-clock-box">
-          <div class="cover-clock-time" id="liveClockTime">--:--:-- AM</div>
-          <div class="cover-clock-date" id="liveClockDate"></div>
         </div>
       </div>
 
@@ -1089,7 +1026,7 @@
                   <th>السعر المبدئي</th>
                   <th>الحالة</th>
                   <th>نتيجة التواصل</th>
-                  <th>إجراءات</th>
+                  <th>إجراءات (حذف / تعديل / طباعة)</th>
                 </tr>
               </thead>
               <tbody id="inquiryTableBody"></tbody>
@@ -1208,7 +1145,7 @@
                   <th>السعر المقدم</th>
                   <th>الحالة</th>
                   <th>المرفقات</th>
-                  <th>إجراءات (تعديل / حذف / طباعة)</th>
+                  <th>إجراءات (حذف / تعديل / طباعة)</th>
                 </tr>
               </thead>
               <tbody id="inspectionTableBody"></tbody>
@@ -1308,7 +1245,7 @@
                   <th>الفريق والفنيون</th>
                   <th>تفاصيل العمل</th>
                   <th>الحالة</th>
-                  <th>إجراءات</th>
+                  <th>إجراءات (حذف / تعديل / طباعة)</th>
                 </tr>
               </thead>
               <tbody id="executionTableBody"></tbody>
@@ -1415,7 +1352,7 @@
                   <th>ملاحظات خدمة العملاء</th>
                   <th>ملاحظات مسؤول القسم</th>
                   <th>حالة التنسيق</th>
-                  <th>إجراءات</th>
+                  <th>إجراءات (حذف / تعديل / طباعة)</th>
                 </tr>
               </thead>
               <tbody id="csTableBody"></tbody>
@@ -1518,7 +1455,7 @@
                   <th>حالة الدفع</th>
                   <th>رقم الفاتورة / المرجع</th>
                   <th>المرفقات</th>
-                  <th>إجراءات</th>
+                  <th>إجراءات (حذف / تعديل / طباعة)</th>
                 </tr>
               </thead>
               <tbody id="paymentsTableBody"></tbody>
@@ -1584,6 +1521,7 @@
                   <th>تاريخ التنفيذ</th>
                   <th>القيمة</th>
                   <th>حالة التنفيذ</th>
+                  <th>إجراءات (حذف / تعديل / طباعة)</th>
                 </tr>
               </thead>
               <tbody id="teamJobsBody"></tbody>
@@ -1720,6 +1658,7 @@
                   <th>المدفوع</th>
                   <th>المتبقي</th>
                   <th>حالة الدفع</th>
+                  <th>إجراءات (حذف / تعديل / طباعة)</th>
                 </tr>
               </thead>
               <tbody id="searchTableBody"></tbody>
@@ -1842,7 +1781,7 @@
     </main>
   </div>
 
-  <!-- Printable Sheet for Single Client Order / Inspection -->
+  <!-- Printable Sheet for Single Section or Full Client Report -->
   <div id="printableClientSheet"></div>
 
   <!-- Datalist for Order IDs -->
@@ -1965,7 +1904,7 @@
     function logAudit(section, action) {
       db.auditLog.unshift({
         time: new Date().toLocaleString('en-US'),
-        user: 'مسئول القسم : موسي',
+        user: 'إدارة قسم SP2',
         section,
         action
       });
@@ -2083,6 +2022,175 @@
       return `<span class="badge b-blue">${st}</span>`;
     }
 
+    // UNIVERSAL PRINT HELPER
+    function triggerSheetPrint(htmlContent) {
+      document.getElementById('printableClientSheet').innerHTML = htmlContent;
+      document.body.classList.add('printing-client-sheet');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing-client-sheet');
+      }, 400);
+    }
+
+    function printGeneralSection() {
+      document.body.classList.remove('printing-client-sheet');
+      window.print();
+    }
+
+    // FULL CLIENT COMPREHENSIVE PRINT (ALL SECTIONS & ALL STATUSES)
+    function printFullClientReport(orderId) {
+      const o = db.orders.find(x => x.id === orderId);
+      const insp = db.inspections.find(i => i.orderId === orderId);
+      const exec = db.executions.find(e => e.orderId === orderId);
+      const cs = db.csRecords.find(c => c.orderId === orderId);
+      const pay = db.payments.find(p => p.orderId === orderId);
+
+      const clientName = o?.clientName || exec?.client || insp?.client || pay?.client || cs?.clientContact || '-';
+      const phone = o?.phone || '-';
+      const location = o?.location || insp?.location || cs?.area || '-';
+      const service = o?.service || exec?.service || insp?.service || cs?.service || '-';
+      const totalVal = Number(pay?.total || exec?.value || insp?.quote || 0);
+      const paidVal = Number(pay?.paid || 0);
+      const remVal = Math.max(0, totalVal - paidVal);
+      const execStatusLabel = exec?.status || (insp ? `مرحلة المعاينة (${insp.status})` : 'قيد المتابعة / لم يبدأ التنفيذ');
+      const payStatusLabel = pay?.status || (paidVal >= totalVal && totalVal > 0 ? 'مدفوع بالكامل' : (paidVal > 0 ? 'مدفوع جزئياً' : 'غير مدفوع'));
+
+      triggerSheetPrint(`
+        <div class="print-sheet">
+          <div class="print-header">
+            <div>
+              <h2>التقرير الشامل للعميل – قسم SP2</h2>
+              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
+            </div>
+            <div style="text-align:left;">
+              <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${orderId}</div>
+              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">رقم الفاتورة: ${pay?.ref || buildInvoiceNumberFromOrder(orderId)}</div>
+            </div>
+          </div>
+
+          <div class="print-section-title">1. البيانات الأساسية للعميل والطلب</div>
+          <table class="print-grid">
+            <tr>
+              <th>رقم الطلب</th>
+              <td><strong>${orderId}</strong></td>
+              <th>تاريخ استلام الطلب</th>
+              <td>${o?.date || '-'}</td>
+            </tr>
+            <tr>
+              <th>اسم العميل</th>
+              <td><strong>${clientName}</strong></td>
+              <th>رقم الجوال</th>
+              <td>${phone}</td>
+            </tr>
+            <tr>
+              <th>الموقع / الحي</th>
+              <td>${location}</td>
+              <th>مصدر الطلب</th>
+              <td>${o?.source || '-'}</td>
+            </tr>
+            <tr>
+              <th>نوع الخدمة المطلوبة</th>
+              <td>${service}</td>
+              <th>الموظف المسؤول</th>
+              <td>${o?.assignee || '-'}</td>
+            </tr>
+            <tr>
+              <th>تفاصيل طلب العميل</th>
+              <td colspan="3">${o?.details || '-'}</td>
+            </tr>
+          </table>
+
+          <div class="print-section-title">2. حالة المعاينة الفنية</div>
+          <table class="print-grid">
+            <tr>
+              <th>حالة المعاينة</th>
+              <td><strong>${insp?.status || 'لا توجد معاينة مسجلة'}</strong></td>
+              <th>تاريخ المعاينة</th>
+              <td>${insp?.date || '-'}</td>
+            </tr>
+            <tr>
+              <th>مسؤول المعاينة</th>
+              <td>${insp?.inspector || '-'}</td>
+              <th>الفريق المكلف</th>
+              <td>${insp?.team || '-'}</td>
+            </tr>
+            <tr>
+              <th>السعر المقدم</th>
+              <td><strong>${formatMoney(insp?.quote || 0)}</strong></td>
+              <th>ملاحظات المعاينة</th>
+              <td>${insp?.notes || '-'}</td>
+            </tr>
+            <tr>
+              <th>المشكلة والخدمة المقترحة</th>
+              <td colspan="3"><strong>المشكلة:</strong> ${insp?.problem || '-'} | <strong>المقترح:</strong> ${insp?.proposed || '-'}</td>
+            </tr>
+          </table>
+
+          <div class="print-section-title">3. حالة التنفيذ والخدمة</div>
+          <table class="print-grid">
+            <tr>
+              <th>حالة التنفيذ</th>
+              <td><strong>${execStatusLabel}</strong></td>
+              <th>تاريخ ووقت التنفيذ</th>
+              <td>${exec?.date || '-'} ${exec?.time || ''}</td>
+            </tr>
+            <tr>
+              <th>الفريق المنفذ</th>
+              <td>${exec?.team || '-'}</td>
+              <th>أسماء الفنيين</th>
+              <td>${exec?.techs || '-'}</td>
+            </tr>
+            <tr>
+              <th>تفاصيل الأعمال المنفذة</th>
+              <td colspan="3">${exec?.details || '-'}${exec?.reason ? ` (ملاحظة/سبب: ${exec.reason})` : ''}</td>
+            </tr>
+          </table>
+
+          <div class="print-section-title">4. حالة تنسيق خدمة العملاء</div>
+          <table class="print-grid">
+            <tr>
+              <th>تأكيد العميل</th>
+              <td>${cs?.confirmed || '-'}</td>
+              <th>حالة التنسيق</th>
+              <td>${cs?.status || '-'}</td>
+            </tr>
+            <tr>
+              <th>الموعد المطلوب</th>
+              <td>${(cs?.requestedTime || '-').replace('T', ' ')}</td>
+              <th>ملاحظات</th>
+              <td>${cs?.notes || cs?.deptNotes || '-'}</td>
+            </tr>
+          </table>
+
+          <div class="print-section-title">5. الحالة المالية والمدفوعات والتحصيل</div>
+          <table class="print-grid">
+            <tr>
+              <th>حالة الدفع</th>
+              <td><strong>${payStatusLabel}</strong></td>
+              <th>طريقة الدفع</th>
+              <td>${pay?.method || '-'}</td>
+            </tr>
+            <tr>
+              <th>إجمالي قيمة الخدمة</th>
+              <td><strong>${formatMoney(totalVal)}</strong></td>
+              <th>المبلغ المدفوع</th>
+              <td><strong style="color:#15803d;">${formatMoney(paidVal)}</strong></td>
+            </tr>
+            <tr>
+              <th>المبلغ المتبقي</th>
+              <td><strong style="color:#b91c1c;">${formatMoney(remVal)}</strong></td>
+              <th>تاريخ الدفع / الفاتورة</th>
+              <td>${pay?.date || '-'} (${pay?.ref || buildInvoiceNumberFromOrder(orderId)})</td>
+            </tr>
+          </table>
+
+          <div class="print-footer-sign">
+            تم بواسطه  ESLAM MARZOUK
+          </div>
+        </div>
+      `);
+    }
+
     // DASHBOARD
     function applyDashPreset() {
       const preset = document.getElementById('dashPreset').value;
@@ -2169,7 +2277,7 @@
       `).join('');
     }
 
-    // ORDERS CRUD
+    // ORDERS CRUD + SEPARATE & FULL PRINT
     function resetOrderForm() {
       document.getElementById('orderForm').reset();
       document.getElementById('orderEditOriginalId').value = '';
@@ -2265,10 +2373,11 @@
       document.getElementById('orderEditBadge').style.display = 'inline-block';
       document.getElementById('orderSubmitBtn').textContent = 'تحديث الطلب';
       switchTab('orders');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function deleteOrder(id) {
-      if (!confirm(`هل أنت متأكد من حذف الطلب رقم ${id}؟ لن يتم حذف السجلات المالية المرتبطة تلقائياً حمايةً للبيانات.`)) return;
+      if (!confirm(`هل أنت متأكد من حذف الطلب رقم ${id}؟`)) return;
       db.orders = db.orders.filter(x => x.id !== id);
       logAudit('الطلبات', `حذف الطلب رقم ${id}`);
       saveDB();
@@ -2276,30 +2385,20 @@
       showToast('تم حذف الطلب');
     }
 
-    function printClientOrder(id) {
+    function printOrderOnly(id) {
       const o = db.orders.find(x => x.id === id);
       if (!o) return;
-      const insp = db.inspections.find(i => i.orderId === id) || {};
-      const exec = db.executions.find(e => e.orderId === id) || {};
-      const cs = db.csRecords.find(c => c.orderId === id) || {};
-      const pay = db.payments.find(p => p.orderId === id) || {};
-      const totalVal = Number(pay.total || exec.value || insp.quote || 0);
-      const paidVal = Number(pay.paid || 0);
-      const remVal = Math.max(0, totalVal - paidVal);
-
-      document.getElementById('printableClientSheet').innerHTML = `
+      triggerSheetPrint(`
         <div class="print-sheet">
           <div class="print-header">
             <div>
-              <h2>بطاقة بيانات العميل والطلب – قسم SP2</h2>
-              <p style="color:#475569;font-size:0.9rem;">Technical 24 | مسئول القسم : موسي</p>
+              <h2>بطاقة بيانات الطلب والعميل – قسم SP2</h2>
+              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
             </div>
             <div style="text-align:left;">
               <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${o.id}</div>
-              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">رقم الفاتورة: ${pay.ref || buildInvoiceNumberFromOrder(o.id)}</div>
             </div>
           </div>
-
           <table class="print-grid">
             <tr>
               <th>رقم الطلب</th>
@@ -2329,62 +2428,10 @@
               <th>تفاصيل طلب العميل</th>
               <td colspan="3">${o.details || '-'}</td>
             </tr>
-            <tr>
-              <th>بيانات المعاينة</th>
-              <td colspan="3">
-                <strong>المعاين:</strong> ${insp.inspector || '-'} |
-                <strong>الفريق:</strong> ${insp.team || '-'} |
-                <strong>الحالة:</strong> ${insp.status || '-'} |
-                <strong>السعر المقدم:</strong> ${formatMoney(insp.quote || 0)}<br/>
-                <strong>المشكلة:</strong> ${insp.problem || '-'} |
-                <strong>الخدمة المقترحة:</strong> ${insp.proposed || '-'}
-              </td>
-            </tr>
-            <tr>
-              <th>بيانات التنفيذ</th>
-              <td colspan="3">
-                <strong>الحالة:</strong> ${exec.status || '-'} |
-                <strong>تاريخ/وقت التنفيذ:</strong> ${exec.date || '-'} ${exec.time || ''} |
-                <strong>الفريق والفنيون:</strong> ${exec.team || '-'} (${exec.techs || '-'})<br/>
-                <strong>تفاصيل التنفيذ:</strong> ${exec.details || '-'}
-              </td>
-            </tr>
-            <tr>
-              <th>تنسيق خدمة العملاء</th>
-              <td colspan="3">
-                <strong>تأكيد العميل:</strong> ${cs.confirmed || '-'} |
-                <strong>حالة التنسيق:</strong> ${cs.status || '-'} |
-                <strong>ملاحظات:</strong> ${cs.notes || '-'}
-              </td>
-            </tr>
-            <tr>
-              <th>المدفوعات والتحصيل</th>
-              <td colspan="3">
-                <strong>رقم الفاتورة:</strong> ${pay.ref || buildInvoiceNumberFromOrder(o.id)} |
-                <strong>إجمالي الخدمة:</strong> ${formatMoney(totalVal)} |
-                <strong>المدفوع:</strong> ${formatMoney(paidVal)} |
-                <strong>المتبقي:</strong> ${formatMoney(remVal)} |
-                <strong>طريقة/حالة الدفع:</strong> ${pay.method || '-'} / ${pay.status || '-'}
-              </td>
-            </tr>
           </table>
-
-          <div class="print-footer-sign">
-            تم بواسطه  ESLAM MARZOUK
-          </div>
+          <div class="print-footer-sign">تم بواسطه  ESLAM MARZOUK</div>
         </div>
-      `;
-
-      document.body.classList.add('printing-client-sheet');
-      window.print();
-      setTimeout(() => {
-        document.body.classList.remove('printing-client-sheet');
-      }, 400);
-    }
-
-    function printGeneralSection() {
-      document.body.classList.remove('printing-client-sheet');
-      window.print();
+      `);
     }
 
     function renderOrders() {
@@ -2404,16 +2451,19 @@
           <td>${o.service}</td>
           <td>${o.details}</td>
           <td>${o.assignee}</td>
-          <td style="white-space:nowrap;">
-            <button class="btn btn-sm btn-danger" onclick="deleteOrder('${o.id}')">حذف</button>
-            <button class="btn btn-sm btn-outline" onclick="editOrder('${o.id}')">تعديل</button>
-            <button class="btn btn-sm btn-primary" onclick="printClientOrder('${o.id}')">طباعة</button>
+          <td>
+            <div class="action-group">
+              <button class="btn btn-sm btn-danger" onclick="deleteOrder('${o.id}')">حذف</button>
+              <button class="btn btn-sm btn-outline" onclick="editOrder('${o.id}')">تعديل</button>
+              <button class="btn btn-sm btn-primary" onclick="printOrderOnly('${o.id}')">طباعة القسم</button>
+              <button class="btn btn-sm btn-success" onclick="printFullClientReport('${o.id}')">طباعة كاملة</button>
+            </div>
           </td>
         </tr>
       `).join('');
     }
 
-    // INQUIRY CRUD
+    // INQUIRY CRUD + DELETE + SEPARATE PRINT
     function resetInquiryForm() {
       document.getElementById('inquiryForm').reset();
       document.getElementById('inqEditId').value = '';
@@ -2464,6 +2514,63 @@
       document.getElementById('inqDetails').value = x.details;
       document.getElementById('inqResult').value = x.result;
       document.getElementById('inqFormTitle').textContent = 'تعديل الاستفسار';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteInquiry(id) {
+      const x = db.inquiries.find(i => i.id === id);
+      if (!x) return;
+      if (!confirm(`هل أنت متأكد من حذف استفسار العميل "${x.client}"؟`)) return;
+      db.inquiries = db.inquiries.filter(i => i.id !== id);
+      logAudit('الإنكويري', `حذف استفسار العميل ${x.client}`);
+      saveDB();
+      renderInquiries();
+      showToast('تم حذف الاستفسار');
+    }
+
+    function printInquiryOnly(id) {
+      const x = db.inquiries.find(i => i.id === id);
+      if (!x) return;
+      triggerSheetPrint(`
+        <div class="print-sheet">
+          <div class="print-header">
+            <div>
+              <h2>بطاقة استفسار عميل (Inquiry) – قسم SP2</h2>
+              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
+            </div>
+            <div style="text-align:left;">
+              <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">التاريخ: ${x.date || '-'}</div>
+            </div>
+          </div>
+          <table class="print-grid">
+            <tr>
+              <th>اسم العميل</th>
+              <td><strong>${x.client || '-'}</strong></td>
+              <th>رقم الجوال</th>
+              <td>${x.phone || '-'}</td>
+            </tr>
+            <tr>
+              <th>الخدمة المطلوبة</th>
+              <td>${x.service || '-'}</td>
+              <th>السعر المبدئي</th>
+              <td><strong>${formatMoney(x.initialPrice || 0)}</strong></td>
+            </tr>
+            <tr>
+              <th>حالة الاستفسار</th>
+              <td colspan="3"><strong>${x.status || '-'}</strong></td>
+            </tr>
+            <tr>
+              <th>تفاصيل الاستفسار</th>
+              <td colspan="3">${x.details || '-'}</td>
+            </tr>
+            <tr>
+              <th>نتيجة التواصل</th>
+              <td colspan="3">${x.result || '-'}</td>
+            </tr>
+          </table>
+          <div class="print-footer-sign">تم بواسطه  ESLAM MARZOUK</div>
+        </div>
+      `);
     }
 
     function convertInquiryToOrder(id) {
@@ -2520,9 +2627,13 @@
           <td>${formatMoney(x.initialPrice)}</td>
           <td>${statusBadge(x.status)}</td>
           <td>${x.result}</td>
-          <td style="white-space:nowrap;">
-            <button class="btn btn-sm btn-outline" onclick="editInquiry('${x.id}')">تعديل</button>
-            <button class="btn btn-sm btn-success" onclick="convertInquiryToOrder('${x.id}')">تحويل لطلب</button>
+          <td>
+            <div class="action-group">
+              <button class="btn btn-sm btn-danger" onclick="deleteInquiry('${x.id}')">حذف</button>
+              <button class="btn btn-sm btn-outline" onclick="editInquiry('${x.id}')">تعديل</button>
+              <button class="btn btn-sm btn-primary" onclick="printInquiryOnly('${x.id}')">طباعة</button>
+              <button class="btn btn-sm btn-success" onclick="convertInquiryToOrder('${x.id}')">تحويل لطلب</button>
+            </div>
           </td>
         </tr>
       `).join('');
@@ -2579,7 +2690,7 @@
       `).join('');
     }
 
-    // INSPECTION CRUD + DELETE + FORMATTED PRINT
+    // INSPECTION CRUD + DELETE + SEPARATE & FULL PRINT
     function resetInspectionForm() {
       document.getElementById('inspectionForm').reset();
       document.getElementById('inspEditId').value = '';
@@ -2689,12 +2800,12 @@
       const relatedOrder = db.orders.find(o => o.id === x.orderId) || {};
       const relatedPay = db.payments.find(p => p.orderId === x.orderId) || {};
 
-      document.getElementById('printableClientSheet').innerHTML = `
+      triggerSheetPrint(`
         <div class="print-sheet">
           <div class="print-header">
             <div>
               <h2>تقرير معاينة فنية – قسم SP2</h2>
-              <p style="color:#475569;font-size:0.9rem;">Technical 24 | مسئول القسم : موسي</p>
+              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
             </div>
             <div style="text-align:left;">
               <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${x.orderId}</div>
@@ -2753,13 +2864,7 @@
             تم بواسطه  ESLAM MARZOUK
           </div>
         </div>
-      `;
-
-      document.body.classList.add('printing-client-sheet');
-      window.print();
-      setTimeout(() => {
-        document.body.classList.remove('printing-client-sheet');
-      }, 400);
+      `);
     }
 
     function renderInspections() {
@@ -2780,16 +2885,19 @@
           <td><strong>${formatMoney(x.quote)}</strong></td>
           <td>${statusBadge(x.status)}</td>
           <td>${renderSavedAttachments(x.attachments)}</td>
-          <td style="white-space:nowrap;">
-            <button class="btn btn-sm btn-outline" onclick="editInspection('${x.id}')">تعديل</button>
-            <button class="btn btn-sm btn-danger" onclick="deleteInspection('${x.id}')">حذف</button>
-            <button class="btn btn-sm btn-primary" onclick="printInspectionSheet('${x.id}')">طباعة</button>
+          <td>
+            <div class="action-group">
+              <button class="btn btn-sm btn-danger" onclick="deleteInspection('${x.id}')">حذف</button>
+              <button class="btn btn-sm btn-outline" onclick="editInspection('${x.id}')">تعديل</button>
+              <button class="btn btn-sm btn-primary" onclick="printInspectionSheet('${x.id}')">طباعة القسم</button>
+              <button class="btn btn-sm btn-success" onclick="printFullClientReport('${x.orderId}')">طباعة كاملة</button>
+            </div>
           </td>
         </tr>
       `).join('');
     }
 
-    // EXECUTION CRUD
+    // EXECUTION CRUD + DELETE + SEPARATE & FULL PRINT
     function resetExecutionForm() {
       document.getElementById('executionForm').reset();
       document.getElementById('execEditId').value = '';
@@ -2833,6 +2941,7 @@
 
       saveDB();
       renderExecutions();
+      if (document.getElementById('tab-teams').classList.contains('active')) renderTeams();
       resetExecutionForm();
       showToast('تم حفظ بيانات التنفيذ');
     }
@@ -2853,6 +2962,73 @@
       document.getElementById('execDetails').value = x.details;
       document.getElementById('execReason').value = x.reason || '';
       document.getElementById('execFormTitle').textContent = `تعديل تنفيذ الطلب: ${x.orderId}`;
+      switchTab('execution');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteExecution(id) {
+      const x = db.executions.find(e => e.id === id);
+      if (!x) return;
+      if (!confirm(`هل أنت متأكد من حذف سجل تنفيذ العميل "${x.client}" (${x.orderId})؟`)) return;
+      db.executions = db.executions.filter(e => e.id !== id);
+      logAudit('التنفيذ', `حذف سجل تنفيذ الطلب ${x.orderId}`);
+      saveDB();
+      renderExecutions();
+      if (document.getElementById('tab-teams').classList.contains('active')) renderTeams();
+      showToast('تم حذف سجل التنفيذ');
+    }
+
+    function printExecutionOnly(id) {
+      const x = db.executions.find(e => e.id === id);
+      if (!x) return;
+      triggerSheetPrint(`
+        <div class="print-sheet">
+          <div class="print-header">
+            <div>
+              <h2>أمر عمل وتنفيذ خدمة – قسم SP2</h2>
+              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
+            </div>
+            <div style="text-align:left;">
+              <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${x.orderId}</div>
+            </div>
+          </div>
+          <table class="print-grid">
+            <tr>
+              <th>اسم العميل</th>
+              <td><strong>${x.client || '-'}</strong></td>
+              <th>نوع الخدمة</th>
+              <td>${x.service || '-'}</td>
+            </tr>
+            <tr>
+              <th>تاريخ التنفيذ</th>
+              <td>${x.date || '-'}</td>
+              <th>وقت التنفيذ</th>
+              <td>${x.time || '-'}</td>
+            </tr>
+            <tr>
+              <th>الفريق المسؤول</th>
+              <td>${x.team || '-'}</td>
+              <th>أسماء الفنيين</th>
+              <td>${x.techs || '-'}</td>
+            </tr>
+            <tr>
+              <th>حالة التنفيذ</th>
+              <td><strong>${x.status || '-'}</strong></td>
+              <th>قيمة العمل</th>
+              <td><strong>${formatMoney(x.value || 0)}</strong></td>
+            </tr>
+            <tr>
+              <th>تفاصيل الأعمال المطلوبة</th>
+              <td colspan="3">${x.details || '-'}</td>
+            </tr>
+            <tr>
+              <th>ملاحظات / سبب التأجيل</th>
+              <td colspan="3">${x.reason || 'لا يوجد'}</td>
+            </tr>
+          </table>
+          <div class="print-footer-sign">تم بواسطه  ESLAM MARZOUK</div>
+        </div>
+      `);
     }
 
     function renderExecutions() {
@@ -2871,12 +3047,19 @@
           <td><strong>${x.team}</strong><br><small>${x.techs}</small></td>
           <td>${x.details}${x.reason ? `<br><small style="color:var(--warning);">ملاحظة/سبب: ${x.reason}</small>` : ''}</td>
           <td>${statusBadge(x.status)}</td>
-          <td><button class="btn btn-sm btn-outline" onclick="editExecution('${x.id}')">تعديل</button></td>
+          <td>
+            <div class="action-group">
+              <button class="btn btn-sm btn-danger" onclick="deleteExecution('${x.id}')">حذف</button>
+              <button class="btn btn-sm btn-outline" onclick="editExecution('${x.id}')">تعديل</button>
+              <button class="btn btn-sm btn-primary" onclick="printExecutionOnly('${x.id}')">طباعة القسم</button>
+              <button class="btn btn-sm btn-success" onclick="printFullClientReport('${x.orderId}')">طباعة كاملة</button>
+            </div>
+          </td>
         </tr>
       `).join('');
     }
 
-    // CUSTOMER SERVICE CRUD
+    // CUSTOMER SERVICE CRUD + DELETE + SEPARATE & FULL PRINT
     function resetCsForm() {
       document.getElementById('csForm').reset();
       document.getElementById('csEditId').value = '';
@@ -2938,6 +3121,69 @@
       document.getElementById('csNotes').value = x.notes;
       document.getElementById('csDeptNotes').value = x.deptNotes;
       document.getElementById('csFormTitle').textContent = `تعديل تنسيق الطلب: ${x.orderId}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteCsRecord(id) {
+      const x = db.csRecords.find(c => c.id === id);
+      if (!x) return;
+      if (!confirm(`هل أنت متأكد من حذف سجل تنسيق العميل "${x.clientContact}" (${x.orderId})؟`)) return;
+      db.csRecords = db.csRecords.filter(c => c.id !== id);
+      logAudit('خدمة العملاء', `حذف سجل تنسيق الطلب ${x.orderId}`);
+      saveDB();
+      renderCsRecords();
+      showToast('تم حذف سجل التنسيق');
+    }
+
+    function printCsOnly(id) {
+      const x = db.csRecords.find(c => c.id === id);
+      if (!x) return;
+      triggerSheetPrint(`
+        <div class="print-sheet">
+          <div class="print-header">
+            <div>
+              <h2>بطاقة تنسيق خدمة العملاء – قسم SP2</h2>
+              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
+            </div>
+            <div style="text-align:left;">
+              <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${x.orderId}</div>
+            </div>
+          </div>
+          <table class="print-grid">
+            <tr>
+              <th>العميل ورقم التواصل</th>
+              <td><strong>${x.clientContact || '-'}</strong></td>
+              <th>تاريخ إرسال الطلب</th>
+              <td>${x.sentDate || '-'}</td>
+            </tr>
+            <tr>
+              <th>الخدمة المطلوبة</th>
+              <td>${x.service || '-'}</td>
+              <th>المنطقة / الحي</th>
+              <td>${x.area || '-'}</td>
+            </tr>
+            <tr>
+              <th>الموعد المطلوب</th>
+              <td>${(x.requestedTime || '-').replace('T', ' ')}</td>
+              <th>تأكيد العميل</th>
+              <td><strong>${x.confirmed || '-'}</strong></td>
+            </tr>
+            <tr>
+              <th>حالة التنسيق</th>
+              <td colspan="3"><strong>${x.status || '-'}</strong></td>
+            </tr>
+            <tr>
+              <th>ملاحظات خدمة العملاء</th>
+              <td colspan="3">${x.notes || '-'}</td>
+            </tr>
+            <tr>
+              <th>ملاحظات مسؤول القسم</th>
+              <td colspan="3">${x.deptNotes || '-'}</td>
+            </tr>
+          </table>
+          <div class="print-footer-sign">تم بواسطه  ESLAM MARZOUK</div>
+        </div>
+      `);
     }
 
     function toggleRecallFilter() {
@@ -2975,12 +3221,19 @@
           <td>${x.notes || '-'}</td>
           <td>${x.deptNotes || '-'}</td>
           <td>${statusBadge(x.status)}</td>
-          <td><button class="btn btn-sm btn-outline" onclick="editCsRecord('${x.id}')">تعديل</button></td>
+          <td>
+            <div class="action-group">
+              <button class="btn btn-sm btn-danger" onclick="deleteCsRecord('${x.id}')">حذف</button>
+              <button class="btn btn-sm btn-outline" onclick="editCsRecord('${x.id}')">تعديل</button>
+              <button class="btn btn-sm btn-primary" onclick="printCsOnly('${x.id}')">طباعة القسم</button>
+              <button class="btn btn-sm btn-success" onclick="printFullClientReport('${x.orderId}')">طباعة كاملة</button>
+            </div>
+          </td>
         </tr>
       `).join('');
     }
 
-    // PAYMENTS CRUD
+    // PAYMENTS CRUD + DELETE + SEPARATE & FULL PRINT
     function calcRemaining() {
       const total = Number(document.getElementById('payTotal').value || 0);
       const paid = Number(document.getElementById('payPaid').value || 0);
@@ -3059,6 +3312,66 @@
       payTempAttachments = [];
       document.getElementById('payTempPreview').innerHTML = '';
       document.getElementById('payFormTitle').textContent = `تعديل دفعة الطلب: ${p.orderId}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deletePayment(id) {
+      const p = db.payments.find(x => x.id === id);
+      if (!p) return;
+      if (!confirm(`هل أنت متأكد من حذف سجل الدفع للعميل "${p.client}" (${p.orderId})؟`)) return;
+      db.payments = db.payments.filter(x => x.id !== id);
+      logAudit('المدفوعات', `حذف سجل الدفع للطلب ${p.orderId}`);
+      saveDB();
+      renderPayments();
+      showToast('تم حذف سجل الدفع');
+    }
+
+    function printPaymentOnly(id) {
+      const p = db.payments.find(x => x.id === id);
+      if (!p) return;
+      const rem = Math.max(0, Number(p.total || 0) - Number(p.paid || 0));
+      const inv = buildInvoiceNumberFromOrder(p.orderId) || p.ref || '-';
+      triggerSheetPrint(`
+        <div class="print-sheet">
+          <div class="print-header">
+            <div>
+              <h2>سند وفاتورة تحصيل ومدفوعات – قسم SP2</h2>
+              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
+            </div>
+            <div style="text-align:left;">
+              <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${p.orderId}</div>
+              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">رقم الفاتورة: ${inv}</div>
+            </div>
+          </div>
+          <table class="print-grid">
+            <tr>
+              <th>اسم العميل</th>
+              <td><strong>${p.client || '-'}</strong></td>
+              <th>تاريخ الدفع</th>
+              <td>${p.date || '-'}</td>
+            </tr>
+            <tr>
+              <th>إجمالي قيمة الخدمة</th>
+              <td><strong>${formatMoney(p.total || 0)}</strong></td>
+              <th>المبلغ المدفوع</th>
+              <td><strong style="color:#15803d;">${formatMoney(p.paid || 0)}</strong></td>
+            </tr>
+            <tr>
+              <th>المبلغ المتبقي</th>
+              <td><strong style="color:#b91c1c;">${formatMoney(rem)}</strong></td>
+              <th>حالة الدفع</th>
+              <td><strong>${p.status || '-'}</strong></td>
+            </tr>
+            <tr>
+              <th>طريقة الدفع</th>
+              <td>${p.method || '-'}</td>
+              <th>مرجع الفاتورة</th>
+              <td><strong>${inv}</strong></td>
+            </tr>
+          </table>
+          <div class="print-footer-sign">تم بواسطه  ESLAM MARZOUK</div>
+        </div>
+      `);
     }
 
     function renderPayments() {
@@ -3082,7 +3395,14 @@
             <td>${statusBadge(p.status)}</td>
             <td><strong>${inv}</strong></td>
             <td>${renderSavedAttachments(p.attachments)}</td>
-            <td><button class="btn btn-sm btn-outline" onclick="editPayment('${p.id}')">تعديل</button></td>
+            <td>
+              <div class="action-group">
+                <button class="btn btn-sm btn-danger" onclick="deletePayment('${p.id}')">حذف</button>
+                <button class="btn btn-sm btn-outline" onclick="editPayment('${p.id}')">تعديل</button>
+                <button class="btn btn-sm btn-primary" onclick="printPaymentOnly('${p.id}')">طباعة القسم</button>
+                <button class="btn btn-sm btn-success" onclick="printFullClientReport('${p.orderId}')">طباعة كاملة</button>
+              </div>
+            </td>
           </tr>
         `;
       }).join('');
@@ -3153,7 +3473,7 @@
       const jobs = db.executions.filter(e => e.team === teamName);
       const body = document.getElementById('teamJobsBody');
       if (!jobs.length) {
-        body.innerHTML = `<tr><td colspan="6" class="empty-row">لا توجد أعمال مسندة إلى ${teamName}</td></tr>`;
+        body.innerHTML = `<tr><td colspan="7" class="empty-row">لا توجد أعمال مسندة إلى ${teamName}</td></tr>`;
         return;
       }
       body.innerHTML = jobs.map(j => `
@@ -3164,6 +3484,14 @@
           <td>${j.date} (${j.time})</td>
           <td>${formatMoney(j.value)}</td>
           <td>${statusBadge(j.status)}</td>
+          <td>
+            <div class="action-group">
+              <button class="btn btn-sm btn-danger" onclick="deleteExecution('${j.id}')">حذف</button>
+              <button class="btn btn-sm btn-outline" onclick="editExecution('${j.id}')">تعديل</button>
+              <button class="btn btn-sm btn-primary" onclick="printExecutionOnly('${j.id}')">طباعة القسم</button>
+              <button class="btn btn-sm btn-success" onclick="printFullClientReport('${j.orderId}')">طباعة كاملة</button>
+            </div>
+          </td>
         </tr>
       `).join('');
     }
@@ -3375,7 +3703,7 @@
       const body = document.getElementById('searchTableBody');
 
       if (!combined.length) {
-        body.innerHTML = '<tr><td colspan="11" class="empty-row">لا توجد نتائج مطابقة لمعايير البحث</td></tr>';
+        body.innerHTML = '<tr><td colspan="12" class="empty-row">لا توجد نتائج مطابقة لمعايير البحث</td></tr>';
         return;
       }
 
@@ -3392,6 +3720,13 @@
           <td>${formatMoney(r.paid)}</td>
           <td>${formatMoney(r.remaining)}</td>
           <td>${statusBadge(r.payStatus)}</td>
+          <td>
+            <div class="action-group">
+              <button class="btn btn-sm btn-danger" onclick="deleteOrder('${r.orderId}'); runSearch();">حذف</button>
+              <button class="btn btn-sm btn-outline" onclick="editOrder('${r.orderId}')">تعديل</button>
+              <button class="btn btn-sm btn-success" onclick="printFullClientReport('${r.orderId}')">طباعة كاملة</button>
+            </div>
+          </td>
         </tr>
       `).join('');
     }
@@ -3498,29 +3833,6 @@
       `).join('');
     }
 
-    // LIVE ENGLISH 12-HOUR CLOCK FOR COVER BANNER
-    function updateClock() {
-      const now = new Date();
-      const timeEl = document.getElementById('liveClockTime');
-      const dateEl = document.getElementById('liveClockDate');
-      if (timeEl) {
-        timeEl.textContent = now.toLocaleTimeString('en-US', {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true
-        });
-      }
-      if (dateEl) {
-        dateEl.textContent = now.toLocaleDateString('en-US', {
-          weekday: 'long',
-          year: 'numeric',
-          month: 'short',
-          day: 'numeric'
-        });
-      }
-    }
-
     function renderAll() {
       updateCounts();
       updateDatalist();
@@ -3543,8 +3855,6 @@
     (function init() {
       populateSelects();
       renderAll();
-      updateClock();
-      setInterval(updateClock, 1000);
     })();
   </script>
 </body>
