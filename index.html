@@ -95,16 +95,16 @@
       cursor: pointer;
     }
 
-    /* Clean Cover Banner with Company Logo Background */
+    /* Expanded Cover Banner with Clear Company Logo Background */
     .cover-banner {
       position: relative;
       overflow: hidden;
       background: linear-gradient(125deg, #072642 0%, #0f4c81 55%, #0284c7 100%);
       color: #fff;
       border-radius: 18px;
-      min-height: 155px;
-      padding: 26px 28px;
-      margin-bottom: 20px;
+      min-height: 235px;
+      padding: 36px 28px;
+      margin-bottom: 22px;
       box-shadow: 0 10px 28px rgba(9, 50, 86, 0.22);
       display: flex;
       align-items: center;
@@ -120,8 +120,8 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(7, 38, 66, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(7, 38, 66, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.85rem;
@@ -162,8 +162,8 @@
       top: 14px;
       left: 18px;
       z-index: 2;
-      background: rgba(7, 38, 66, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(7, 38, 66, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 5px 13px;
       border-radius: 999px;
       font-size: 0.86rem;
@@ -181,14 +181,16 @@
       justify-content: center;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.28;
+      opacity: 0.45;
+      padding-top: 22px;
     }
 
     .cover-logo-bg svg {
-      width: 440px;
-      max-width: 85%;
+      width: 540px;
+      max-width: 90%;
+      max-height: 195px;
       height: auto;
-      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.38));
     }
 
     /* Layout */
@@ -327,6 +329,30 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--muted);
+    }
+
+    .month-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .month-toolbar label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .month-toolbar input[type="month"] {
+      max-width: 185px;
+      padding: 7px 10px;
     }
 
     /* KPI Grid */
@@ -668,10 +694,10 @@
     .print-sheet {
       background: #fff;
       color: #0f172a;
-      padding: 28px;
+      padding: 24px;
       border: 2px solid #0f4c81;
       border-radius: 14px;
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -680,8 +706,8 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 2px solid #0f4c81;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .print-brand-box {
@@ -697,13 +723,13 @@
       font-size: 0.96rem;
       padding: 7px 12px;
       border-right: 4px solid #0f4c81;
-      margin: 14px 0 8px;
+      margin: 12px 0 10px;
     }
 
     .print-grid {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .print-grid th, .print-grid td {
@@ -715,16 +741,34 @@
 
     .print-grid th {
       background: #f1f5f9;
-      width: 23%;
+      width: 22%;
+      color: #093256;
+    }
+
+    .print-list-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
+
+    .print-list-table th, .print-list-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: right;
+      font-size: 0.82rem;
+    }
+
+    .print-list-table th {
+      background: #f1f5f9;
       color: #093256;
     }
 
     .print-footer-sign {
-      margin-top: 24px;
-      padding-top: 12px;
+      margin-top: 20px;
+      padding-top: 10px;
       border-top: 2px dashed #94a3b8;
       text-align: center;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: #093256;
     }
@@ -759,7 +803,7 @@
       }
 
       .cover-banner {
-        min-height: 135px;
+        min-height: 190px;
         padding: 46px 14px 18px;
       }
 
@@ -873,7 +917,7 @@
     <!-- Main Content -->
     <main class="main">
 
-      <!-- Clean Cover Banner with Company Logo -->
+      <!-- Expanded Cover Banner with Company Logo -->
       <div class="cover-banner" id="coverBanner">
         <div class="banner-top-right">
           <span>مسئول القسم : مهندس موسي</span>
@@ -1021,9 +1065,18 @@
 
         <div class="card">
           <div class="card-title">
-            <span>سجل الطلبات وبيانات العملاء</span>
-            <button class="btn btn-sm btn-success" onclick="exportTableToExcel('orders')">تصدير Excel</button>
+            <span>سجل الطلبات وبيانات العملاء (<span id="ordersShownCount">0</span>)</span>
           </div>
+
+          <!-- Monthly Calendar Filter & Export/Print Toolbar -->
+          <div class="month-toolbar">
+            <label for="ordersMonthPicker">📅 التقويم الشهري للطلبات:</label>
+            <input type="month" id="ordersMonthPicker" onchange="renderOrders()" />
+            <button type="button" class="btn btn-sm btn-outline" onclick="clearOrdersMonthFilter()">عرض كل الشهور</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="printMonthlyOrders()">🖨️ طباعة سجل الشهر</button>
+            <button type="button" class="btn btn-sm btn-success" onclick="exportTableToExcel('orders')">📊 تصدير شيت Excel</button>
+          </div>
+
           <div class="table-wrap">
             <table>
               <thead>
@@ -1878,7 +1931,7 @@
     </main>
   </div>
 
-  <!-- Printable Sheet for Single Section or Full Client Report -->
+  <!-- Printable Sheet for Single Section -->
   <div id="printableClientSheet"></div>
 
   <!-- Datalist for Order IDs -->
@@ -2154,7 +2207,7 @@
       return `<span class="badge b-blue">${st}</span>`;
     }
 
-    // UNIVERSAL PRINT HELPER
+    // UNIVERSAL PRINT HELPER (DEDICATED PER SECTION)
     function triggerSheetPrint(htmlContent) {
       document.getElementById('printableClientSheet').innerHTML = htmlContent;
       document.body.classList.add('printing-client-sheet');
@@ -2167,157 +2220,6 @@
     function printGeneralSection() {
       document.body.classList.remove('printing-client-sheet');
       window.print();
-    }
-
-    // FULL CLIENT COMPREHENSIVE PRINT (ALL SECTIONS & ALL STATUSES)
-    function printFullClientReport(orderId) {
-      const o = db.orders.find(x => x.id === orderId);
-      const insp = db.inspections.find(i => i.orderId === orderId);
-      const exec = db.executions.find(e => e.orderId === orderId);
-      const cs = db.csRecords.find(c => c.orderId === orderId);
-      const pay = db.payments.find(p => p.orderId === orderId);
-
-      const clientName = o?.clientName || exec?.client || insp?.client || pay?.client || cs?.clientContact || '-';
-      const phone = o?.phone || '-';
-      const location = o?.location || insp?.location || cs?.area || '-';
-      const service = o?.service || exec?.service || insp?.service || cs?.service || '-';
-      const totalVal = Number(pay?.total || exec?.value || insp?.quote || 0);
-      const paidVal = Number(pay?.paid || 0);
-      const remVal = Math.max(0, totalVal - paidVal);
-      const execStatusLabel = exec?.status || (insp ? `مرحلة المعاينة (${insp.status})` : 'قيد المتابعة / لم يبدأ التنفيذ');
-      const payStatusLabel = pay?.status || (paidVal >= totalVal && totalVal > 0 ? 'مدفوع بالكامل' : (paidVal > 0 ? 'مدفوع جزئياً' : 'غير مدفوع'));
-
-      triggerSheetPrint(`
-        <div class="print-sheet">
-          <div class="print-header">
-            ${PRINT_COMPANY_BRAND_HTML}
-            <div style="text-align:left;">
-              <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${orderId}</div>
-              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">رقم الفاتورة: ${pay?.ref || buildInvoiceNumberFromOrder(orderId)}</div>
-            </div>
-          </div>
-
-          <div class="print-section-title">1. البيانات الأساسية للعميل والطلب</div>
-          <table class="print-grid">
-            <tr>
-              <th>رقم الطلب</th>
-              <td><strong>${orderId}</strong></td>
-              <th>تاريخ استلام الطلب</th>
-              <td>${o?.date || '-'}</td>
-            </tr>
-            <tr>
-              <th>اسم العميل</th>
-              <td><strong>${clientName}</strong></td>
-              <th>رقم الجوال</th>
-              <td>${phone}</td>
-            </tr>
-            <tr>
-              <th>الموقع / الحي</th>
-              <td>${location}</td>
-              <th>مصدر الطلب</th>
-              <td>${o?.source || '-'}</td>
-            </tr>
-            <tr>
-              <th>نوع الخدمة المطلوبة</th>
-              <td>${service}</td>
-              <th>الموظف المسؤول</th>
-              <td>${o?.assignee || '-'}</td>
-            </tr>
-            <tr>
-              <th>تفاصيل طلب العميل</th>
-              <td colspan="3">${o?.details || '-'}</td>
-            </tr>
-          </table>
-
-          <div class="print-section-title">2. حالة المعاينة الفنية</div>
-          <table class="print-grid">
-            <tr>
-              <th>حالة المعاينة</th>
-              <td><strong>${insp?.status || 'لا توجد معاينة مسجلة'}</strong></td>
-              <th>تاريخ المعاينة</th>
-              <td>${insp?.date || '-'}</td>
-            </tr>
-            <tr>
-              <th>مسؤول المعاينة</th>
-              <td>${insp?.inspector || '-'}</td>
-              <th>الفريق المكلف</th>
-              <td>${insp?.team || '-'}</td>
-            </tr>
-            <tr>
-              <th>السعر المقدم</th>
-              <td><strong>${formatMoney(insp?.quote || 0)}</strong></td>
-              <th>ملاحظات المعاينة</th>
-              <td>${insp?.notes || '-'}</td>
-            </tr>
-            <tr>
-              <th>المشكلة والخدمة المقترحة</th>
-              <td colspan="3"><strong>المشكلة:</strong> ${insp?.problem || '-'} | <strong>المقترح:</strong> ${insp?.proposed || '-'}</td>
-            </tr>
-          </table>
-
-          <div class="print-section-title">3. حالة التنفيذ والخدمة</div>
-          <table class="print-grid">
-            <tr>
-              <th>حالة التنفيذ</th>
-              <td><strong>${execStatusLabel}</strong></td>
-              <th>تاريخ ووقت التنفيذ</th>
-              <td>${exec?.date || '-'} ${exec?.time || ''}</td>
-            </tr>
-            <tr>
-              <th>الفريق المنفذ</th>
-              <td>${exec?.team || '-'}</td>
-              <th>أسماء الفنيين</th>
-              <td>${exec?.techs || '-'}</td>
-            </tr>
-            <tr>
-              <th>تفاصيل الأعمال المنفذة</th>
-              <td colspan="3">${exec?.details || '-'}${exec?.reason ? ` (ملاحظة/سبب: ${exec.reason})` : ''}</td>
-            </tr>
-          </table>
-
-          <div class="print-section-title">4. حالة تنسيق خدمة العملاء</div>
-          <table class="print-grid">
-            <tr>
-              <th>تأكيد العميل</th>
-              <td>${cs?.confirmed || '-'}</td>
-              <th>حالة التنسيق</th>
-              <td>${cs?.status || '-'}</td>
-            </tr>
-            <tr>
-              <th>الموعد المطلوب</th>
-              <td>${(cs?.requestedTime || '-').replace('T', ' ')}</td>
-              <th>ملاحظات</th>
-              <td>${cs?.notes || cs?.deptNotes || '-'}</td>
-            </tr>
-          </table>
-
-          <div class="print-section-title">5. الحالة المالية والمدفوعات والتحصيل</div>
-          <table class="print-grid">
-            <tr>
-              <th>حالة الدفع</th>
-              <td><strong>${payStatusLabel}</strong></td>
-              <th>طريقة الدفع</th>
-              <td>${pay?.method || '-'}</td>
-            </tr>
-            <tr>
-              <th>إجمالي قيمة الخدمة</th>
-              <td><strong>${formatMoney(totalVal)}</strong></td>
-              <th>المبلغ المدفوع</th>
-              <td><strong style="color:#15803d;">${formatMoney(paidVal)}</strong></td>
-            </tr>
-            <tr>
-              <th>المبلغ المتبقي</th>
-              <td><strong style="color:#b91c1c;">${formatMoney(remVal)}</strong></td>
-              <th>تاريخ الدفع / الفاتورة</th>
-              <td>${pay?.date || '-'} (${pay?.ref || buildInvoiceNumberFromOrder(orderId)})</td>
-            </tr>
-          </table>
-
-          <div class="print-footer-sign">
-            تم بواسطه  ESLAM MARZOUK
-          </div>
-        </div>
-      `);
     }
 
     // DASHBOARD
@@ -2406,7 +2308,68 @@
       `).join('');
     }
 
-    // ORDERS CRUD + SEPARATE & FULL PRINT
+    // ORDERS CRUD + MONTHLY CALENDAR + DEDICATED PRINT ONLY
+    function getFilteredOrdersByMonth() {
+      const selectedMonth = document.getElementById('ordersMonthPicker')?.value || '';
+      if (!selectedMonth) return db.orders;
+      return db.orders.filter(o => (o.date || '').startsWith(selectedMonth));
+    }
+
+    function clearOrdersMonthFilter() {
+      const picker = document.getElementById('ordersMonthPicker');
+      if (picker) picker.value = '';
+      renderOrders();
+    }
+
+    function printMonthlyOrders() {
+      const selectedMonth = document.getElementById('ordersMonthPicker')?.value || '';
+      const list = getFilteredOrdersByMonth();
+      if (!list.length) {
+        showToast('لا توجد طلبات مسجلة في هذا الشهر للطباعة');
+        return;
+      }
+      const periodTitle = selectedMonth ? `سجل طلبات شهر ${selectedMonth}` : 'سجل جميع الطلبات المسجلة';
+      triggerSheetPrint(`
+        <div class="print-sheet">
+          <div class="print-header">
+            ${PRINT_COMPANY_BRAND_HTML}
+            <div style="text-align:left;">
+              <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">${periodTitle}</div>
+              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">عدد الطلبات: ${list.length}</div>
+            </div>
+          </div>
+          <div class="print-section-title">بيانات الطلبات والعملاء – ${periodTitle}</div>
+          <table class="print-list-table">
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>التاريخ</th>
+                <th>اسم العميل</th>
+                <th>رقم الجوال</th>
+                <th>الموقع / الحي</th>
+                <th>نوع الخدمة</th>
+                <th>المسؤول</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(o => `
+                <tr>
+                  <td><strong>${o.id}</strong></td>
+                  <td>${o.date || '-'}</td>
+                  <td>${o.clientName || '-'}</td>
+                  <td>${o.phone || '-'}</td>
+                  <td>${o.location || '-'}</td>
+                  <td>${o.service || '-'}</td>
+                  <td>${o.assignee || '-'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          <div class="print-footer-sign">تم بواسطه  ESLAM MARZOUK</div>
+        </div>
+      `);
+    }
+
     function resetOrderForm() {
       document.getElementById('orderForm').reset();
       document.getElementById('orderEditOriginalId').value = '';
@@ -2523,8 +2486,10 @@
             ${PRINT_COMPANY_BRAND_HTML}
             <div style="text-align:left;">
               <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${o.id}</div>
+              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">قسم بيانات الطلب والعميل</div>
             </div>
           </div>
+          <div class="print-section-title">بيانات الطلب والعميل</div>
           <table class="print-grid">
             <tr>
               <th>رقم الطلب</th>
@@ -2562,11 +2527,15 @@
 
     function renderOrders() {
       const body = document.getElementById('ordersTableBody');
-      if (!db.orders.length) {
-        body.innerHTML = '<tr><td colspan="10" class="empty-row">لا توجد طلبات مسجلة حالياً</td></tr>';
+      const list = getFilteredOrdersByMonth();
+      const countEl = document.getElementById('ordersShownCount');
+      if (countEl) countEl.textContent = list.length;
+
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="10" class="empty-row">لا توجد طلبات مسجلة في النطاق المحدد</td></tr>';
         return;
       }
-      body.innerHTML = db.orders.map(o => `
+      body.innerHTML = list.map(o => `
         <tr>
           <td><strong>${o.id}</strong></td>
           <td>${o.date}</td>
@@ -2582,14 +2551,13 @@
               <button class="btn btn-sm btn-danger" onclick="deleteOrder('${o.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editOrder('${o.id}')">تعديل</button>
               <button class="btn btn-sm btn-primary" onclick="printOrderOnly('${o.id}')">طباعة</button>
-              <button class="btn btn-sm btn-success" onclick="printFullClientReport('${o.id}')">طباعة كاملة</button>
             </div>
           </td>
         </tr>
       `).join('');
     }
 
-    // INQUIRY CRUD + DELETE + SEPARATE PRINT
+    // INQUIRY CRUD + DEDICATED PRINT ONLY
     function resetInquiryForm() {
       document.getElementById('inquiryForm').reset();
       document.getElementById('inqEditId').value = '';
@@ -2663,8 +2631,10 @@
             ${PRINT_COMPANY_BRAND_HTML}
             <div style="text-align:left;">
               <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">التاريخ: ${x.date || '-'}</div>
+              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">قسم الإنكويري</div>
             </div>
           </div>
+          <div class="print-section-title">بيانات استفسار العميل</div>
           <table class="print-grid">
             <tr>
               <th>اسم العميل</th>
@@ -2813,7 +2783,7 @@
       `).join('');
     }
 
-    // INSPECTION CRUD + DELETE + SEPARATE & FULL PRINT
+    // INSPECTION CRUD + DEDICATED PRINT ONLY
     function resetInspectionForm() {
       document.getElementById('inspectionForm').reset();
       document.getElementById('inspEditId').value = '';
@@ -2920,28 +2890,23 @@
     function printInspectionSheet(id) {
       const x = db.inspections.find(i => i.id === id);
       if (!x) return;
-      const relatedOrder = db.orders.find(o => o.id === x.orderId) || {};
-      const relatedPay = db.payments.find(p => p.orderId === x.orderId) || {};
 
       triggerSheetPrint(`
         <div class="print-sheet">
           <div class="print-header">
-            <div>
-              <h2>تقرير معاينة فنية – قسم SP2</h2>
-              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
-            </div>
+            ${PRINT_COMPANY_BRAND_HTML}
             <div style="text-align:left;">
               <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${x.orderId}</div>
-              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">تاريخ المعاينة: ${x.date || '-'}</div>
+              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">قسم المعاينات الفنية</div>
             </div>
           </div>
-
+          <div class="print-section-title">تقرير المعاينة الفنية</div>
           <table class="print-grid">
             <tr>
+              <th>تاريخ المعاينة</th>
+              <td>${x.date || '-'}</td>
               <th>اسم العميل</th>
               <td><strong>${x.client || '-'}</strong></td>
-              <th>رقم الجوال</th>
-              <td>${relatedOrder.phone || '-'}</td>
             </tr>
             <tr>
               <th>الموقع / الحي</th>
@@ -2957,7 +2922,7 @@
             </tr>
             <tr>
               <th>حالة المعاينة</th>
-              <td>${x.status || '-'}</td>
+              <td><strong>${x.status || '-'}</strong></td>
               <th>السعر المقدم للعميل</th>
               <td><strong>${formatMoney(x.quote || 0)}</strong></td>
             </tr>
@@ -2976,10 +2941,6 @@
             <tr>
               <th>ملاحظات إضافية</th>
               <td colspan="3">${x.notes || 'لا توجد ملاحظات إضافية'}</td>
-            </tr>
-            <tr>
-              <th>مرجع الفاتورة</th>
-              <td colspan="3">${relatedPay.ref || buildInvoiceNumberFromOrder(x.orderId)}</td>
             </tr>
           </table>
 
@@ -3013,14 +2974,13 @@
               <button class="btn btn-sm btn-danger" onclick="deleteInspection('${x.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editInspection('${x.id}')">تعديل</button>
               <button class="btn btn-sm btn-primary" onclick="printInspectionSheet('${x.id}')">طباعة</button>
-              <button class="btn btn-sm btn-success" onclick="printFullClientReport('${x.orderId}')">طباعة كاملة</button>
             </div>
           </td>
         </tr>
       `).join('');
     }
 
-    // EXECUTION CRUD + DELETE + SEPARATE & FULL PRINT
+    // EXECUTION CRUD + DEDICATED PRINT ONLY
     function resetExecutionForm() {
       document.getElementById('executionForm').reset();
       document.getElementById('execEditId').value = '';
@@ -3107,14 +3067,13 @@
       triggerSheetPrint(`
         <div class="print-sheet">
           <div class="print-header">
-            <div>
-              <h2>أمر عمل وتنفيذ خدمة – قسم SP2</h2>
-              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
-            </div>
+            ${PRINT_COMPANY_BRAND_HTML}
             <div style="text-align:left;">
               <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${x.orderId}</div>
+              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">قسم الخدمات والتنفيذ</div>
             </div>
           </div>
+          <div class="print-section-title">أمر عمل وتنفيذ خدمة</div>
           <table class="print-grid">
             <tr>
               <th>اسم العميل</th>
@@ -3175,14 +3134,13 @@
               <button class="btn btn-sm btn-danger" onclick="deleteExecution('${x.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editExecution('${x.id}')">تعديل</button>
               <button class="btn btn-sm btn-primary" onclick="printExecutionOnly('${x.id}')">طباعة</button>
-              <button class="btn btn-sm btn-success" onclick="printFullClientReport('${x.orderId}')">طباعة كاملة</button>
             </div>
           </td>
         </tr>
       `).join('');
     }
 
-    // CUSTOMER SERVICE CRUD + DELETE + SEPARATE & FULL PRINT
+    // CUSTOMER SERVICE CRUD + DEDICATED PRINT ONLY
     function resetCsForm() {
       document.getElementById('csForm').reset();
       document.getElementById('csEditId').value = '';
@@ -3264,14 +3222,13 @@
       triggerSheetPrint(`
         <div class="print-sheet">
           <div class="print-header">
-            <div>
-              <h2>بطاقة تنسيق خدمة العملاء – قسم SP2</h2>
-              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
-            </div>
+            ${PRINT_COMPANY_BRAND_HTML}
             <div style="text-align:left;">
               <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${x.orderId}</div>
+              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">قسم خدمة العملاء</div>
             </div>
           </div>
+          <div class="print-section-title">بيانات تنسيق خدمة العملاء</div>
           <table class="print-grid">
             <tr>
               <th>العميل ورقم التواصل</th>
@@ -3349,14 +3306,13 @@
               <button class="btn btn-sm btn-danger" onclick="deleteCsRecord('${x.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editCsRecord('${x.id}')">تعديل</button>
               <button class="btn btn-sm btn-primary" onclick="printCsOnly('${x.id}')">طباعة</button>
-              <button class="btn btn-sm btn-success" onclick="printFullClientReport('${x.orderId}')">طباعة كاملة</button>
             </div>
           </td>
         </tr>
       `).join('');
     }
 
-    // PAYMENTS CRUD + DELETE + SEPARATE & FULL PRINT
+    // PAYMENTS CRUD + DEDICATED PRINT ONLY
     function calcRemaining() {
       const total = Number(document.getElementById('payTotal').value || 0);
       const paid = Number(document.getElementById('payPaid').value || 0);
@@ -3457,15 +3413,13 @@
       triggerSheetPrint(`
         <div class="print-sheet">
           <div class="print-header">
-            <div>
-              <h2>سند وفاتورة تحصيل ومدفوعات – قسم SP2</h2>
-              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
-            </div>
+            ${PRINT_COMPANY_BRAND_HTML}
             <div style="text-align:left;">
               <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${p.orderId}</div>
               <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">رقم الفاتورة: ${inv}</div>
             </div>
           </div>
+          <div class="print-section-title">سند وفاتورة المدفوعات والتحصيل</div>
           <table class="print-grid">
             <tr>
               <th>اسم العميل</th>
@@ -3523,7 +3477,6 @@
                 <button class="btn btn-sm btn-danger" onclick="deletePayment('${p.id}')">حذف</button>
                 <button class="btn btn-sm btn-outline" onclick="editPayment('${p.id}')">تعديل</button>
                 <button class="btn btn-sm btn-primary" onclick="printPaymentOnly('${p.id}')">طباعة</button>
-                <button class="btn btn-sm btn-success" onclick="printFullClientReport('${p.orderId}')">طباعة كاملة</button>
               </div>
             </td>
           </tr>
@@ -3612,7 +3565,6 @@
               <button class="btn btn-sm btn-danger" onclick="deleteExecution('${j.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editExecution('${j.id}')">تعديل</button>
               <button class="btn btn-sm btn-primary" onclick="printExecutionOnly('${j.id}')">طباعة</button>
-              <button class="btn btn-sm btn-success" onclick="printFullClientReport('${j.orderId}')">طباعة كاملة</button>
             </div>
           </td>
         </tr>
@@ -3847,7 +3799,7 @@
             <div class="action-group">
               <button class="btn btn-sm btn-danger" onclick="deleteOrder('${r.orderId}'); runSearch();">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editOrder('${r.orderId}')">تعديل</button>
-              <button class="btn btn-sm btn-success" onclick="printFullClientReport('${r.orderId}')">طباعة كاملة</button>
+              <button class="btn btn-sm btn-primary" onclick="printOrderOnly('${r.orderId}')">طباعة</button>
             </div>
           </td>
         </tr>
@@ -3873,7 +3825,9 @@
 
     function exportTableToExcel(type) {
       if (type === 'orders') {
-        const rows = db.orders.map(o => ({
+        const selectedMonth = document.getElementById('ordersMonthPicker')?.value || '';
+        const list = getFilteredOrdersByMonth();
+        const rows = list.map(o => ({
           'رقم الطلب': o.id,
           'تاريخ الاستلام': o.date,
           'اسم العميل': o.clientName,
@@ -3884,7 +3838,8 @@
           'التفاصيل': o.details,
           'المسؤول': o.assignee
         }));
-        downloadXLSX(rows, 'طلبات_قسم_SP2.xlsx');
+        const fileName = selectedMonth ? `طلبات_SP2_${selectedMonth}.xlsx` : 'طلبات_قسم_SP2.xlsx';
+        downloadXLSX(rows, fileName);
       }
     }
 
