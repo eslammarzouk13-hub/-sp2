@@ -131,7 +131,8 @@
     }
 
     .login-card p {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
+      font-weight: 700;
       color: var(--muted);
       margin-bottom: 20px;
     }
@@ -277,14 +278,15 @@
       background: linear-gradient(125deg, #072642 0%, #0f4c81 55%, #0284c7 100%);
       color: #fff;
       border-radius: 18px;
-      min-height: 265px;
-      padding: 58px 28px 54px;
+      min-height: 295px;
+      padding: 62px 24px 54px;
       margin-bottom: 22px;
       box-shadow: 0 10px 28px rgba(9, 50, 86, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 10px;
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
@@ -353,16 +355,46 @@
     .banner-greeting-box {
       position: relative;
       z-index: 3;
-      background: rgba(7, 38, 66, 0.68);
-      border: 1px solid rgba(186, 230, 253, 0.38);
+      background: rgba(7, 38, 66, 0.72);
+      border: 1px solid rgba(186, 230, 253, 0.42);
       padding: 8px 22px;
       border-radius: 999px;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: #ffffff;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
       backdrop-filter: blur(6px);
       text-align: center;
+    }
+
+    .banner-owner-meta {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 12px;
+      background: rgba(4, 24, 44, 0.74);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 7px 18px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #e0f2fe;
+      backdrop-filter: blur(6px);
+      text-align: center;
+    }
+
+    .banner-owner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.28);
+      border: 1px solid rgba(186, 230, 253, 0.3);
+      color: #ffffff;
     }
 
     /* Animated Marquee Ticker inside Blue Banner */
@@ -416,7 +448,7 @@
       justify-content: center;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.42;
+      opacity: 0.36;
       padding-bottom: 16px;
     }
 
@@ -848,6 +880,104 @@
     .b-red { background: var(--danger-soft); color: var(--danger); }
     .b-gray { background: #e2e8f0; color: #334155; }
 
+    /* Column Chart (All Months) */
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .columns-chart-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .columns-chart-board {
+      min-width: 780px;
+      height: 270px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 10px;
+      align-items: end;
+      padding: 22px 12px 10px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .month-col-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 6px;
+    }
+
+    .bars-pair {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      height: 185px;
+      width: 100%;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 2px;
+    }
+
+    .bar-item {
+      width: 15px;
+      min-height: 4px;
+      border-radius: 5px 5px 0 0;
+      transition: height 0.3s ease, opacity 0.2s ease;
+      cursor: pointer;
+    }
+
+    .bar-item:hover {
+      opacity: 0.82;
+    }
+
+    .bar-orders {
+      background: linear-gradient(180deg, #0284c7, #0f4c81);
+    }
+
+    .bar-completed {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+    }
+
+    .month-col-val {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .month-col-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
     /* Teams Cards */
     .teams-grid {
       display: grid;
@@ -1038,8 +1168,8 @@
       }
 
       .cover-banner {
-        min-height: 225px;
-        padding: 52px 14px 48px;
+        min-height: 255px;
+        padding: 56px 14px 48px;
       }
 
       .banner-top-right {
@@ -1057,8 +1187,13 @@
       }
 
       .banner-greeting-box {
-        font-size: 0.94rem;
+        font-size: 0.92rem;
         padding: 6px 15px;
+      }
+
+      .banner-owner-meta {
+        font-size: 0.76rem;
+        padding: 6px 12px;
       }
     }
 
@@ -1100,19 +1235,14 @@
       <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="plumbingPattern" width="300" height="300" patternUnits="userSpaceOnUse">
-            <!-- Pipe elbow & flanges -->
             <path d="M30 60 H110 V140" fill="none" stroke="#bae6fd" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
             <rect x="22" y="48" width="12" height="24" rx="3" fill="#7dd3fc"/>
             <rect x="98" y="136" width="24" height="12" rx="3" fill="#7dd3fc"/>
-            <!-- Wrench -->
             <path d="M195 45 A24 24 0 0 0 175 80 L232 137 A13 13 0 0 0 250 119 L193 62 A24 24 0 0 0 195 45 Z" fill="#e0f2fe"/>
-            <!-- Water Drop -->
             <path d="M75 185 C75 185 48 220 48 240 A27 27 0 0 0 102 240 C102 220 75 185 75 185 Z" fill="#38bdf8"/>
-            <!-- Valve Wheel -->
             <circle cx="215" cy="225" r="28" fill="none" stroke="#bae6fd" stroke-width="8"/>
             <line x1="187" y1="225" x2="243" y2="225" stroke="#bae6fd" stroke-width="7"/>
             <line x1="215" y1="197" x2="215" y2="253" stroke="#bae6fd" stroke-width="7"/>
-            <!-- Gear / Pump -->
             <circle cx="145" cy="145" r="16" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-dasharray="8 6"/>
           </pattern>
         </defs>
@@ -1139,7 +1269,7 @@
         </svg>
       </div>
       <h2>(TECHNICAL-24_SP2قسم )✨️</h2>
-      <p>يرجى إدخال اسم المستخدم والرقم السري للدخول إلى النظام</p>
+      <p>يرجي ادخال اسم المستخدم والرقم السري للدخول الي النظام</p>
 
       <form class="login-form" id="loginForm" onsubmit="handleAppLogin(event)" autocomplete="off">
         <div class="login-field">
@@ -1176,6 +1306,9 @@
         <div class="nav-group-label">القائمة الرئيسية</div>
         <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
           <span>📊 لوحة التحكم</span>
+        </button>
+        <button class="nav-btn" data-tab="stats-reports" onclick="switchTab('stats-reports')">
+          <span>📉 تقارير واحصائيات العمل</span>
         </button>
         <button class="nav-btn" data-tab="orders" onclick="switchTab('orders')">
           <span>📋 بيانات الطلب والعميل</span>
@@ -1244,6 +1377,13 @@
           <!-- Dynamic Time-Based Greeting -->
           <div class="banner-greeting-box" id="bannerGreeting">صباح الخير 🤚</div>
 
+          <!-- Owner & System Metadata inside Banner -->
+          <div class="banner-owner-meta">
+            <span class="banner-owner-pill">ESLAM AHMED</span>
+            <span class="banner-owner-pill">حقوق محفوظه 2026 خاضعه للمالك فقط</span>
+            <span class="banner-owner-pill">نظام احصائيات للعملاء منسقه</span>
+          </div>
+
           <!-- Background Company Logo -->
           <div class="cover-logo-bg" aria-hidden="true">
             <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
@@ -1275,11 +1415,11 @@
               </span>
               <span class="ticker-item">
                 <span>•</span>
-                <span>(TECHNICAL-24_SP2قسم )✨️</span>
+                <span>ESLAM AHMED — حقوق محفوظه 2026 خاضعه للمالك فقط</span>
               </span>
               <span class="ticker-item">
                 <span>•</span>
-                <span>(TECHNICAL-24_SP2قسم )✨️</span>
+                <span>نظام احصائيات للعملاء منسقه</span>
               </span>
             </div>
           </div>
@@ -1318,6 +1458,87 @@
           </div>
 
           <div class="kpi-grid" id="dashboardKpis"></div>
+        </section>
+
+        <!-- 1B. تقارير واحصائيات العمل -->
+        <section id="tab-stats-reports" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>تقارير واحصائيات العمل</h2>
+              <p>رسم بياني أعمدة لجميع الشهور، طباعة العملاء المنفذين، تصدير Excel منسق بدون تكرار، وطباعة حسب الشهر أو الأسبوع أو السنة</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span>📊 رسم بياني أعمدة لجميع الشهور (يناير – ديسمبر)</span>
+                <select id="statsChartYear" style="max-width:130px;padding:6px 10px;" onchange="renderStatsReportsPage()"></select>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:#0284c7;"></span>إجمالي الطلبات</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#16a34a;"></span>العملاء المنفذون (مكتمل)</span>
+              </div>
+            </div>
+
+            <div class="columns-chart-scroll">
+              <div class="columns-chart-board" id="allMonthsColumnChart"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>🖨️ أدوات الطباعة والتصدير المنسق</span>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="btn btn-sm btn-primary" onclick="printExecutedClients()">🖨️ طباعة جميع العملاء المنفذين للخدمة</button>
+                <button type="button" class="btn btn-sm btn-success" onclick="exportExecutedClientsExcel()">📊 تصدير شيت Excel منسق (بدون تكرار)</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="printPeriodSummary('month')">📅 طباعة الشهر</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="printPeriodSummary('week')">🗓️ طباعة الأسبوع</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="printPeriodSummary('year')">📆 طباعة السنة</button>
+              </div>
+            </div>
+
+            <div class="filter-bar" style="margin-bottom:14px;">
+              <div class="filter-item">
+                <label>تحديد الشهر (للطباعة الشهرية)</label>
+                <input type="month" id="statsPeriodMonth" onchange="renderStatsReportsPage()" />
+              </div>
+              <div class="filter-item">
+                <label>تحديد السنة (للطباعة السنوية)</label>
+                <select id="statsPeriodYear" onchange="renderStatsReportsPage()"></select>
+              </div>
+              <div class="filter-item">
+                <label>تاريخ مرجعي للأسبوع الحالي</label>
+                <input type="date" id="statsPeriodWeekRef" onchange="renderStatsReportsPage()" />
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="statsExecutedKpis"></div>
+
+            <div class="card-title" style="margin-top:8px;">
+              <span>قائمة العملاء المنفذين للخدمة (<span id="executedClientsCount">0</span>)</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>رقم INQ</th>
+                    <th>تاريخ التنفيذ</th>
+                    <th>اسم العميل</th>
+                    <th>رقم الجوال</th>
+                    <th>الحي / الموقع</th>
+                    <th>الخدمة المنفذة</th>
+                    <th>الفريق</th>
+                    <th>إجمالي الخدمة</th>
+                    <th>المدفوع</th>
+                    <th>المتبقي</th>
+                    <th>حالة التنفيذ</th>
+                  </tr>
+                </thead>
+                <tbody id="executedClientsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
         </section>
 
         <!-- 2. ORDERS & CLIENT DATA -->
@@ -2280,7 +2501,6 @@
         canvas.height = size;
         const ctx = canvas.getContext('2d');
 
-        // Rounded Square Background
         const r = 112;
         ctx.beginPath();
         ctx.moveTo(r, 0);
@@ -2301,12 +2521,10 @@
         ctx.fillStyle = grad;
         ctx.fill();
 
-        // Inner Subtle Border
         ctx.lineWidth = 8;
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
         ctx.stroke();
 
-        // Cityscape Skyline Silhouettes (🏙)
         const buildings = [
           { x: 108, y: 92, w: 48, h: 95, c: 'rgba(186, 230, 253, 0.88)' },
           { x: 168, y: 64, w: 58, h: 123, c: '#38bdf8' },
@@ -2321,7 +2539,6 @@
           ctx.fill();
         });
 
-        // White Van Body
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
         ctx.roundRect(96, 198, 265, 138, 16);
@@ -2330,13 +2547,11 @@
         ctx.roundRect(338, 240, 114, 96, 18);
         ctx.fill();
 
-        // Cab Window
         ctx.fillStyle = '#072642';
         ctx.beginPath();
         ctx.roundRect(374, 252, 58, 36, 8);
         ctx.fill();
 
-        // Wheels
         [184, 392].forEach(cx => {
           ctx.beginPath();
           ctx.arc(cx, 338, 28, 0, Math.PI * 2);
@@ -2347,13 +2562,11 @@
           ctx.stroke();
         });
 
-        // Text on Van
         ctx.fillStyle = '#0f4c81';
         ctx.font = '900 34px Arial, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('TECHNICAL-24', 228, 284);
 
-        // Bottom Pill Badge: SP2
         ctx.fillStyle = '#04182c';
         ctx.beginPath();
         ctx.roundRect(136, 394, 240, 68, 34);
@@ -2427,6 +2640,11 @@
       'تنظيف وتعقيم الخزانات'
     ];
 
+    const ARABIC_MONTH_NAMES = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+
     const ROLE_LABELS = {
       dept_head: 'مسؤول القسم (صلاحية كاملة)',
       cs: 'خدمة العملاء',
@@ -2452,7 +2670,7 @@
         </svg>
         <div>
           <h2 style="color:#093256;font-size:1.35rem;letter-spacing:0.5px;">TECHNICAL-24</h2>
-          <p style="color:#0f4c81;font-size:0.95rem;font-weight:800;">قسم SP2</p>
+          <p style="color:#0f4c81;font-size:0.95rem;font-weight:800;">قسم SP2 — ESLAM AHMED</p>
         </div>
       </div>
     `;
@@ -2510,9 +2728,13 @@
       return new Date().toISOString().slice(0, 10);
     }
 
-    function monthStartStr() {
+    function currentMonthStr() {
       const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function monthStartStr() {
+      return `${currentMonthStr()}-01`;
     }
 
     function createInitialState() {
@@ -2598,6 +2820,7 @@
       document.getElementById('sidebar').classList.remove('open');
 
       if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'stats-reports') renderStatsReportsPage();
       if (tabName === 'teams') renderTeams();
       if (tabName === 'reports') generateReport();
       if (tabName === 'search') runSearch();
@@ -2650,6 +2873,31 @@
         });
         if (prev) teamEditSel.value = prev;
       }
+
+      initStatsYearSelectors();
+    }
+
+    function initStatsYearSelectors() {
+      const yearsSet = new Set([String(new Date().getFullYear())]);
+      [...db.orders, ...db.executions, ...db.payments].forEach(rec => {
+        if (rec.date && /^\d{4}-\d{2}-\d{2}/.test(rec.date)) {
+          yearsSet.add(rec.date.slice(0, 4));
+        }
+      });
+      const sortedYears = Array.from(yearsSet).sort().reverse();
+      ['statsChartYear', 'statsPeriodYear'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = sortedYears.map(y => `<option value="${y}">${y}</option>`).join('');
+        el.value = prev && sortedYears.includes(prev) ? prev : sortedYears[0];
+      });
+
+      const mInput = document.getElementById('statsPeriodMonth');
+      if (mInput && !mInput.value) mInput.value = currentMonthStr();
+
+      const wInput = document.getElementById('statsPeriodWeekRef');
+      if (wInput && !wInput.value) wInput.value = todayStr();
     }
 
     function updateDatalist() {
@@ -2703,6 +2951,330 @@
     function printGeneralSection() {
       document.body.classList.remove('printing-client-sheet');
       window.print();
+    }
+
+    /* ================= تقارير واحصائيات العمل ================= */
+    function getExecutedClientsList() {
+      const completedExecs = db.executions.filter(e => e.status === 'مكتمل');
+      const seen = new Set();
+      const list = [];
+
+      completedExecs.forEach(ex => {
+        const cleanId = String(ex.orderId || '').trim().toUpperCase();
+        const key = cleanId || ex.id;
+        if (seen.has(key)) return;
+        seen.add(key);
+
+        const ord = db.orders.find(o => String(o.id || '').trim().toUpperCase() === cleanId) || {};
+        const pay = db.payments.find(p => String(p.orderId || '').trim().toUpperCase() === cleanId) || {};
+        const total = Number(pay.total || ex.value || 0);
+        const paid = Number(pay.paid || 0);
+        const remaining = Math.max(0, total - paid);
+
+        list.push({
+          orderId: cleanId || '-',
+          date: ex.date || ord.date || '-',
+          client: ex.client || ord.clientName || '-',
+          phone: ord.phone || '-',
+          location: ord.location || '-',
+          service: ex.service || ord.service || '-',
+          team: ex.team || '-',
+          total,
+          paid,
+          remaining,
+          status: ex.status || 'مكتمل'
+        });
+      });
+
+      return list;
+    }
+
+    function renderAllMonthsColumnChart() {
+      const board = document.getElementById('allMonthsColumnChart');
+      if (!board) return;
+      const year = document.getElementById('statsChartYear')?.value || String(new Date().getFullYear());
+
+      const monthlyStats = ARABIC_MONTH_NAMES.map((label, idx) => {
+        const prefix = `${year}-${String(idx + 1).padStart(2, '0')}`;
+        const ordersCount = db.orders.filter(o => (o.date || '').startsWith(prefix)).length;
+        const completedCount = db.executions.filter(e => e.status === 'مكتمل' && (e.date || '').startsWith(prefix)).length;
+        return { label, ordersCount, completedCount };
+      });
+
+      const maxVal = Math.max(
+        1,
+        ...monthlyStats.map(m => Math.max(m.ordersCount, m.completedCount))
+      );
+
+      board.innerHTML = monthlyStats.map(m => {
+        const hOrders = Math.max(6, Math.round((m.ordersCount / maxVal) * 165));
+        const hDone = Math.max(6, Math.round((m.completedCount / maxVal) * 165));
+        return `
+          <div class="month-col-group" title="${m.label} ${year}: إجمالي الطلبات ${m.ordersCount} | المكتملة ${m.completedCount}">
+            <div class="month-col-val">ط:${m.ordersCount} | م:${m.completedCount}</div>
+            <div class="bars-pair">
+              <div class="bar-item bar-orders" style="height:${hOrders}px;"></div>
+              <div class="bar-item bar-completed" style="height:${hDone}px;"></div>
+            </div>
+            <div class="month-col-label">${m.label}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStatsReportsPage() {
+      initStatsYearSelectors();
+      renderAllMonthsColumnChart();
+
+      const execList = getExecutedClientsList();
+      const totalExecValue = execList.reduce((s, r) => s + r.total, 0);
+      const totalExecPaid = execList.reduce((s, r) => s + r.paid, 0);
+      const totalExecRem = execList.reduce((s, r) => s + r.remaining, 0);
+
+      document.getElementById('statsExecutedKpis').innerHTML = `
+        <div class="kpi-card success">
+          <div class="kpi-label">إجمالي العملاء المنفذين</div>
+          <div class="kpi-value">${execList.length}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">قيمة الأعمال المنفذة</div>
+          <div class="kpi-value">${formatMoney(totalExecValue)}</div>
+        </div>
+        <div class="kpi-card success">
+          <div class="kpi-label">المحصل من العملاء المنفذين</div>
+          <div class="kpi-value">${formatMoney(totalExecPaid)}</div>
+        </div>
+        <div class="kpi-card danger">
+          <div class="kpi-label">المتبقي على العملاء المنفذين</div>
+          <div class="kpi-value">${formatMoney(totalExecRem)}</div>
+        </div>
+      `;
+
+      document.getElementById('executedClientsCount').textContent = execList.length;
+      const body = document.getElementById('executedClientsTableBody');
+      if (!execList.length) {
+        body.innerHTML = '<tr><td colspan="11" class="empty-row">لا يوجد عملاء منفذون بحالة "مكتمل" حتى الآن</td></tr>';
+        return;
+      }
+
+      body.innerHTML = execList.map(r => `
+        <tr>
+          <td><strong>${r.orderId}</strong></td>
+          <td>${r.date}</td>
+          <td><strong>${r.client}</strong></td>
+          <td>${r.phone}</td>
+          <td>${r.location}</td>
+          <td>${r.service}</td>
+          <td>${r.team}</td>
+          <td><strong>${formatMoney(r.total)}</strong></td>
+          <td style="color:var(--success);font-weight:800;">${formatMoney(r.paid)}</td>
+          <td style="color:var(--danger);font-weight:800;">${formatMoney(r.remaining)}</td>
+          <td>${statusBadge(r.status)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function printExecutedClients() {
+      const list = getExecutedClientsList();
+      if (!list.length) {
+        showToast('لا يوجد عملاء منفذون للطباعة');
+        return;
+      }
+
+      const sumTotal = list.reduce((s, r) => s + r.total, 0);
+      const sumPaid = list.reduce((s, r) => s + r.paid, 0);
+      const sumRem = list.reduce((s, r) => s + r.remaining, 0);
+
+      triggerSheetPrint(`
+        <div class="print-sheet">
+          <div class="print-header">
+            ${PRINT_COMPANY_BRAND_HTML}
+            <div style="text-align:left;">
+              <div class="badge b-green" style="font-size:0.95rem;padding:6px 14px;">كشف العملاء المنفذين للخدمة</div>
+              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">العدد الإجمالي: ${list.length} عميل</div>
+            </div>
+          </div>
+          <div class="print-section-title">جميع العملاء المنفذين للخدمة</div>
+          <table class="print-list-table">
+            <thead>
+              <tr>
+                <th>رقم INQ</th>
+                <th>التاريخ</th>
+                <th>اسم العميل</th>
+                <th>الجوال</th>
+                <th>الحي</th>
+                <th>الخدمة</th>
+                <th>الفريق</th>
+                <th>الإجمالي</th>
+                <th>المدفوع</th>
+                <th>المتبقي</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(r => `
+                <tr>
+                  <td><strong>${r.orderId}</strong></td>
+                  <td>${r.date}</td>
+                  <td>${r.client}</td>
+                  <td>${r.phone}</td>
+                  <td>${r.location}</td>
+                  <td>${r.service}</td>
+                  <td>${r.team}</td>
+                  <td>${formatMoney(r.total)}</td>
+                  <td>${formatMoney(r.paid)}</td>
+                  <td>${formatMoney(r.remaining)}</td>
+                </tr>
+              `).join('')}
+              <tr>
+                <td colspan="7"><strong>الإجمالي الكلي</strong></td>
+                <td><strong>${formatMoney(sumTotal)}</strong></td>
+                <td><strong>${formatMoney(sumPaid)}</strong></td>
+                <td><strong>${formatMoney(sumRem)}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="print-footer-sign">ESLAM AHMED — حقوق محفوظه 2026 خاضعه للمالك فقط</div>
+        </div>
+      `);
+    }
+
+    function exportExecutedClientsExcel() {
+      const list = getExecutedClientsList();
+      if (!list.length) {
+        showToast('لا يوجد عملاء منفذون لتصديرهم');
+        return;
+      }
+
+      const seen = new Set();
+      const rows = [];
+      list.forEach(r => {
+        const idKey = String(r.orderId || '').trim().toUpperCase();
+        if (idKey && seen.has(idKey)) return;
+        if (idKey) seen.add(idKey);
+        rows.push({
+          'رقم INQ': r.orderId,
+          'اسم العميل': r.client,
+          'رقم الجوال': r.phone,
+          'الحي': r.location,
+          'الخدمة': r.service,
+          'حالة التنفيذ': r.status,
+          'إجمالي الخدمة': r.total,
+          'المدفوع': r.paid,
+          'المتبقي': r.remaining,
+          'حالة الدفع': r.remaining === 0 && r.total > 0 ? 'مدفوع بالكامل' : (r.paid > 0 ? 'مدفوع جزئياً' : 'غير مدفوع')
+        });
+      });
+
+      downloadXLSX(rows, 'العملاء_المنفذون_SP2_منسق.xlsx');
+    }
+
+    function getPeriodBounds(periodType) {
+      if (periodType === 'month') {
+        const mVal = document.getElementById('statsPeriodMonth')?.value || currentMonthStr();
+        const [y, m] = mVal.split('-').map(Number);
+        const lastDay = new Date(y, m, 0).getDate();
+        return {
+          title: `تقرير شهر ${mVal}`,
+          from: `${mVal}-01`,
+          to: `${mVal}-${String(lastDay).padStart(2, '0')}`
+        };
+      }
+
+      if (periodType === 'year') {
+        const yVal = document.getElementById('statsPeriodYear')?.value || String(new Date().getFullYear());
+        return {
+          title: `تقرير سنة ${yVal}`,
+          from: `${yVal}-01-01`,
+          to: `${yVal}-12-31`
+        };
+      }
+
+      const refStr = document.getElementById('statsPeriodWeekRef')?.value || todayStr();
+      const refDate = new Date(refStr + 'T00:00:00');
+      const dayOfWeek = refDate.getDay();
+      const startDate = new Date(refDate);
+      startDate.setDate(refDate.getDate() - dayOfWeek);
+      const endDate = new Date(startDate);
+      endDate.setDate(startDate.getDate() + 6);
+
+      const fmt = d => d.toISOString().slice(0, 10);
+      return {
+        title: `تقرير الأسبوع (${fmt(startDate)} إلى ${fmt(endDate)})`,
+        from: fmt(startDate),
+        to: fmt(endDate)
+      };
+    }
+
+    function printPeriodSummary(periodType) {
+      const bounds = getPeriodBounds(periodType);
+      const periodOrders = db.orders.filter(o => inRange(o.date, bounds.from, bounds.to));
+      const periodExecs = db.executions.filter(e => inRange(e.date, bounds.from, bounds.to));
+      const periodPayments = db.payments.filter(p => inRange(p.date, bounds.from, bounds.to));
+
+      const completedCount = periodExecs.filter(e => e.status === 'مكتمل').length;
+      const salesSum = periodPayments.reduce((s, p) => s + Number(p.total || 0), 0);
+      const collectedSum = periodPayments.reduce((s, p) => s + Number(p.paid || 0), 0);
+      const remSum = periodPayments.reduce((s, p) => s + Math.max(0, Number(p.total || 0) - Number(p.paid || 0)), 0);
+
+      triggerSheetPrint(`
+        <div class="print-sheet">
+          <div class="print-header">
+            ${PRINT_COMPANY_BRAND_HTML}
+            <div style="text-align:left;">
+              <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">${bounds.title}</div>
+              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">الفترة: ${bounds.from} إلى ${bounds.to}</div>
+            </div>
+          </div>
+
+          <div class="print-section-title">ملخص الإحصائيات خلال الفترة</div>
+          <table class="print-grid">
+            <tr>
+              <th>إجمالي الطلبات</th>
+              <td><strong>${periodOrders.length}</strong></td>
+              <th>الأعمال المكتملة</th>
+              <td><strong style="color:#15803d;">${completedCount}</strong></td>
+            </tr>
+            <tr>
+              <th>إجمالي المبيعات</th>
+              <td><strong>${formatMoney(salesSum)}</strong></td>
+              <th>إجمالي التحصيل</th>
+              <td><strong style="color:#15803d;">${formatMoney(collectedSum)}</strong></td>
+            </tr>
+            <tr>
+              <th>المبالغ المتبقية</th>
+              <td colspan="3"><strong style="color:#b91c1c;">${formatMoney(remSum)}</strong></td>
+            </tr>
+          </table>
+
+          <div class="print-section-title">الطلبات المسجلة خلال ${bounds.title}</div>
+          <table class="print-list-table">
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>التاريخ</th>
+                <th>العميل</th>
+                <th>الجوال</th>
+                <th>الحي</th>
+                <th>الخدمة</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${periodOrders.length ? periodOrders.map(o => `
+                <tr>
+                  <td><strong>${o.id}</strong></td>
+                  <td>${o.date || '-'}</td>
+                  <td>${o.clientName || '-'}</td>
+                  <td>${o.phone || '-'}</td>
+                  <td>${o.location || '-'}</td>
+                  <td>${o.service || '-'}</td>
+                </tr>
+              `).join('') : '<tr><td colspan="6" class="empty-row">لا توجد طلبات في هذه الفترة</td></tr>'}
+            </tbody>
+          </table>
+
+          <div class="print-footer-sign">ESLAM AHMED — حقوق محفوظه 2026 خاضعه للمالك فقط</div>
+        </div>
+      `);
     }
 
     // DASHBOARD
@@ -2848,7 +3420,7 @@
               `).join('')}
             </tbody>
           </table>
-          <div class="print-footer-sign">تم بواسطه  ESLAM MARZOUK</div>
+          <div class="print-footer-sign">ESLAM AHMED — حقوق محفوظه 2026 خاضعه للمالك فقط</div>
         </div>
       `);
     }
@@ -3006,7 +3578,7 @@
               <td colspan="3">${o.details || '-'}</td>
             </tr>
           </table>
-          <div class="print-footer-sign">تم بواسطه  ESLAM MARZOUK</div>
+          <div class="print-footer-sign">ESLAM AHMED — حقوق محفوظه 2026 خاضعه للمالك فقط</div>
         </div>
       `);
     }
@@ -3147,7 +3719,7 @@
               <td colspan="3">${x.result || '-'}</td>
             </tr>
           </table>
-          <div class="print-footer-sign">تم بواسطه  ESLAM MARZOUK</div>
+          <div class="print-footer-sign">ESLAM AHMED — حقوق محفوظه 2026 خاضعه للمالك فقط</div>
         </div>
       `);
     }
@@ -3435,7 +4007,7 @@
           </table>
 
           <div class="print-footer-sign">
-            تم بواسطه  ESLAM MARZOUK
+            ESLAM AHMED — حقوق محفوظه 2026 خاضعه للمالك فقط
           </div>
         </div>
       `);
@@ -3515,6 +4087,7 @@
       saveDB();
       renderExecutions();
       if (document.getElementById('tab-teams').classList.contains('active')) renderTeams();
+      if (document.getElementById('tab-stats-reports').classList.contains('active')) renderStatsReportsPage();
       resetExecutionForm();
       showToast('تم حفظ بيانات التنفيذ');
     }
@@ -3548,6 +4121,7 @@
       saveDB();
       renderExecutions();
       if (document.getElementById('tab-teams').classList.contains('active')) renderTeams();
+      if (document.getElementById('tab-stats-reports').classList.contains('active')) renderStatsReportsPage();
       showToast('تم حذف سجل التنفيذ');
     }
 
@@ -3598,7 +4172,7 @@
               <td colspan="3">${x.reason || 'لا يوجد'}</td>
             </tr>
           </table>
-          <div class="print-footer-sign">تم بواسطه  ESLAM MARZOUK</div>
+          <div class="print-footer-sign">ESLAM AHMED — حقوق محفوظه 2026 خاضعه للمالك فقط</div>
         </div>
       `);
     }
@@ -3751,7 +4325,7 @@
               <td colspan="3">${x.deptNotes || '-'}</td>
             </tr>
           </table>
-          <div class="print-footer-sign">تم بواسطه  ESLAM MARZOUK</div>
+          <div class="print-footer-sign">ESLAM AHMED — حقوق محفوظه 2026 خاضعه للمالك فقط</div>
         </div>
       `);
     }
@@ -3936,7 +4510,7 @@
               <td><strong>${inv}</strong></td>
             </tr>
           </table>
-          <div class="print-footer-sign">تم بواسطه  ESLAM MARZOUK</div>
+          <div class="print-footer-sign">ESLAM AHMED — حقوق محفوظه 2026 خاضعه للمالك فقط</div>
         </div>
       `);
     }
@@ -4370,7 +4944,7 @@
         'حالة الدفع'
       ];
 
-      const bannerRow = ['TECHNICAL-24 | قسم SP2 – كشف الطلبات والمدفوعات', '', '', '', '', '', '', '', '', ''];
+      const bannerRow = ['TECHNICAL-24 | قسم SP2 – ESLAM AHMED (حقوق محفوظه 2026)', '', '', '', '', '', '', '', '', ''];
       const dataMatrix = [
         bannerRow,
         headers,
@@ -4379,25 +4953,26 @@
 
       const ws = XLSX.utils.aoa_to_sheet(dataMatrix);
 
-      // Merge top blue banner across all 10 columns
       ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: headers.length - 1 } }];
 
-      // Column widths
       ws['!cols'] = [
-        { wch: 15 },
-        { wch: 24 },
         { wch: 16 },
+        { wch: 26 },
         { wch: 18 },
-        { wch: 28 },
+        { wch: 20 },
+        { wch: 30 },
+        { wch: 20 },
         { wch: 18 },
         { wch: 16 },
-        { wch: 15 },
-        { wch: 15 },
-        { wch: 18 }
+        { wch: 16 },
+        { wch: 20 }
       ];
 
-      // Row heights
-      ws['!rows'] = [{ hpt: 32 }, { hpt: 25 }];
+      ws['!rows'] = [
+        { hpt: 34 },
+        { hpt: 28 },
+        ...rows.map(() => ({ hpt: 24 }))
+      ];
 
       const borderStyle = {
         top: { style: 'thin', color: { rgb: 'CBD5E1' } },
@@ -4406,18 +4981,16 @@
         right: { style: 'thin', color: { rgb: 'CBD5E1' } }
       };
 
-      // Style Row 0 (Main Blue Banner)
       for (let c = 0; c < headers.length; c++) {
         const cellAddr = XLSX.utils.encode_cell({ r: 0, c });
         if (!ws[cellAddr]) ws[cellAddr] = { t: 's', v: '' };
         ws[cellAddr].s = {
           fill: { fgColor: { rgb: '0F4C81' } },
           font: { name: 'Arial', sz: 14, bold: true, color: { rgb: 'FFFFFF' } },
-          alignment: { horizontal: 'center', vertical: 'center' }
+          alignment: { horizontal: 'center', vertical: 'center', wrapText: true }
         };
       }
 
-      // Style Row 1 (Column Headers - Blue Accent)
       for (let c = 0; c < headers.length; c++) {
         const cellAddr = XLSX.utils.encode_cell({ r: 1, c });
         if (!ws[cellAddr]) continue;
@@ -4429,12 +5002,15 @@
         };
       }
 
-      // Style Data Rows
       for (let r = 2; r < dataMatrix.length; r++) {
         const isEven = r % 2 === 0;
         for (let c = 0; c < headers.length; c++) {
           const cellAddr = XLSX.utils.encode_cell({ r, c });
           if (!ws[cellAddr]) ws[cellAddr] = { t: 's', v: '' };
+          const isCurrencyCol = c === 6 || c === 7 || c === 8;
+          if (isCurrencyCol && typeof ws[cellAddr].v === 'number') {
+            ws[cellAddr].z = '#,##0.00';
+          }
           ws[cellAddr].s = {
             fill: { fgColor: { rgb: isEven ? 'F8FAFC' : 'FFFFFF' } },
             font: { name: 'Arial', sz: 11, bold: c === 0, color: { rgb: '0F172A' } },
@@ -4514,6 +5090,7 @@
       updateCounts();
       updateDatalist();
       renderDashboard();
+      renderStatsReportsPage();
       renderOrders();
       renderInquiries();
       renderInspections();
