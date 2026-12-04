@@ -112,6 +112,67 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
+    .banner-top-right {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(7, 38, 66, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+
+    .verified-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .online-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: #bae6fd;
+      padding-right: 4px;
+      border-right: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .online-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+      display: inline-block;
+    }
+
+    .banner-top-left {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      z-index: 2;
+      background: rgba(7, 38, 66, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      direction: ltr;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(4px);
+    }
+
     .cover-logo-bg {
       position: absolute;
       inset: 0;
@@ -623,6 +684,12 @@
       margin-bottom: 18px;
     }
 
+    .print-brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .print-section-title {
       background: #e6f0fa;
       color: #093256;
@@ -692,8 +759,22 @@
       }
 
       .cover-banner {
-        min-height: 120px;
-        padding: 18px;
+        min-height: 135px;
+        padding: 46px 14px 18px;
+      }
+
+      .banner-top-right {
+        top: 10px;
+        right: 10px;
+        font-size: 0.74rem;
+        padding: 4px 9px;
+      }
+
+      .banner-top-left {
+        top: 10px;
+        left: 10px;
+        font-size: 0.74rem;
+        padding: 4px 9px;
       }
     }
 
@@ -794,6 +875,22 @@
 
       <!-- Clean Cover Banner with Company Logo -->
       <div class="cover-banner" id="coverBanner">
+        <div class="banner-top-right">
+          <span>مسئول القسم : مهندس موسي</span>
+          <span class="verified-icon" title="موثق">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" fill="#1d9bf0"/>
+              <path d="M7.5 12.2L10.5 15.2L16.8 8.9" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="online-status">
+            <span class="online-dot"></span>
+            <span>متصل</span>
+          </span>
+        </div>
+
+        <div class="banner-top-left" id="bannerClock">--:--:-- --</div>
+
         <div class="cover-logo-bg" aria-hidden="true">
           <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
             <!-- Speed lines -->
@@ -1810,6 +1907,41 @@
       management: 'الإدارة'
     };
 
+    const PRINT_COMPANY_BRAND_HTML = `
+      <div class="print-brand-box">
+        <svg viewBox="0 0 520 260" width="95" height="48" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="38" width="95" height="12" rx="6" fill="#0284c7"/>
+          <rect x="5" y="62" width="110" height="12" rx="6" fill="#0284c7"/>
+          <rect x="35" y="86" width="80" height="12" rx="6" fill="#0284c7"/>
+          <rect x="15" y="110" width="100" height="12" rx="6" fill="#0284c7"/>
+          <path d="M110 28 H375 C386 28 395 37 395 48 V75 H448 C462 75 475 84 481 97 L496 130 C499 136 500 142 500 149 V172 C500 180 493 187 485 187 H468 A40 40 0 0 0 388 187 H242 A40 40 0 0 0 162 187 H125 C116 187 110 180 110 172 Z" fill="#0f4c81"/>
+          <path d="M408 88 H446 C454 88 461 93 465 100 L476 122 H408 Z" fill="#072642"/>
+          <circle cx="202" cy="187" r="31" fill="#072642" stroke="#38bdf8" stroke-width="10"/>
+          <circle cx="428" cy="187" r="31" fill="#072642" stroke="#38bdf8" stroke-width="10"/>
+          <path d="M235 52 A22 22 0 0 0 215 84 L268 137 A12 12 0 0 0 285 120 L232 67 A22 22 0 0 0 235 52 Z" fill="#84cc16"/>
+          <path d="M262 74 L284 54 L306 76 L278 102 C271 108 260 107 254 100 L248 93 C243 87 244 78 250 73 Z" fill="#ffffff"/>
+          <text x="255" y="152" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="24" letter-spacing="1.5">TECHNICAL-24</text>
+          <text x="260" y="248" text-anchor="middle" fill="#0f4c81" font-family="Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="2">TECHNICAL-24</text>
+        </svg>
+        <div>
+          <h2 style="color:#093256;font-size:1.35rem;letter-spacing:0.5px;">TECHNICAL-24</h2>
+          <p style="color:#0f4c81;font-size:0.95rem;font-weight:800;">قسم SP2</p>
+        </div>
+      </div>
+    `;
+
+    function updateBannerClock() {
+      const clockEl = document.getElementById('bannerClock');
+      if (!clockEl) return;
+      const now = new Date();
+      clockEl.textContent = now.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+    }
+
     function enforceDigitsOnly(input) {
       input.value = input.value.replace(/[^0-9]/g, '');
     }
@@ -2058,10 +2190,7 @@
       triggerSheetPrint(`
         <div class="print-sheet">
           <div class="print-header">
-            <div>
-              <h2>التقرير الشامل للعميل – قسم SP2</h2>
-              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
-            </div>
+            ${PRINT_COMPANY_BRAND_HTML}
             <div style="text-align:left;">
               <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${orderId}</div>
               <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">رقم الفاتورة: ${pay?.ref || buildInvoiceNumberFromOrder(orderId)}</div>
@@ -2391,10 +2520,7 @@
       triggerSheetPrint(`
         <div class="print-sheet">
           <div class="print-header">
-            <div>
-              <h2>بطاقة بيانات الطلب والعميل – قسم SP2</h2>
-              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
-            </div>
+            ${PRINT_COMPANY_BRAND_HTML}
             <div style="text-align:left;">
               <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${o.id}</div>
             </div>
@@ -2455,7 +2581,7 @@
             <div class="action-group">
               <button class="btn btn-sm btn-danger" onclick="deleteOrder('${o.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editOrder('${o.id}')">تعديل</button>
-              <button class="btn btn-sm btn-primary" onclick="printOrderOnly('${o.id}')">طباعة القسم</button>
+              <button class="btn btn-sm btn-primary" onclick="printOrderOnly('${o.id}')">طباعة</button>
               <button class="btn btn-sm btn-success" onclick="printFullClientReport('${o.id}')">طباعة كاملة</button>
             </div>
           </td>
@@ -2534,10 +2660,7 @@
       triggerSheetPrint(`
         <div class="print-sheet">
           <div class="print-header">
-            <div>
-              <h2>بطاقة استفسار عميل (Inquiry) – قسم SP2</h2>
-              <p style="color:#475569;font-size:0.9rem;">Technical 24</p>
-            </div>
+            ${PRINT_COMPANY_BRAND_HTML}
             <div style="text-align:left;">
               <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">التاريخ: ${x.date || '-'}</div>
             </div>
@@ -2889,7 +3012,7 @@
             <div class="action-group">
               <button class="btn btn-sm btn-danger" onclick="deleteInspection('${x.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editInspection('${x.id}')">تعديل</button>
-              <button class="btn btn-sm btn-primary" onclick="printInspectionSheet('${x.id}')">طباعة القسم</button>
+              <button class="btn btn-sm btn-primary" onclick="printInspectionSheet('${x.id}')">طباعة</button>
               <button class="btn btn-sm btn-success" onclick="printFullClientReport('${x.orderId}')">طباعة كاملة</button>
             </div>
           </td>
@@ -3051,7 +3174,7 @@
             <div class="action-group">
               <button class="btn btn-sm btn-danger" onclick="deleteExecution('${x.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editExecution('${x.id}')">تعديل</button>
-              <button class="btn btn-sm btn-primary" onclick="printExecutionOnly('${x.id}')">طباعة القسم</button>
+              <button class="btn btn-sm btn-primary" onclick="printExecutionOnly('${x.id}')">طباعة</button>
               <button class="btn btn-sm btn-success" onclick="printFullClientReport('${x.orderId}')">طباعة كاملة</button>
             </div>
           </td>
@@ -3225,7 +3348,7 @@
             <div class="action-group">
               <button class="btn btn-sm btn-danger" onclick="deleteCsRecord('${x.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editCsRecord('${x.id}')">تعديل</button>
-              <button class="btn btn-sm btn-primary" onclick="printCsOnly('${x.id}')">طباعة القسم</button>
+              <button class="btn btn-sm btn-primary" onclick="printCsOnly('${x.id}')">طباعة</button>
               <button class="btn btn-sm btn-success" onclick="printFullClientReport('${x.orderId}')">طباعة كاملة</button>
             </div>
           </td>
@@ -3399,7 +3522,7 @@
               <div class="action-group">
                 <button class="btn btn-sm btn-danger" onclick="deletePayment('${p.id}')">حذف</button>
                 <button class="btn btn-sm btn-outline" onclick="editPayment('${p.id}')">تعديل</button>
-                <button class="btn btn-sm btn-primary" onclick="printPaymentOnly('${p.id}')">طباعة القسم</button>
+                <button class="btn btn-sm btn-primary" onclick="printPaymentOnly('${p.id}')">طباعة</button>
                 <button class="btn btn-sm btn-success" onclick="printFullClientReport('${p.orderId}')">طباعة كاملة</button>
               </div>
             </td>
@@ -3488,7 +3611,7 @@
             <div class="action-group">
               <button class="btn btn-sm btn-danger" onclick="deleteExecution('${j.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editExecution('${j.id}')">تعديل</button>
-              <button class="btn btn-sm btn-primary" onclick="printExecutionOnly('${j.id}')">طباعة القسم</button>
+              <button class="btn btn-sm btn-primary" onclick="printExecutionOnly('${j.id}')">طباعة</button>
               <button class="btn btn-sm btn-success" onclick="printFullClientReport('${j.orderId}')">طباعة كاملة</button>
             </div>
           </td>
@@ -3853,6 +3976,8 @@
 
     // INIT
     (function init() {
+      updateBannerClock();
+      setInterval(updateBannerClock, 1000);
       populateSelects();
       renderAll();
     })();
