@@ -88,35 +88,6 @@
       opacity: 0.88;
     }
 
-    .topbar-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .role-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-    }
-
-    .role-box select {
-      background: #fff;
-      color: var(--text);
-      border: none;
-      border-radius: 7px;
-      padding: 5px 10px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
     .menu-toggle {
       display: none;
       background: rgba(255, 255, 255, 0.16);
@@ -129,8 +100,10 @@
       cursor: pointer;
     }
 
-    /* Large Cover Banner */
+    /* Large Cover Banner with Company Logo Watermark */
     .cover-banner {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(125deg, #072642 0%, #0f4c81 55%, #0284c7 100%);
       color: #fff;
       border-radius: 18px;
@@ -143,6 +116,30 @@
       justify-content: space-between;
       gap: 20px;
       border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .cover-logo-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.14;
+    }
+
+    .cover-logo-bg svg {
+      width: 440px;
+      max-width: 85%;
+      height: auto;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+    }
+
+    .cover-main,
+    .cover-clock-box {
+      position: relative;
+      z-index: 1;
     }
 
     .cover-main h2 {
@@ -170,26 +167,29 @@
     }
 
     .cover-clock-box {
-      background: rgba(9, 32, 56, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(9, 32, 56, 0.62);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 16px;
-      padding: 16px 22px;
+      padding: 16px 24px;
       text-align: center;
-      min-width: 225px;
+      min-width: 245px;
     }
 
     .cover-clock-time {
-      font-size: 1.9rem;
+      font-size: 1.95rem;
       font-weight: 800;
       letter-spacing: 1px;
       line-height: 1.2;
       direction: ltr;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     .cover-clock-date {
       font-size: 0.86rem;
-      opacity: 0.9;
+      opacity: 0.92;
       margin-top: 6px;
+      direction: ltr;
     }
 
     /* Layout */
@@ -655,7 +655,7 @@
       animation: fadeIn 0.2s ease;
     }
 
-    /* Printable Client Record Sheet */
+    /* Printable Sheet */
     #printableClientSheet {
       display: none;
     }
@@ -784,19 +784,7 @@
       <div class="brand-badge">SP2</div>
       <div class="brand-title">
         <h1>إدارة ومتابعة قسم SP2 – Technical 24</h1>
-        <p id="activeRoleBanner">المستخدم الحالي: مسؤول القسم (صلاحية كاملة)</p>
-      </div>
-    </div>
-
-    <div class="topbar-controls">
-      <div class="role-box">
-        <label for="roleSelect">الصلاحية:</label>
-        <select id="roleSelect" onchange="changeRole(this.value)">
-          <option value="dept_head">مسؤول القسم</option>
-          <option value="cs">خدمة العملاء</option>
-          <option value="team_lead">قائد فريق</option>
-          <option value="management">الإدارة</option>
-        </select>
+        <p id="activeRoleBanner">مسئول القسم : موسي | نظام الإدارة والمتابعة</p>
       </div>
     </div>
   </header>
@@ -854,8 +842,31 @@
     <!-- Main Content -->
     <main class="main">
 
-      <!-- Large Cover Banner with Clock & Supervisor -->
+      <!-- Large Cover Banner with Company Logo Watermark & English 12h Clock -->
       <div class="cover-banner">
+        <div class="cover-logo-bg" aria-hidden="true">
+          <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
+            <!-- Speed lines -->
+            <rect x="20" y="38" width="95" height="12" rx="6" fill="#38bdf8"/>
+            <rect x="5" y="62" width="110" height="12" rx="6" fill="#38bdf8"/>
+            <rect x="35" y="86" width="80" height="12" rx="6" fill="#38bdf8"/>
+            <rect x="15" y="110" width="100" height="12" rx="6" fill="#38bdf8"/>
+            <!-- Van body -->
+            <path d="M110 28 H375 C386 28 395 37 395 48 V75 H448 C462 75 475 84 481 97 L496 130 C499 136 500 142 500 149 V172 C500 180 493 187 485 187 H468 A40 40 0 0 0 388 187 H242 A40 40 0 0 0 162 187 H125 C116 187 110 180 110 172 Z" fill="#1d70b8"/>
+            <!-- Cab window -->
+            <path d="M408 88 H446 C454 88 461 93 465 100 L476 122 H408 Z" fill="#072642"/>
+            <!-- Wheels -->
+            <circle cx="202" cy="187" r="31" fill="#072642" stroke="#38bdf8" stroke-width="10"/>
+            <circle cx="428" cy="187" r="31" fill="#072642" stroke="#38bdf8" stroke-width="10"/>
+            <!-- Wrench & Hand icon -->
+            <path d="M235 52 A22 22 0 0 0 215 84 L268 137 A12 12 0 0 0 285 120 L232 67 A22 22 0 0 0 235 52 Z" fill="#84cc16"/>
+            <path d="M262 74 L284 54 L306 76 L278 102 C271 108 260 107 254 100 L248 93 C243 87 244 78 250 73 Z" fill="#ffffff"/>
+            <!-- Brand Text -->
+            <text x="255" y="152" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="24" letter-spacing="1.5">TECHNICAL-24</text>
+            <text x="260" y="248" text-anchor="middle" fill="#38bdf8" font-family="Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="2">TECHNICAL-24</text>
+          </svg>
+        </div>
+
         <div class="cover-main">
           <h2>نظام إدارة ومتابعة قسم SP2 – Technical 24</h2>
           <p>متابعة الطلبات، الاستفسارات، المعاينات، التنفيذ، خدمة العملاء، التحصيل، والفرق الثلاثة</p>
@@ -863,8 +874,9 @@
             <span>مسئول القسم : موسي</span>
           </div>
         </div>
+
         <div class="cover-clock-box">
-          <div class="cover-clock-time" id="liveClockTime">--:--:--</div>
+          <div class="cover-clock-time" id="liveClockTime">--:--:-- AM</div>
           <div class="cover-clock-date" id="liveClockDate"></div>
         </div>
       </div>
@@ -922,7 +934,7 @@
             <input type="hidden" id="orderEditOriginalId" />
             <div class="form-grid">
               <div class="form-group">
-                <label>1. رقم الطلب (INQ + أرقام فقط) *</label>
+                <label>1. رقم الطلب (INQ) *</label>
                 <div class="inq-input-wrap">
                   <span class="inq-prefix">INQ</span>
                   <input type="text" id="ordIdNum" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this); syncInvoiceFromOrder();" />
@@ -1096,12 +1108,15 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span id="inspFormTitle">إضافة معاينة جديدة</span></div>
+          <div class="card-title">
+            <span id="inspFormTitle">إضافة معاينة جديدة</span>
+            <span class="badge b-blue" id="inspEditBadge" style="display:none;">وضع التعديل</span>
+          </div>
           <form id="inspectionForm" onsubmit="saveInspection(event)">
             <input type="hidden" id="inspEditId" />
             <div class="form-grid">
               <div class="form-group">
-                <label>رقم الطلب (INQ + أرقام فقط) *</label>
+                <label>رقم الطلب (INQ) *</label>
                 <div class="inq-input-wrap">
                   <span class="inq-prefix">INQ</span>
                   <input type="text" id="inspOrderIdNum" list="ordersDatalist" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
@@ -1171,7 +1186,7 @@
               </div>
             </div>
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary">حفظ المعاينة</button>
+              <button type="submit" class="btn btn-primary" id="inspSubmitBtn">حفظ المعاينة</button>
               <button type="button" class="btn btn-outline" onclick="resetInspectionForm()">تفريغ الحقول</button>
             </div>
           </form>
@@ -1193,7 +1208,7 @@
                   <th>السعر المقدم</th>
                   <th>الحالة</th>
                   <th>المرفقات</th>
-                  <th>إجراءات</th>
+                  <th>إجراءات (تعديل / حذف / طباعة)</th>
                 </tr>
               </thead>
               <tbody id="inspectionTableBody"></tbody>
@@ -1217,7 +1232,7 @@
             <input type="hidden" id="execEditId" />
             <div class="form-grid">
               <div class="form-group">
-                <label>رقم الطلب (INQ + أرقام فقط) *</label>
+                <label>رقم الطلب (INQ) *</label>
                 <div class="inq-input-wrap">
                   <span class="inq-prefix">INQ</span>
                   <input type="text" id="execOrderIdNum" list="ordersDatalist" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
@@ -1317,7 +1332,7 @@
             <input type="hidden" id="csEditId" />
             <div class="form-grid">
               <div class="form-group">
-                <label>رقم الطلب (INQ + أرقام فقط) *</label>
+                <label>رقم الطلب (INQ) *</label>
                 <div class="inq-input-wrap">
                   <span class="inq-prefix">INQ</span>
                   <input type="text" id="csOrderIdNum" list="ordersDatalist" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this)" />
@@ -1424,7 +1439,7 @@
             <input type="hidden" id="payEditId" />
             <div class="form-grid">
               <div class="form-group">
-                <label>رقم الطلب (INQ + أرقام فقط) *</label>
+                <label>رقم الطلب (INQ) *</label>
                 <div class="inq-input-wrap">
                   <span class="inq-prefix">INQ</span>
                   <input type="text" id="payOrderIdNum" list="ordersDatalist" inputmode="numeric" pattern="[0-9]+" required oninput="enforceDigitsOnly(this); syncInvoiceFromOrder();" />
@@ -1827,7 +1842,7 @@
     </main>
   </div>
 
-  <!-- Printable Sheet for Single Client Order -->
+  <!-- Printable Sheet for Single Client Order / Inspection -->
   <div id="printableClientSheet"></div>
 
   <!-- Datalist for Order IDs -->
@@ -1926,22 +1941,31 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
           return initial;
         }
-        return JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        return {
+          ...createInitialState(),
+          ...parsed,
+          currentRole: 'dept_head'
+        };
       } catch (e) {
         return createInitialState();
       }
     }
 
     function saveDB() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-      updateCounts();
-      updateDatalist();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        updateCounts();
+        updateDatalist();
+      } catch (err) {
+        showToast('تنبيه: تعذر حفظ البيانات محلياً بسبب امتلاء مساحة المتصفح');
+      }
     }
 
     function logAudit(section, action) {
       db.auditLog.unshift({
-        time: new Date().toLocaleString('ar-SA'),
-        user: ROLE_LABELS[db.currentRole] || db.currentRole,
+        time: new Date().toLocaleString('en-US'),
+        user: 'مسئول القسم : موسي',
         section,
         action
       });
@@ -1974,18 +1998,9 @@
       if (tabName === 'audit') renderAudit();
     }
 
-    function changeRole(role) {
-      db.currentRole = role;
-      document.getElementById('activeRoleBanner').textContent = `المستخدم الحالي: ${ROLE_LABELS[role]}`;
-      logAudit('الصلاحيات', `تغيير الدور النشط إلى: ${ROLE_LABELS[role]}`);
-      applyRolePermissions();
-      showToast(`تم التبديل إلى صلاحية: ${ROLE_LABELS[role]}`);
-    }
-
     function applyRolePermissions() {
-      const readOnly = db.currentRole === 'management';
       document.querySelectorAll('form button[type="submit"]').forEach(btn => {
-        btn.disabled = readOnly;
+        btn.disabled = false;
       });
     }
 
@@ -2051,7 +2066,7 @@
     }
 
     function formatMoney(num) {
-      return `${Number(num || 0).toLocaleString('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`;
+      return `${Number(num || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`;
     }
 
     function statusBadge(st) {
@@ -2167,7 +2182,6 @@
 
     function saveOrder(e) {
       e.preventDefault();
-      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
 
       const numPart = extractDigitsFromInq(document.getElementById('ordIdNum').value);
       if (!numPart) {
@@ -2254,8 +2268,7 @@
     }
 
     function deleteOrder(id) {
-      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
-      if (!confirm(`هل أنت متأكد من حذف الطلب رقم ${id}؟`)) return;
+      if (!confirm(`هل أنت متأكد من حذف الطلب رقم ${id}؟ لن يتم حذف السجلات المالية المرتبطة تلقائياً حمايةً للبيانات.`)) return;
       db.orders = db.orders.filter(x => x.id !== id);
       logAudit('الطلبات', `حذف الطلب رقم ${id}`);
       saveDB();
@@ -2410,7 +2423,6 @@
 
     function saveInquiry(e) {
       e.preventDefault();
-      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
       const editId = document.getElementById('inqEditId').value;
       const item = {
         id: editId || ('INQ-' + Date.now()),
@@ -2567,7 +2579,7 @@
       `).join('');
     }
 
-    // INSPECTION CRUD
+    // INSPECTION CRUD + DELETE + FORMATTED PRINT
     function resetInspectionForm() {
       document.getElementById('inspectionForm').reset();
       document.getElementById('inspEditId').value = '';
@@ -2576,11 +2588,12 @@
       inspTempAttachments = [];
       document.getElementById('inspTempPreview').innerHTML = '';
       document.getElementById('inspFormTitle').textContent = 'إضافة معاينة جديدة';
+      document.getElementById('inspEditBadge').style.display = 'none';
+      document.getElementById('inspSubmitBtn').textContent = 'حفظ المعاينة';
     }
 
     function saveInspection(e) {
       e.preventDefault();
-      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
       const numPart = extractDigitsFromInq(document.getElementById('inspOrderIdNum').value);
       if (!numPart) {
         alert('يرجى إدخال رقم الطلب بأرقام فقط بعد INQ.');
@@ -2653,6 +2666,100 @@
       inspTempAttachments = [];
       document.getElementById('inspTempPreview').innerHTML = '';
       document.getElementById('inspFormTitle').textContent = `تعديل معاينة الطلب: ${x.orderId}`;
+      document.getElementById('inspEditBadge').style.display = 'inline-block';
+      document.getElementById('inspSubmitBtn').textContent = 'تحديث المعاينة';
+      switchTab('inspection');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteInspection(id) {
+      const x = db.inspections.find(i => i.id === id);
+      if (!x) return;
+      if (!confirm(`هل أنت متأكد من حذف معاينة العميل "${x.client}" (${x.orderId})؟`)) return;
+      db.inspections = db.inspections.filter(i => i.id !== id);
+      logAudit('المعاينات', `حذف معاينة الطلب ${x.orderId} للعميل ${x.client}`);
+      saveDB();
+      renderInspections();
+      showToast('تم حذف سجل المعاينة');
+    }
+
+    function printInspectionSheet(id) {
+      const x = db.inspections.find(i => i.id === id);
+      if (!x) return;
+      const relatedOrder = db.orders.find(o => o.id === x.orderId) || {};
+      const relatedPay = db.payments.find(p => p.orderId === x.orderId) || {};
+
+      document.getElementById('printableClientSheet').innerHTML = `
+        <div class="print-sheet">
+          <div class="print-header">
+            <div>
+              <h2>تقرير معاينة فنية – قسم SP2</h2>
+              <p style="color:#475569;font-size:0.9rem;">Technical 24 | مسئول القسم : موسي</p>
+            </div>
+            <div style="text-align:left;">
+              <div class="badge b-blue" style="font-size:0.95rem;padding:6px 14px;">رقم الطلب: ${x.orderId}</div>
+              <div style="font-size:0.82rem;color:#64748b;margin-top:4px;">تاريخ المعاينة: ${x.date || '-'}</div>
+            </div>
+          </div>
+
+          <table class="print-grid">
+            <tr>
+              <th>اسم العميل</th>
+              <td><strong>${x.client || '-'}</strong></td>
+              <th>رقم الجوال</th>
+              <td>${relatedOrder.phone || '-'}</td>
+            </tr>
+            <tr>
+              <th>الموقع / الحي</th>
+              <td>${x.location || '-'}</td>
+              <th>نوع الخدمة</th>
+              <td>${x.service || '-'}</td>
+            </tr>
+            <tr>
+              <th>مسؤول المعاينة</th>
+              <td>${x.inspector || '-'}</td>
+              <th>الفريق المكلف</th>
+              <td>${x.team || '-'}</td>
+            </tr>
+            <tr>
+              <th>حالة المعاينة</th>
+              <td>${x.status || '-'}</td>
+              <th>السعر المقدم للعميل</th>
+              <td><strong>${formatMoney(x.quote || 0)}</strong></td>
+            </tr>
+            <tr>
+              <th>تفاصيل المعاينة الفنية</th>
+              <td colspan="3">${x.details || '-'}</td>
+            </tr>
+            <tr>
+              <th>المشكلة الموجودة</th>
+              <td colspan="3">${x.problem || '-'}</td>
+            </tr>
+            <tr>
+              <th>الخدمة المقترحة</th>
+              <td colspan="3">${x.proposed || '-'}</td>
+            </tr>
+            <tr>
+              <th>ملاحظات إضافية</th>
+              <td colspan="3">${x.notes || 'لا توجد ملاحظات إضافية'}</td>
+            </tr>
+            <tr>
+              <th>مرجع الفاتورة</th>
+              <td colspan="3">${relatedPay.ref || buildInvoiceNumberFromOrder(x.orderId)}</td>
+            </tr>
+          </table>
+
+          <div class="print-footer-sign">
+            تم بواسطه  ESLAM MARZOUK
+          </div>
+        </div>
+      `;
+
+      document.body.classList.add('printing-client-sheet');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing-client-sheet');
+      }, 400);
     }
 
     function renderInspections() {
@@ -2665,7 +2772,7 @@
         <tr>
           <td><strong>${x.orderId}</strong></td>
           <td>${x.date}</td>
-          <td>${x.client}<br><small style="color:var(--muted);">${x.location}</small></td>
+          <td><strong>${x.client}</strong><br><small style="color:var(--muted);">${x.location}</small></td>
           <td>${x.inspector}</td>
           <td>${x.team}</td>
           <td>${x.service}</td>
@@ -2673,7 +2780,11 @@
           <td><strong>${formatMoney(x.quote)}</strong></td>
           <td>${statusBadge(x.status)}</td>
           <td>${renderSavedAttachments(x.attachments)}</td>
-          <td><button class="btn btn-sm btn-outline" onclick="editInspection('${x.id}')">تعديل</button></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm btn-outline" onclick="editInspection('${x.id}')">تعديل</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteInspection('${x.id}')">حذف</button>
+            <button class="btn btn-sm btn-primary" onclick="printInspectionSheet('${x.id}')">طباعة</button>
+          </td>
         </tr>
       `).join('');
     }
@@ -2689,7 +2800,6 @@
 
     function saveExecution(e) {
       e.preventDefault();
-      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
       const numPart = extractDigitsFromInq(document.getElementById('execOrderIdNum').value);
       if (!numPart) {
         alert('يرجى إدخال رقم الطلب بأرقام فقط بعد INQ.');
@@ -2777,7 +2887,6 @@
 
     function saveCsRecord(e) {
       e.preventDefault();
-      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
       const numPart = extractDigitsFromInq(document.getElementById('csOrderIdNum').value);
       if (!numPart) {
         alert('يرجى إدخال رقم الطلب بأرقام فقط بعد INQ.');
@@ -2892,7 +3001,6 @@
 
     function savePayment(e) {
       e.preventDefault();
-      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
       const numPart = extractDigitsFromInq(document.getElementById('payOrderIdNum').value);
       if (!numPart) {
         alert('يرجى إدخال رقم الطلب بأرقام فقط بعد INQ.');
@@ -3023,7 +3131,6 @@
 
     function saveTeam(e) {
       e.preventDefault();
-      if (db.currentRole === 'management') return showToast('صلاحية الإدارة للعرض فقط');
       const name = document.getElementById('teamSelectEdit').value;
       const tm = db.teams.find(t => t.name === name);
       if (!tm) return;
@@ -3336,7 +3443,6 @@
     // USERS & PERMISSIONS
     function addUserAccount(e) {
       e.preventDefault();
-      if (db.currentRole !== 'dept_head') return showToast('إضافة الحسابات متاحة لمسؤول القسم فقط');
       const u = {
         name: document.getElementById('usrName').value.trim(),
         role: document.getElementById('usrRole').value,
@@ -3351,8 +3457,8 @@
     }
 
     function deleteUser(idx) {
-      if (db.currentRole !== 'dept_head') return showToast('الحذف متاح لمسؤول القسم فقط');
       const removed = db.users[idx];
+      if (!confirm(`هل أنت متأكد من حذف حساب "${removed ? removed.name : ''}"؟`)) return;
       db.users.splice(idx, 1);
       logAudit('الصلاحيات', `حذف حساب الموظف: ${removed ? removed.name : ''}`);
       saveDB();
@@ -3392,13 +3498,13 @@
       `).join('');
     }
 
-    // LIVE CLOCK FOR COVER BANNER
+    // LIVE ENGLISH 12-HOUR CLOCK FOR COVER BANNER
     function updateClock() {
       const now = new Date();
       const timeEl = document.getElementById('liveClockTime');
       const dateEl = document.getElementById('liveClockDate');
       if (timeEl) {
-        timeEl.textContent = now.toLocaleTimeString('ar-SA', {
+        timeEl.textContent = now.toLocaleTimeString('en-US', {
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
@@ -3406,10 +3512,10 @@
         });
       }
       if (dateEl) {
-        dateEl.textContent = now.toLocaleDateString('ar-SA', {
+        dateEl.textContent = now.toLocaleDateString('en-US', {
           weekday: 'long',
           year: 'numeric',
-          month: 'long',
+          month: 'short',
           day: 'numeric'
         });
       }
@@ -3435,8 +3541,6 @@
 
     // INIT
     (function init() {
-      document.getElementById('roleSelect').value = db.currentRole || 'dept_head';
-      document.getElementById('activeRoleBanner').textContent = `المستخدم الحالي: ${ROLE_LABELS[db.currentRole]}`;
       populateSelects();
       renderAll();
       updateClock();
@@ -3444,4 +3548,4 @@
     })();
   </script>
 </body>
-                </html>
+</html>
