@@ -717,6 +717,14 @@
     .btn-success { background: var(--success); color: #fff; }
     .btn-success:hover:not(:disabled) { background: #166534; }
 
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+    }
+    .btn-whatsapp:hover:not(:disabled) {
+      background: linear-gradient(135deg, #15803d, #14532d);
+    }
+
     .btn-warning { background: var(--warning); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-outline {
@@ -1488,6 +1496,7 @@
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary" id="orderSubmitBtn">حفظ الطلب</button>
+                <button type="button" class="btn btn-whatsapp" onclick="sendWhatsAppFromOrderForm()">💬 إرسال واتساب للعميل</button>
                 <button type="button" class="btn btn-outline" onclick="resetOrderForm()">تفريغ الحقول</button>
               </div>
             </form>
@@ -1520,7 +1529,7 @@
                     <th>نوع الخدمة</th>
                     <th>التفاصيل</th>
                     <th>المسؤول</th>
-                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                    <th>إجراءات (حذف / تعديل / طباعة / واتساب)</th>
                   </tr>
                 </thead>
                 <tbody id="ordersTableBody"></tbody>
@@ -1587,6 +1596,7 @@
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary">حفظ الاستفسار</button>
+                <button type="button" class="btn btn-whatsapp" onclick="sendWhatsAppFromInquiryForm()">💬 إرسال واتساب للعميل</button>
                 <button type="button" class="btn btn-outline" onclick="resetInquiryForm()">تفريغ الحقول</button>
               </div>
             </form>
@@ -1606,7 +1616,7 @@
                     <th>السعر المبدئي</th>
                     <th>الحالة</th>
                     <th>نتيجة التواصل</th>
-                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                    <th>إجراءات (حذف / تعديل / طباعة / واتساب)</th>
                   </tr>
                 </thead>
                 <tbody id="inquiryTableBody"></tbody>
@@ -1704,6 +1714,7 @@
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary" id="inspSubmitBtn">حفظ المعاينة</button>
+                <button type="button" class="btn btn-whatsapp" onclick="sendWhatsAppFromInspectionForm()">💬 إرسال واتساب للعميل</button>
                 <button type="button" class="btn btn-outline" onclick="resetInspectionForm()">تفريغ الحقول</button>
               </div>
             </form>
@@ -1725,7 +1736,7 @@
                     <th>السعر المقدم</th>
                     <th>الحالة</th>
                     <th>المرفقات</th>
-                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                    <th>إجراءات (حذف / تعديل / طباعة / واتساب)</th>
                   </tr>
                 </thead>
                 <tbody id="inspectionTableBody"></tbody>
@@ -1806,6 +1817,7 @@
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary">حفظ التنفيذ</button>
+                <button type="button" class="btn btn-whatsapp" onclick="sendWhatsAppFromExecutionForm()">💬 إرسال واتساب للعميل</button>
                 <button type="button" class="btn btn-outline" onclick="resetExecutionForm()">تفريغ الحقول</button>
               </div>
             </form>
@@ -1825,7 +1837,7 @@
                     <th>الفريق والفنيون</th>
                     <th>تفاصيل العمل</th>
                     <th>الحالة</th>
-                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                    <th>إجراءات (حذف / تعديل / طباعة / واتساب)</th>
                   </tr>
                 </thead>
                 <tbody id="executionTableBody"></tbody>
@@ -1906,6 +1918,7 @@
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary">حفظ التنسيق</button>
+                <button type="button" class="btn btn-whatsapp" onclick="sendWhatsAppFromCsForm()">💬 إرسال واتساب للعميل</button>
                 <button type="button" class="btn btn-outline" onclick="resetCsForm()">تفريغ الحقول</button>
               </div>
             </form>
@@ -1932,7 +1945,7 @@
                     <th>ملاحظات خدمة العملاء</th>
                     <th>ملاحظات مسؤول القسم</th>
                     <th>حالة التنسيق</th>
-                    <th>إجراءات (حذف / تعديل / طباعة)</th>
+                    <th>إجراءات (حذف / تعديل / طباعة / واتساب)</th>
                   </tr>
                 </thead>
                 <tbody id="csTableBody"></tbody>
@@ -2557,6 +2570,221 @@
         </div>
       </div>
     `;
+
+    /* ================= WHATSAPP WELCOME & APPOINTMENT ADD-ON ================= */
+    function normalizeWhatsAppPhone(rawPhone) {
+      let digits = String(rawPhone || '').replace(/[^0-9]/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('00')) digits = digits.slice(2);
+      if (/^05\d{8}$/.test(digits)) {
+        digits = '966' + digits.slice(1);
+      } else if (/^5\d{8}$/.test(digits)) {
+        digits = '966' + digits;
+      }
+      return digits;
+    }
+
+    function buildSp2WelcomeMessage(data) {
+      const clientName = (data.clientName || '').trim() || 'عميلنا العزيز';
+      const orderId = (data.orderId || '').trim();
+      const service = (data.service || '').trim();
+      const location = (data.location || '').trim();
+      const dateStr = (data.date || '').trim();
+      const timeStr = (data.time || '').trim();
+      const notes = (data.notes || '').trim();
+
+      const lines = [
+        'السلام عليكم ورحمة الله وبركاته 👋',
+        `أهلاً بك *${clientName}* ✨`,
+        'معك *م/ موسى*',
+        '*TECHNICAL-24*',
+        '*قسم SP2 للخدمات المنزلية* 🛠️🏠',
+        '',
+        'تم تحديد موعدكم بنجاح حسب التنسيق المعتمد من المهندس:'
+      ];
+
+      if (orderId) lines.push(`• *رقم الطلب:* ${orderId}`);
+      if (service) lines.push(`• *الخدمة المطلوبة:* ${service}`);
+      if (location) lines.push(`• *الموقع / الحي:* ${location}`);
+      if (dateStr) lines.push(`• *تاريخ الموعد:* ${dateStr}`);
+      if (timeStr) lines.push(`• *وقت الموعد:* ${timeStr}`);
+      if (notes) lines.push(`• *ملاحظات التنسيق:* ${notes}`);
+
+      lines.push('');
+      lines.push('نسعد بخدمتكم دائماً، وفي حال رغبتكم في أي تعديل على الموعد يسعدنا تواصلكم معنا.');
+
+      return lines.join('\n');
+    }
+
+    function openWhatsAppWithPayload(rawPhone, payload, sectionName) {
+      const phone = normalizeWhatsAppPhone(rawPhone);
+      if (!phone) {
+        alert('يرجى إدخال رقم جوال صحيح للعميل أولاً.');
+        return;
+      }
+      const messageText = buildSp2WelcomeMessage(payload);
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(messageText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (sectionName) {
+        logAudit(sectionName, `إرسال رسالة واتساب ترحيبية وتأكيد موعد للعميل ${payload.clientName || phone}`);
+      }
+      showToast('تم تجهيز الرسالة وفتح واتساب للعميل');
+    }
+
+    function sendWhatsAppFromOrderForm() {
+      const numPart = extractDigitsFromInq(document.getElementById('ordIdNum').value);
+      openWhatsAppWithPayload(document.getElementById('ordPhone').value, {
+        orderId: numPart ? formatInqId(numPart) : '',
+        clientName: document.getElementById('ordClientName').value,
+        service: document.getElementById('ordService').value,
+        location: document.getElementById('ordLocation').value,
+        date: document.getElementById('ordDate').value,
+        notes: document.getElementById('ordDetails').value
+      }, 'الطلبات');
+    }
+
+    function sendWhatsAppFromOrderRow(id) {
+      const o = db.orders.find(x => x.id === id);
+      if (!o) return;
+      const ex = db.executions.find(e => e.orderId === o.id);
+      openWhatsAppWithPayload(o.phone, {
+        orderId: o.id,
+        clientName: o.clientName,
+        service: o.service,
+        location: o.location,
+        date: ex ? ex.date : o.date,
+        time: ex ? ex.time : '',
+        notes: o.details
+      }, 'الطلبات');
+    }
+
+    function sendWhatsAppFromInquiryForm() {
+      openWhatsAppWithPayload(document.getElementById('inqPhone').value, {
+        clientName: document.getElementById('inqClient').value,
+        service: document.getElementById('inqService').value,
+        date: document.getElementById('inqDate').value,
+        notes: document.getElementById('inqDetails').value
+      }, 'الإنكويري');
+    }
+
+    function sendWhatsAppFromInquiryRow(id) {
+      const x = db.inquiries.find(i => i.id === id);
+      if (!x) return;
+      openWhatsAppWithPayload(x.phone, {
+        clientName: x.client,
+        service: x.service,
+        date: x.date,
+        notes: x.details
+      }, 'الإنكويري');
+    }
+
+    function sendWhatsAppFromInspectionForm() {
+      const numPart = extractDigitsFromInq(document.getElementById('inspOrderIdNum').value);
+      const orderId = numPart ? formatInqId(numPart) : '';
+      const ord = db.orders.find(o => o.id === orderId);
+      const phone = ord ? ord.phone : '';
+      openWhatsAppWithPayload(phone, {
+        orderId,
+        clientName: document.getElementById('inspClient').value || (ord ? ord.clientName : ''),
+        service: document.getElementById('inspService').value,
+        location: document.getElementById('inspLocation').value,
+        date: document.getElementById('inspDate').value,
+        notes: document.getElementById('inspNotes').value || document.getElementById('inspDetails').value
+      }, 'المعاينات');
+    }
+
+    function sendWhatsAppFromInspectionRow(id) {
+      const x = db.inspections.find(i => i.id === id);
+      if (!x) return;
+      const ord = db.orders.find(o => o.id === x.orderId);
+      openWhatsAppWithPayload(ord ? ord.phone : '', {
+        orderId: x.orderId,
+        clientName: x.client,
+        service: x.service,
+        location: x.location,
+        date: x.date,
+        notes: x.notes || x.details
+      }, 'المعاينات');
+    }
+
+    function sendWhatsAppFromExecutionForm() {
+      const numPart = extractDigitsFromInq(document.getElementById('execOrderIdNum').value);
+      const orderId = numPart ? formatInqId(numPart) : '';
+      const ord = db.orders.find(o => o.id === orderId);
+      openWhatsAppWithPayload(ord ? ord.phone : '', {
+        orderId,
+        clientName: document.getElementById('execClient').value || (ord ? ord.clientName : ''),
+        service: document.getElementById('execService').value,
+        location: ord ? ord.location : '',
+        date: document.getElementById('execDate').value,
+        time: document.getElementById('execTime').value,
+        notes: document.getElementById('execDetails').value
+      }, 'التنفيذ');
+    }
+
+    function sendWhatsAppFromExecutionRow(id) {
+      const x = db.executions.find(e => e.id === id);
+      if (!x) return;
+      const ord = db.orders.find(o => o.id === x.orderId);
+      openWhatsAppWithPayload(ord ? ord.phone : '', {
+        orderId: x.orderId,
+        clientName: x.client,
+        service: x.service,
+        location: ord ? ord.location : '',
+        date: x.date,
+        time: x.time,
+        notes: x.details
+      }, 'التنفيذ');
+    }
+
+    function parseCsClientAndPhone(rawText) {
+      const text = String(rawText || '').trim();
+      const phoneMatch = text.match(/(\+?\d[\d\s-]{6,16}\d)/);
+      const phone = phoneMatch ? phoneMatch[1] : '';
+      const name = phone ? text.replace(phoneMatch[0], '').replace(/[-–—|/]+$/g, '').trim() : text;
+      return { name, phone };
+    }
+
+    function splitDateTimeLocal(dtVal) {
+      const val = String(dtVal || '').trim();
+      if (!val.includes('T')) return { date: val, time: '' };
+      const [date, time] = val.split('T');
+      return { date: date || '', time: (time || '').slice(0, 5) };
+    }
+
+    function sendWhatsAppFromCsForm() {
+      const numPart = extractDigitsFromInq(document.getElementById('csOrderIdNum').value);
+      const orderId = numPart ? formatInqId(numPart) : '';
+      const ord = db.orders.find(o => o.id === orderId);
+      const parsed = parseCsClientAndPhone(document.getElementById('csClientContact').value);
+      const dt = splitDateTimeLocal(document.getElementById('csRequestedTime').value);
+      openWhatsAppWithPayload(parsed.phone || (ord ? ord.phone : ''), {
+        orderId,
+        clientName: parsed.name || (ord ? ord.clientName : ''),
+        service: document.getElementById('csService').value,
+        location: document.getElementById('csArea').value,
+        date: dt.date,
+        time: dt.time,
+        notes: document.getElementById('csNotes').value || document.getElementById('csDeptNotes').value
+      }, 'خدمة العملاء');
+    }
+
+    function sendWhatsAppFromCsRow(id) {
+      const x = db.csRecords.find(c => c.id === id);
+      if (!x) return;
+      const ord = db.orders.find(o => o.id === x.orderId);
+      const parsed = parseCsClientAndPhone(x.clientContact);
+      const dt = splitDateTimeLocal(x.requestedTime);
+      openWhatsAppWithPayload(parsed.phone || (ord ? ord.phone : ''), {
+        orderId: x.orderId,
+        clientName: parsed.name || (ord ? ord.clientName : ''),
+        service: x.service,
+        location: x.area,
+        date: dt.date,
+        time: dt.time,
+        notes: x.notes || x.deptNotes
+      }, 'خدمة العملاء');
+    }
 
     function updateBannerClock() {
       const clockEl = document.getElementById('bannerClock');
@@ -3484,6 +3712,7 @@
               <button class="btn btn-sm btn-danger" onclick="deleteOrder('${o.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editOrder('${o.id}')">تعديل</button>
               <button class="btn btn-sm btn-primary" onclick="printOrderOnly('${o.id}')">طباعة</button>
+              <button class="btn btn-sm btn-whatsapp" onclick="sendWhatsAppFromOrderRow('${o.id}')">واتساب</button>
             </div>
           </td>
         </tr>
@@ -3662,6 +3891,7 @@
               <button class="btn btn-sm btn-danger" onclick="deleteInquiry('${x.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editInquiry('${x.id}')">تعديل</button>
               <button class="btn btn-sm btn-primary" onclick="printInquiryOnly('${x.id}')">طباعة</button>
+              <button class="btn btn-sm btn-whatsapp" onclick="sendWhatsAppFromInquiryRow('${x.id}')">واتساب</button>
               <button class="btn btn-sm btn-success" onclick="convertInquiryToOrder('${x.id}')">تحويل لطلب</button>
             </div>
           </td>
@@ -3911,6 +4141,7 @@
               <button class="btn btn-sm btn-danger" onclick="deleteInspection('${x.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editInspection('${x.id}')">تعديل</button>
               <button class="btn btn-sm btn-primary" onclick="printInspectionSheet('${x.id}')">طباعة</button>
+              <button class="btn btn-sm btn-whatsapp" onclick="sendWhatsAppFromInspectionRow('${x.id}')">واتساب</button>
             </div>
           </td>
         </tr>
@@ -4073,6 +4304,7 @@
               <button class="btn btn-sm btn-danger" onclick="deleteExecution('${x.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editExecution('${x.id}')">تعديل</button>
               <button class="btn btn-sm btn-primary" onclick="printExecutionOnly('${x.id}')">طباعة</button>
+              <button class="btn btn-sm btn-whatsapp" onclick="sendWhatsAppFromExecutionRow('${x.id}')">واتساب</button>
             </div>
           </td>
         </tr>
@@ -4245,6 +4477,7 @@
               <button class="btn btn-sm btn-danger" onclick="deleteCsRecord('${x.id}')">حذف</button>
               <button class="btn btn-sm btn-outline" onclick="editCsRecord('${x.id}')">تعديل</button>
               <button class="btn btn-sm btn-primary" onclick="printCsOnly('${x.id}')">طباعة</button>
+              <button class="btn btn-sm btn-whatsapp" onclick="sendWhatsAppFromCsRow('${x.id}')">واتساب</button>
             </div>
           </td>
         </tr>
