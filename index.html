@@ -2585,7 +2585,6 @@
     }
 
     function buildSp2WelcomeMessage(data) {
-      const clientName = (data.clientName || '').trim() || 'عميلنا العزيز';
       const orderId = (data.orderId || '').trim();
       const service = (data.service || '').trim();
       const location = (data.location || '').trim();
@@ -2595,23 +2594,23 @@
 
       const lines = [
         'السلام عليكم ورحمة الله وبركاته 👋',
-        `أهلاً بك *${clientName}* ✨`,
+        'أهلاً بك /',
         'معك *م/ موسى*',
         '*TECHNICAL-24*',
         '*قسم SP2 للخدمات المنزلية* 🛠️🏠',
         '',
-        'تم تحديد موعدكم بنجاح حسب التنسيق المعتمد من المهندس:'
+        'تم تحديد موعدكم بنجاح'
       ];
 
-      if (orderId) lines.push(`• *رقم الطلب:* ${orderId}`);
-      if (service) lines.push(`• *الخدمة المطلوبة:* ${service}`);
-      if (location) lines.push(`• *الموقع / الحي:* ${location}`);
-      if (dateStr) lines.push(`• *تاريخ الموعد:* ${dateStr}`);
-      if (timeStr) lines.push(`• *وقت الموعد:* ${timeStr}`);
-      if (notes) lines.push(`• *ملاحظات التنسيق:* ${notes}`);
+      if (orderId) lines.push(` *رقم الطلب:* ${orderId}`);
+      if (service) lines.push(`*الخدمة المطلوبة:* ${service}`);
+      if (location) lines.push(` *الموقع / الحي:* ${location}`);
+      if (dateStr) lines.push(` *تاريخ الموعد:* ${dateStr}`);
+      if (timeStr) lines.push(` *وقت الموعد:* ${timeStr}`);
+      if (notes) lines.push(` *ملاحظات التنسيق:* ${notes}`);
 
       lines.push('');
-      lines.push('نسعد بخدمتكم دائماً، وفي حال رغبتكم في أي تعديل على الموعد يسعدنا تواصلكم معنا.');
+      lines.push('نسعد بخدمتكم دائماً، وفي حال رغبتكم في أي تعديل على الموعد يسعدنا تواصلكم معنا😎 TECHNICAL-24 ');
 
       return lines.join('\n');
     }
